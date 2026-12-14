@@ -578,7 +578,7 @@ html,body{overscroll-behavior-x:none}
   <div class="wsub" data-i18n="welcome_sub">أهلاً بيك في رحلة اللياقة.</div>
   <div class="wline"></div>
   <div class="wbtn"><button class="btn btn-red glow" id="btnStart" data-i18n="lets_start">يلا نبدأ</button>
-    <button class="btn btn-ghost" style="margin-top:10px;font-size:11.5px;padding:9px 0;opacity:.85" onclick="document.querySelector('#impFileW').click()" data-i18n="backup_load">رجّع من نسخة</button>
+    <button class="btn btn-ghost" style="margin-top:10px;font-size:11.5px;padding:9px 0;opacity:.85" onclick="restoreHelp()" data-i18n="have_account">عندي حساب</button>
     <input type="file" accept="application/json,.json" id="impFileW" style="display:none" onchange="importData(this)">
   </div>
   <div class="wfoot">VOLTEN · PREMIUM TRAINING SYSTEM</div>
@@ -759,6 +759,7 @@ ar:{
  dir_bulk_d_teen:'أكل أعلى شوية عشان تكبر وتقوى', dir_cut_d_teen:'مش بنقلل الأكل في سنك، هتفضل على احتياجك', dir_skip_d_teen:'امشي على هدفك الأساسي',
  nut_bulk_teen:'في سنك بنزوّد الأكل شوية عشان تكبر وتقوى، مش عشان تزود وزن بسرعة. القوة والتكنيك والنوم أهم من الرقم.',
  teen_doctor:'لو حابب تغيّر وزنك، الأفضل تتكلم مع دكتور أو مدرب الأول.',
+ have_account:'عندي حساب', restore_t:'عندي حساب', restore_d:'اختار ملف النسخة اللي صدّرتها من التطبيق، وكل حاجة ترجع زي ما كانت: بياناتك وتمارينك وأوزانك وأكلك وقياساتك وصورك.', restore_pick:'اختار الملف',
  backup:'النسخة الاحتياطية', backup_d:'احفظ كل حاجة في ملف على تليفونك، وارجّعها وقت ما تحب.',
  backup_save:'احفظ نسخة', backup_load:'رجّع من نسخة', backup_done:'النسخة اتحفظت في التنزيلات.',
  backup_bad:'الملف ده مش نسخة من التطبيق.', backup_ask:'هيتم استبدال البيانات الحالية باللي في الملف. تكمل؟',
@@ -884,7 +885,7 @@ en:{
  dir_bulk_d_teen:'A bit more food to grow and get stronger', dir_cut_d_teen:'We do not cut food at your age, you stay at maintenance', dir_skip_d_teen:'Follow your main goal',
  nut_bulk_teen:'At your age the extra food is for growth and strength, not for gaining weight fast. Strength, technique and sleep matter more than the number.',
  teen_doctor:'If you want to change your weight, it is best to talk it through with a doctor or a coach first.',
- backup:'Backup', backup_d:'Save everything to a file on your phone, and restore it any time.',
+ have_account:'I have an account', restore_t:'I have an account', restore_d:'Pick the backup file you exported from the app and everything comes back as it was: your profile, workouts, weights, food, measurements and photos.', restore_pick:'Pick the file', backup:'Backup', backup_d:'Save everything to a file on your phone, and restore it any time.',
  backup_save:'Save a backup', backup_load:'Restore from a backup', backup_done:'Backup saved to your downloads.',
  backup_bad:'That file is not a backup from this app.', backup_ask:'This will replace the data you have now. Continue?',
  backup_ok:'Your data is back.',
@@ -2557,6 +2558,11 @@ function exportData(){
     setTimeout(function(){try{URL.revokeObjectURL(url)}catch(e){}a.remove()},2000);
     toast(t('backup_done'),'ok');
   });
+}
+function restoreHelp(){
+  sheet('<h3>'+t('restore_t')+'</h3><div class="sd">'+t('restore_d')+'</div>'+
+    '<button class="btn btn-red" style="margin-top:12px" onclick="closeSheet();document.querySelector(\'#impFileW\').click()">'+t('restore_pick')+'</button>'+
+    '<button class="btn btn-ghost" style="margin-top:8px" onclick="closeSheet()">'+t('cancel')+'</button>');
 }
 function importData(inp){
   var f=inp.files&&inp.files[0];inp.value='';
