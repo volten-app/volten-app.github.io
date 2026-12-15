@@ -14,9 +14,9 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;overscroll-behavior:none;touch-action:pan-y}
 body{overscroll-behavior:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:pan-y}
-a,button,select,label,.chip,.btn,.card,.row,.exitem,.surah,.srow,.scell,.hdr,.nav,.sheet,.q,.cfm,.split,.stat,.hero,.wd,.schrow,.opt,.bigred,.qplay,.iconbtn,.backbtn,.xbtn,.dlbtn,.mini-x,.tag,.dots,.seg,.bar{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+a,button,select,label,.chip,.btn,.card,.row,.exitem,.surah,.srow,.scell,.hdr,.nav,.sheet,.q,.cfm,.split,.stat,.hero,.wd,.schrow,.opt,.bigred,.qplay,.iconbtn,.backbtn,.xbtn,.dlbtn,.mini-x,.tag,.dots,.seg,.bar,.btrow,.btplay{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable="true"],.sel-text{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
-button,a,select,.chip,.btn,.nav button,.surah,.srow,.scell,.dlbtn,.qplay,.iconbtn,.backbtn,.xbtn,.mini-x,.seg button{touch-action:manipulation}
+button,a,select,.chip,.btn,.nav button,.surah,.srow,.scell,.dlbtn,.qplay,.iconbtn,.backbtn,.xbtn,.mini-x,.seg button,.btrow,.btplay{touch-action:manipulation}
 :root{
  --bg:#050505;--card:#151515;--card2:#1b1b1c;--ink:#0d0d0d;
  --red:#FF1535;--red2:#c00e26;--red3:#8a0a1b;
@@ -563,6 +563,16 @@ html,body{overscroll-behavior:none}
 .dlbar{position:relative;width:74px;height:26px;border-radius:999px;background:#1a1a1f;border:1px solid #34343c;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .dlbar i{position:absolute;top:0;right:0;bottom:0;background:linear-gradient(90deg,#7a0f1f,#FF1535);transition:width .2s}
 .dlbar span{position:relative;font-size:10px;font-weight:900;color:#fff}
+.btrow{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.btrow:last-child{border-bottom:0}
+.btrow .nm{font-size:13.5px;font-weight:800}
+.btrow.on .nm{color:#fff}
+.btrow .mt{font-size:10.5px;color:var(--mut);margin-top:3px;display:flex;align-items:center;gap:6px}
+.btplay{width:32px;height:32px;border-radius:50%;background:#141418;border:1px solid #34343c;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.btrow.on .btplay{background:linear-gradient(135deg,#FF1535,#8f0a1d);border-color:#FF1535}
+.btbadge{font-size:9px;font-weight:900;color:#ff8497;background:#2a1015;border:1px solid #4a1c24;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.btonly{font-size:10px;font-weight:800;color:var(--mut);background:#141418;border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.btdur{font-size:10.5px;color:var(--mut);font-variant-numeric:tabular-nums}
 .sgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .scell{font-size:10.5px;padding:7px 9px;border-radius:10px;background:#101012;border:1px solid var(--line);color:#c9c9d1}
 .scell.has{border-color:#1f6b45;color:#5ff0a3}
@@ -981,7 +991,7 @@ ar:{
  /* quran */
  reciter:'القارئ', surah:'السورة', play:'تشغيل', pause:'إيقاف', next_s:'اللي بعدها', prev_s:'اللي قبلها',
  repeat:'تكرار', volume:'الصوت', needs_internet:'الصوت محتاج نت. باقي التطبيق شغال من غيره.',
- dl_btn:'حمّل', dl_delete:'امسح', dl_done:'اتحمّلت', dl_fail:'التحميل فشل — اتأكد من النت', dl_deleted:'اتمسحت من التليفون', on_phone:'على تليفونك', offline_ok:'شغالة من غير نت', streaming:'بتشتغل بالنت', hot_surahs:'الأكثر تلاوة', all_surahs:'كل السور', less_surahs:'اقفل القايمة', my_downloads:'على تليفونك', dl_hint:'حمّل السورة مرة واحدة، تفضل على تليفونك وتشتغل من غير نت. اللي مش محمّل بيشتغل بالنت.', quran_note:'التلاوة بتتشغل من الإنترنت. حمّل السورة قبل ما تقطع النت لو عايز تسمعها بره.', watch_video:'شاهد فيديو الشرح', rec_pick:'اختار القارئ اللي تحب تسمعه', moshaf_line:'مرتل · حفص عن عاصم', rec_open:'مفتوح دلوقتي', reciters:'القرّاء', other_reciters:'قرّاء تانيين', video_sub:'شرح التطبيق من أوله لآخره', video_missing:'الفيديو مش موجود في النسخة دي', resume_t:'فيه تمرين مفتوح', resume_d:'الوقت واقف — مش بيعدّي وانت بره التمرين. تكمّله ولا تبدأ من جديد؟', resume_btn:'كمّل التمرين', resume_restart:'ابدأ من جديد', awards:'الأوسمة', awards_sub:'سلسلة أيامك وأوسمتك', no_title:'لسه مفيش وسام', streak_days:'%n يوم ورا بعض', days_left:'فاضل %n يوم', reached_on:'وصلته', new_badge:'وسام جديد', cel_done:'كمّلت',
+ dl_btn:'حمّل', dl_delete:'امسح', dl_done:'اتحمّلت', dl_fail:'التحميل فشل — اتأكد من النت', dl_deleted:'اتمسحت من التليفون', on_phone:'على تليفونك', offline_ok:'شغالة من غير نت', streaming:'بتشتغل بالنت', hot_surahs:'الأكثر تلاوة', best_recs:'أحسن التلاوات', from_prayer:'من الصلاة', listen_only:'استماع بس', bt_fail:'مش راضي يفتح، جرب تاني', all_surahs:'كل السور', less_surahs:'اقفل القايمة', my_downloads:'على تليفونك', dl_hint:'حمّل السورة مرة واحدة، تفضل على تليفونك وتشتغل من غير نت. اللي مش محمّل بيشتغل بالنت.', quran_note:'التلاوة بتتشغل من الإنترنت. حمّل السورة قبل ما تقطع النت لو عايز تسمعها بره.', watch_video:'شاهد فيديو الشرح', rec_pick:'اختار القارئ اللي تحب تسمعه', moshaf_line:'مرتل · حفص عن عاصم', rec_open:'مفتوح دلوقتي', reciters:'القرّاء', other_reciters:'قرّاء تانيين', video_sub:'شرح التطبيق من أوله لآخره', video_missing:'الفيديو مش موجود في النسخة دي', resume_t:'فيه تمرين مفتوح', resume_d:'الوقت واقف — مش بيعدّي وانت بره التمرين. تكمّله ولا تبدأ من جديد؟', resume_btn:'كمّل التمرين', resume_restart:'ابدأ من جديد', awards:'الأوسمة', awards_sub:'سلسلة أيامك وأوسمتك', no_title:'لسه مفيش وسام', streak_days:'%n يوم ورا بعض', days_left:'فاضل %n يوم', reached_on:'وصلته', new_badge:'وسام جديد', cel_done:'كمّلت',
  surahs:'السور', now_playing:'بيتشغل دلوقتي'
 },
 en:{
@@ -1098,7 +1108,7 @@ en:{
 
  reciter:'Reciter', surah:'Surah', play:'Play', pause:'Pause', next_s:'Next', prev_s:'Previous',
  repeat:'Repeat', volume:'Volume', needs_internet:'Audio needs internet. The rest of the app works offline.',
- dl_btn:'Download', dl_delete:'Delete', dl_done:'Downloaded', dl_fail:'Download failed - check your connection', dl_deleted:'Removed from your phone', on_phone:'On your phone', offline_ok:'Works offline', streaming:'Streaming', hot_surahs:'Most listened', all_surahs:'All surahs', less_surahs:'Hide the list', my_downloads:'On your phone', dl_hint:'Download a surah once and it stays on your phone, working with no connection. Anything not downloaded streams.', quran_note:'Recitation streams online. Download a surah before going offline if you want it with you.', watch_video:'Watch the explainer video', rec_pick:'Pick the reciter you want to hear', moshaf_line:'Murattal · Hafs an Asim', rec_open:'Open now', reciters:'Reciters', other_reciters:'More reciters', video_sub:'The whole app in one clip', video_missing:'This copy has no explainer video', resume_t:'A workout is open', resume_d:'The clock is stopped while you are away. Continue it or start over?', resume_btn:'Continue the workout', resume_restart:'Start over', awards:'Badges', awards_sub:'Your streak and your badges', no_title:'No badge yet', streak_days:'%n days in a row', days_left:'%n days to go', reached_on:'Reached', new_badge:'New badge', cel_done:'Done',
+ dl_btn:'Download', dl_delete:'Delete', dl_done:'Downloaded', dl_fail:'Download failed - check your connection', dl_deleted:'Removed from your phone', on_phone:'On your phone', offline_ok:'Works offline', streaming:'Streaming', hot_surahs:'Most listened', best_recs:'Best recitations', from_prayer:'From prayer', listen_only:'Listen only', bt_fail:'It will not open - try again', all_surahs:'All surahs', less_surahs:'Hide the list', my_downloads:'On your phone', dl_hint:'Download a surah once and it stays on your phone, working with no connection. Anything not downloaded streams.', quran_note:'Recitation streams online. Download a surah before going offline if you want it with you.', watch_video:'Watch the explainer video', rec_pick:'Pick the reciter you want to hear', moshaf_line:'Murattal · Hafs an Asim', rec_open:'Open now', reciters:'Reciters', other_reciters:'More reciters', video_sub:'The whole app in one clip', video_missing:'This copy has no explainer video', resume_t:'A workout is open', resume_d:'The clock is stopped while you are away. Continue it or start over?', resume_btn:'Continue the workout', resume_restart:'Start over', awards:'Badges', awards_sub:'Your streak and your badges', no_title:'No badge yet', streak_days:'%n days in a row', days_left:'%n days to go', reached_on:'Reached', new_badge:'New badge', cel_done:'Done',
  surahs:'Surahs', now_playing:'Now playing'
 }
 };
@@ -1351,6 +1361,9 @@ var QURAN = {
  surahs:SURAHS_ALL.filter(function(s){return s.hot}),
  all:SURAHS_ALL
 };
+
+/* ================= best recitations (verified catalog) ================= */
+QURAN.best={"afs":[{"n":18,"name":"الكهف","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/018.mp3","live":false,"dur":1996},{"n":19,"name":"مريم","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/019.mp3","live":false,"dur":1283},{"n":36,"name":"يس","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/036.mp3","live":false,"dur":1060},{"n":55,"name":"الرحمن","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/055.mp3","live":false,"dur":679},{"n":56,"name":"الواقعة","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/056.mp3","live":false,"dur":717},{"n":59,"name":"الحشر","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/059.mp3","live":false,"dur":626},{"n":67,"name":"الملك","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/067.mp3","live":false,"dur":455},{"n":75,"name":"القيامة","url":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/075.mp3","live":false,"dur":212}],"nainaa":[{"n":18,"name":"الكهف","url":"https://cdn.mp3quran.net/audio/ahmad-naina/r1/018.mp3","live":false,"dur":2150},{"n":19,"name":"مريم","url":"https://cdn.mp3quran.net/audio/ahmad-naina/r1/019.mp3","live":false,"dur":1418},{"n":36,"name":"يس","url":"https://cdn.mp3quran.net/audio/ahmad-naina/r1/036.mp3","live":false,"dur":1130},{"n":55,"name":"الرحمن","url":"https://cdn.mp3quran.net/audio/ahmad-naina/r1/055.mp3","live":false,"dur":690},{"n":56,"name":"الواقعة","url":"https://cdn.mp3quran.net/audio/ahmad-naina/r1/056.mp3","live":false,"dur":774},{"n":59,"name":"الحشر","url":"https://cdn.mp3quran.net/audio/ahmad-naina/r1/059.mp3","live":false,"dur":603},{"n":67,"name":"الملك","url":"https://cdn.mp3quran.net/audio/ahmad-naina/r1/067.mp3","live":false,"dur":403},{"n":75,"name":"القيامة","url":"https://cdn.mp3quran.net/audio/ahmad-naina/r1/075.mp3","live":false,"dur":220}],"minshawi":[{"n":18,"name":"الكهف","url":"https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/018.mp3","live":false,"dur":4036},{"n":19,"name":"مريم","url":"https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/019.mp3","live":false,"dur":2457},{"n":20,"name":"طه","url":"https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/020.mp3","live":false,"dur":3252},{"n":36,"name":"يس","url":"https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/036.mp3","live":false,"dur":1904},{"n":55,"name":"الرحمن","url":"https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/055.mp3","live":false,"dur":1116},{"n":56,"name":"الواقعة","url":"https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/056.mp3","live":false,"dur":995},{"n":59,"name":"الحشر","url":"https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/059.mp3","live":false,"dur":1098},{"n":75,"name":"القيامة","url":"https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/075.mp3","live":false,"dur":357},{"n":78,"name":"النبأ","url":"https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/078.mp3","live":false,"dur":545}],"dosari":[{"n":18,"name":"الكهف","url":"https://cdn.mp3quran.net/audio/yasser-dosari/r1/018.mp3","live":false,"dur":1744},{"n":36,"name":"يس","url":"https://media.altilawat.com/yaldosry-taraweeh-2683.mp3","live":true,"dur":910},{"n":55,"name":"الرحمن","url":"https://media.altilawat.com/yaldosry-taraweeh-2537.mp3","live":true,"dur":455},{"n":19,"name":"مريم","url":"https://media.altilawat.com/yaldosry-taraweeh-2558.mp3","live":true,"dur":986},{"n":32,"name":"السجدة","url":"https://media.altilawat.com/yaldosry-taraweeh-2750.mp3","live":true,"dur":414},{"n":67,"name":"الملك","url":"https://media.altilawat.com/yaldosry-taraweeh-2526.mp3","live":true,"dur":304},{"n":75,"name":"القيامة","url":"https://media.altilawat.com/yaldosry-taraweeh-2691.mp3","live":true,"dur":217},{"n":59,"name":"الحشر","url":"https://media.altilawat.com/yaldosry-taraweeh-2523.mp3","live":true,"dur":446}]};
 
 /* ---- c2b_lib.js ---- */
 /* ================= extended exercise library ================= */
@@ -2991,6 +3004,63 @@ function haveSurah(reciter,n){return !!QD.have[qkey(reciter,n)]}
 function sizeOf(reciter,n){var s=QD.sizes&&QD.sizes[qkey(reciter,n)];return s||0}
 function fmtMB(b){return b?(Math.round(b/1048576*10)/10)+' MB':''}
 
+
+/* ---------- best recitations: helpers ---------- */
+function bestList(rid){return (QURAN.best&&QURAN.best[rid])||[]}
+function bestTrack(rid,i){var l=bestList(rid);return l[i]||null}
+function bestKey(rid,i){return 'bt:'+rid+':'+i}
+function bestHost(u){try{return String(u).split('/')[2]||''}catch(e){return ''}}
+function canDlBest(tr){return !!tr&&bestHost(tr.url)==='cdn.mp3quran.net'}
+function dlBest(rid,i){
+  var tr=bestTrack(rid,i);if(!tr)return Promise.resolve();
+  var key=bestKey(rid,i);
+  if(QD.busy[key]||QD.have[key])return Promise.resolve();
+  if(!canDlBest(tr)){toast(t('listen_only'),'bad');return Promise.resolve();}
+  QD.busy[key]=true;QD.prog[key]={p:0,got:0,total:0};
+  if(CUR==='quran')renderQuran();
+  return fetch(tr.url,{mode:'cors'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r}).then(function(resp){
+    var total=parseInt(resp.headers.get('content-length')||'0',10)||0;
+    QD.prog[key].total=total;
+    if(!resp.body||!resp.body.getReader){
+      return resp.blob();
+    }
+    var reader=resp.body.getReader(),chunks=[],got=0;
+    function step(){
+      return reader.read().then(function(r){
+        if(r.done)return new Blob(chunks,{type:'audio/mpeg'});
+        chunks.push(r.value);got+=r.value.length;
+        QD.prog[key]={p:total?Math.min(1,got/total):0,got:got,total:total};
+        paintDl(key);
+        return step();
+      });
+    }
+    return step();
+  }).then(function(blob){
+    return qPut('files',{blob:blob,size:blob.size,ts:Date.now(),reciter:rid,n:tr.n,best:1,url:tr.url},key).then(function(){
+      QD.have[key]=true;QD.sizes=QD.sizes||{};QD.sizes[key]=blob.size;
+      delete QD.prog[key];QD.busy[key]=false;
+      if(CUR==='quran')renderQuran();
+      toast(t('dl_done')+' · '+fmtMB(blob.size),'ok');
+      if(QP.best&&QP.best.rid===rid&&QP.best.i===i){
+        var was=QP.playing;QP.track=null;mountAudio().then(function(){if(was)togglePlay()});
+      }
+    });
+  }).catch(function(e){
+    delete QD.prog[key];QD.busy[key]=false;
+    if(CUR==='quran')renderQuran();
+    toast(t('dl_fail'),'bad');
+  });
+}
+function delBest(rid,i){
+  var key=bestKey(rid,i);
+  qDel('files',key).then(function(){return qDel('pos',key)}).then(function(){
+    delete QD.have[key];if(QD.sizes)delete QD.sizes[key];
+    if(QP.track==='blob:'+key){var a=document.getElementById('qa');if(a){a.pause();}QP.playing=false;QP.track=null;mountAudio()}
+    if(CUR==='quran')renderQuran();
+    toast(t('dl_deleted'),'ok');
+  }).catch(function(){toast(t('dl_fail'),'bad')});
+}
+
 function dlSurah(n,reciter){
   reciter=reciter||S.quran.reciter;
   var key=qkey(reciter,n);
@@ -3067,6 +3137,7 @@ function handleAudioError(){
   var a=document.getElementById('qa');
   var code=a&&a.error?a.error.code:0;
   if(isOffline()){toast(t('needs_internet'));QP.playing=false;QP.fail=false;renderMini();if(CUR==='quran')renderQuran();return}
+  if(QP.best){QP.playing=false;QP.fail=true;toast(t('bt_fail'),'bad');renderMini();if(CUR==='quran')renderQuran();return}
   if(!QP.tries||QP.tries<1){
     QP.tries=(QP.tries||0)+1;
     var q=S.quran,rc=reciterOf(q.reciter),key=qkey(rc.id,q.surah);
@@ -3104,7 +3175,8 @@ function setMedia(su,rc){
 function seekBy(d){var a=document.getElementById('qa');if(!a)return;try{a.currentTime=Math.max(0,Math.min((a.duration||0)-1,a.currentTime+d))}catch(e){}}
 function savePos(){
   var a=document.getElementById('qa');if(!a||!a.duration)return;
-  qPut('pos',{t:a.currentTime,ts:Date.now()},qkey(S.quran.reciter,S.quran.surah)).catch(function(){});
+  var key=QP.best?bestKey(QP.best.rid,QP.best.i):qkey(S.quran.reciter,S.quran.surah);
+  qPut('pos',{t:a.currentTime,ts:Date.now()},key).catch(function(){});
 }
 function restorePos(key){
   return qGet('pos',key).then(function(v){
@@ -4956,7 +5028,7 @@ function rmEx(di,xi){
 }
 
 /* ================= listen while you train ================= */
-var QP={playing:false,track:null,dur:0,pos:0,rep:false};
+var QP={playing:false,track:null,dur:0,pos:0,rep:false,best:null};
 function reciterOf(id){var r=QURAN.reciters.filter(function(x){return x.id===id});return r[0]||QURAN.reciters[0]}
 function surahOf(n){var r=(QURAN.all||QURAN.surahs).filter(function(x){return x.n===n});return r[0]||QURAN.surahs[0]}
 function surahRow(su,rc){
@@ -4973,6 +5045,22 @@ function surahRow(su,rc){
     '<div class="mt">'+(have?t('on_phone')+' · '+fmtMB(sizeOf(rc.id,su.n)):L(rc)+(QSIZE[key]?' · '+fmtMB(QSIZE[key]):''))+'</div></div>'+
     '<div class="sact">'+act+'</div>'+
     (on&&QP.playing?'<div style="color:#FF1535;margin-right:6px;font-size:12px">❚❚</div>':'')+'</div>';
+}
+function bestRow(rid,i,tr){
+  var key=bestKey(rid,i),have=QD.have[key],pr=QD.prog[key];
+  var on=!!(QP.best&&QP.best.rid===rid&&QP.best.i===i);
+  var act;
+  if(!canDlBest(tr)){act='<span class="btonly">'+t('listen_only')+'</span>';}
+  else if(pr){var pc=Math.round((pr.p||0)*100);
+    act='<div class="dlbar on" data-dl="'+key+'"><i style="width:'+pc+'%"></i><span>'+pc+'%</span></div>';}
+  else if(have){act='<span class="haz">✓ '+fmtMB(QD.sizes&&QD.sizes[key])+'</span>'+
+    '<button class="mini-x" onclick="event.stopPropagation();delBest(\''+rid+'\','+i+')">✕</button>';}
+  else{act='<button class="dlbtn" onclick="event.stopPropagation();dlBest(\''+rid+'\','+i+')">'+t('dl_btn')+'</button>';}
+  return '<div class="btrow'+(on?' on':'')+'" onclick="playBest(\''+rid+'\','+i+')">'+
+    '<button class="btplay">'+(on&&QP.playing?'❚❚':'▶')+'</button>'+
+    '<div style="flex:1;min-width:0"><div class="nm">'+esc(tr.name)+'</div>'+
+    '<div class="mt"><span class="btdur">'+mmss(tr.dur)+'</span>'+(tr.live?'<span class="btbadge">'+t('from_prayer')+'</span>':'')+'</div></div>'+
+    '<div class="sact">'+act+'</div></div>';
 }
 var QVIEW='list';
 function recAvatar(r,cls){
@@ -5008,7 +5096,7 @@ function openReciter(id,play){
   S.quran.reciter=id;
   if(play){if(!S.quran.surah)S.quran.surah=1}
   save();
-  var was=QP.playing;QP.track=null;QP.playing=false;
+  var was=QP.playing;QP.track=null;QP.playing=false;QP.best=null;
   QVIEW='surahs';renderQuran();
   if(play){setTimeout(function(){try{playSurah(S.quran.surah||1)}catch(e){}},60)}
 }
@@ -5019,28 +5107,43 @@ function backToReciters(){
 }
 function renderQuran(){
   if(QVIEW==='list'){renderReciters();return}
-  var q=S.quran,rc=reciterOf(q.reciter),cur=surahOf(q.surah);
-  var dl=haveSurah(rc.id,cur.n);
+  var q=S.quran,rc=reciterOf(q.reciter);
+  var bti=QP.best?QP.best.i:null,brid=QP.best?QP.best.rid:null;
+  var btrk=QP.best?bestTrack(brid,bti):null;
+  var cur=btrk?{n:btrk.n,ar:btrk.name,en:btrk.name}:surahOf(q.surah);
+  var prc=btrk?reciterOf(brid):rc;
+  var bkey=btrk?bestKey(brid,bti):null;
+  var dl=btrk?!!QD.have[bkey]:haveSurah(rc.id,cur.n);
   var h='';
   h+='<button class="rback" onclick="backToReciters()"><span>‹</span>'+t('reciters')+'</button>';
   h+='<div class="rchead">'+recAvatar(rc,'rchimg')+'<div style="flex:1;min-width:0"><div class="rcn">'+esc(L(rc))+'</div><div class="rcs">'+t('moshaf_line')+'</div></div></div>';
   h+='<div class="card" style="margin-top:12px;padding:14px"><div class="row"><div style="flex:1">'+
      '<div style="color:#ff8497;font-weight:800;letter-spacing:1.3px;font-size:9.5px">'+t('now_playing')+'</div>'+
      '<div style="font-size:17px;font-weight:900;margin-top:4px">'+L(cur)+'</div>'+
-     '<div class="sm mut" style="margin-top:3px">'+L(rc)+' · '+(dl?t('offline_ok'):t('streaming'))+'</div></div>'+
+     '<div class="sm mut" style="margin-top:3px">'+L(prc)+' · '+(dl?t('offline_ok'):t('streaming'))+'</div></div>'+
      '<button class="qplay" onclick="togglePlay()">'+(QP.playing?'❚❚':'▶')+'</button></div>'+
      '<div class="bar" style="margin-top:12px"><i id="qpb" style="width:'+(QP.dur?Math.min(100,QP.pos/QP.dur*100):0)+'%"></i></div>'+
      '<div class="row" style="margin-top:6px"><div class="xs dim num" id="qtm">'+mmss(QP.pos)+'</div><div class="sp"></div>'+
      '<div class="xs dim num" id="qdu">'+(QP.dur?mmss(QP.dur):'--:--')+'</div></div>'+
      '<div class="row" style="margin-top:10px;gap:8px"><button class="btn btn-ghost btn-sm" style="flex:1" onclick="prevSurah()">'+t('prev_s')+'</button>'+
      '<button class="btn btn-ghost btn-sm" style="flex:1" onclick="nextSurah()">'+t('next_s')+'</button>'+
-     (dl?'<button class="btn btn-ghost btn-sm" style="flex:1" onclick="delSurah('+cur.n+')">'+t('dl_delete')+'</button>':
-        '<button class="btn btn-ghost btn-sm" style="flex:1" onclick="dlSurah('+cur.n+')">'+t('dl_btn')+'</button>')+
+     (btrk?(canDlBest(btrk)?
+        (dl?'<button class="btn btn-ghost btn-sm" style="flex:1" onclick="delBest(\''+brid+'\','+bti+')">'+t('dl_delete')+'</button>':
+            '<button class="btn btn-ghost btn-sm" style="flex:1" onclick="dlBest(\''+brid+'\','+bti+')">'+t('dl_btn')+'</button>'):
+        '<span class="btonly" style="flex:1;text-align:center">'+t('listen_only')+'</span>'):
+       (dl?'<button class="btn btn-ghost btn-sm" style="flex:1" onclick="delSurah('+cur.n+')">'+t('dl_delete')+'</button>':
+        '<button class="btn btn-ghost btn-sm" style="flex:1" onclick="dlSurah('+cur.n+')">'+t('dl_btn')+'</button>'))+
      '</div>'+
-     (QP.fail?'<div class="note" style="margin-top:10px;border-color:#4a1c24;color:#ff8497">'+t('play_fail')+'</div>'+
+     (QP.fail?'<div class="note" style="margin-top:10px;border-color:#4a1c24;color:#ff8497">'+t(btrk?'bt_fail':'play_fail')+'</div>'+
        '<button class="btn btn-red btn-sm" style="margin-top:8px;width:100%" onclick="retryPlay()">'+t('retry_btn')+'</button>':'')+
      '</div>';
   h+='<div class="note">'+t('dl_hint')+'</div>';
+  var bl=bestList(rc.id);
+  if(bl.length){
+    h+='<div class="sec-title">'+t('best_recs')+'</div><div class="card">';
+    bl.forEach(function(tr,i){h+=bestRow(rc.id,i,tr)});
+    h+='</div>';
+  }
   h+='<div class="sec-title">'+t('hot_surahs')+'</div><div class="card">';
   QURAN.surahs.forEach(function(su){h+=surahRow(su,rc)});
   h+='</div>';
@@ -5091,7 +5194,8 @@ function renderMini(){
   bindMini();
   var el=$('#mini');if(!el)return;
   if(!QP.track||CUR==='quran'||MINIH){el.className='hide';el.innerHTML='';return}
-  var q=S.quran,rc=reciterOf(q.reciter),su=surahOf(q.surah);
+  var q=S.quran,btr=QP.best?bestTrack(QP.best.rid,QP.best.i):null;
+  var rc=reciterOf(btr?QP.best.rid:q.reciter),su=btr?{n:btr.n,ar:btr.name,en:btr.name}:surahOf(q.surah);
   el.className='';
   el.innerHTML='<div class="in"><div class="art">📖</div>'+
    '<div style="flex:1;min-width:0" onclick="go(\'quran\')">'+
@@ -5126,7 +5230,35 @@ function audioEl(){
   }
   return a;
 }
+function mountBest(){
+  var a=audioEl();
+  var tr=QP.best?bestTrack(QP.best.rid,QP.best.i):null;
+  if(!tr)return Promise.reject(new Error('no-track'));
+  var key=bestKey(QP.best.rid,QP.best.i);
+  var tag=(QD.have[key]?'blob:':'stream:')+key;
+  if(QP.track===tag&&a.getAttribute('src'))return Promise.resolve(a);
+  if(QD.mounting&&QD.mounting.tag===tag)return QD.mounting.p;
+  QP.track=tag;QP.dur=tr.dur||0;QP.pos=0;
+  setMedia({n:tr.n,ar:tr.name,en:tr.name},reciterOf(QP.best.rid));
+  var pr;
+  if(tag.indexOf('blob:')===0){
+    pr=qGet('files',key).then(function(v){
+      if(!v||!v.blob)throw new Error('missing');
+      if(a.dataset.blobUrl)URL.revokeObjectURL(a.dataset.blobUrl);
+      var u=URL.createObjectURL(v.blob);a.dataset.blobUrl=u;a.src=u;
+      return restorePos(key);
+    }).catch(function(){a.src=tr.url;return restorePos(key)});
+  }else{
+    a.src=tr.url;
+    pr=restorePos(key);
+  }
+  QD.mounting={tag:tag,p:pr};
+  pr.then(function(){if(QD.mounting&&QD.mounting.p===pr)QD.mounting=null;},
+          function(){if(QD.mounting&&QD.mounting.p===pr)QD.mounting=null;});
+  return pr;
+}
 function mountAudio(){
+  if(QP.best)return mountBest();
   var q=S.quran,rc=reciterOf(q.reciter),n=q.surah||1,key=qkey(rc.id,n);
   var a=audioEl();
   var tag=(QD.have[key]?'blob:':'stream:')+key;
@@ -5154,12 +5286,18 @@ function mountAudio(){
 function pickReciter(id){
   S.quran.reciter=id;save();
   var was=QP.playing;
-  QP.track=null;QP.playing=false;
+  QP.track=null;QP.playing=false;QP.best=null;
   if(CUR==='quran')renderQuran();else renderMini();
   if(was)togglePlay();
 }
+function playBest(rid,i){
+  var tr=bestTrack(rid,i);if(!tr)return;
+  QP.best={rid:rid,i:i};QP.track=null;QP.playing=false;QP.fail=false;QP.tries=0;
+  if(CUR==='quran')renderQuran();
+  setTimeout(function(){togglePlay()},80);
+}
 function playSurah(n){
-  S.quran.surah=n;save();QP.track=null;QP.playing=false;
+  S.quran.surah=n;save();QP.track=null;QP.playing=false;QP.best=null;
   if(CUR==='quran')renderQuran();
   setTimeout(function(){togglePlay()},80);
 }
@@ -5175,7 +5313,8 @@ function togglePlay(){
   QP.fail=false;
   mountAudio().then(function(){return a.play()}).then(function(){
     QP.tries=0;
-    renderMini();setMedia(surahOf(S.quran.surah),reciterOf(S.quran.reciter));
+    renderMini();
+    if(!QP.best)setMedia(surahOf(S.quran.surah),reciterOf(S.quran.reciter));
   }).catch(function(err){
     var nm=err&&err.name?err.name:'';
     if(nm==='NotAllowedError'){
@@ -5189,11 +5328,17 @@ function togglePlay(){
     handleAudioError();
   });
 }
+function stepBest(d){
+  var l=bestList(QP.best.rid);if(!l.length)return;
+  playBest(QP.best.rid,(QP.best.i+d+l.length)%l.length);
+}
 function nextSurah(){
+  if(QP.best){return stepBest(1)}
   var i=QURAN.surahs.map(function(s){return s.n}).indexOf(S.quran.surah);
   playSurah(QURAN.surahs[(i+1)%QURAN.surahs.length].n);
 }
 function prevSurah(){
+  if(QP.best){return stepBest(-1)}
   var i=QURAN.surahs.map(function(s){return s.n}).indexOf(S.quran.surah);
   playSurah(QURAN.surahs[(i-1+QURAN.surahs.length)%QURAN.surahs.length].n);
 }
