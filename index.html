@@ -275,6 +275,7 @@ html,body{overscroll-behavior:none}
 .upd .uic{width:26px;height:26px;border-radius:9px;background:rgba(255,21,53,.18);color:#ff8497;display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto}
 .upd .ut{font-size:13px;font-weight:900;color:#fff}
 .upd .ud{font-size:10.5px;color:#b9b9c0;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upd .ud.udw{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5}
 .upd .ubtn{font-size:11.5px;font-weight:900;color:#fff;background:linear-gradient(135deg,#ff1535,#c00d27);border:0;border-radius:999px;padding:7px 14px;flex:0 0 auto}
 .upd .ux{width:24px;height:24px;border-radius:8px;background:transparent;border:0;color:#7c7c86;font-size:12px;flex:0 0 auto}
 .ban{margin-top:12px;border:1px solid #3d0f18;border-radius:14px;padding:10px 12px;background:linear-gradient(150deg,#20080d,#120609);position:relative;cursor:pointer;display:flex;align-items:center;gap:10px}
@@ -914,7 +915,7 @@ ar:{
  dir_bulk_d_teen:'أكل أعلى شوية عشان تكبر وتقوى', dir_cut_d_teen:'مش بنقلل الأكل في سنك، هتفضل على احتياجك', dir_skip_d_teen:'امشي على هدفك الأساسي',
  nut_bulk_teen:'في سنك بنزوّد الأكل شوية عشان تكبر وتقوى، مش عشان تزود وزن بسرعة. القوة والتكنيك والنوم أهم من الرقم.',
  teen_doctor:'لو حابب تغيّر وزنك، الأفضل تتكلم مع دكتور أو مدرب الأول.',
- have_account:'عندي حساب', installed_ok:'اتثبّت على الشاشة ✓', upd_title:'فيه تحديث جديد', upd_btn:'حدّث', upd_dl:'بينزّل…', upd_fail:'التحديث مجبش، جرب تاني', upd_retry:'جرب تاني', upd_perm:'اسمح بالتثبيت', retrying:'بنحاول تاني…', play_fail:'السيرفر مش راضي يفتح السورة', retry_btn:'جرّب تاني', tap_again:'دوس على ▶ تاني للتشغيل', install_now:'ثبّت التطبيق', restore_t:'عندي حساب', restore_d:'اختار ملف النسخة اللي صدّرتها من التطبيق، وكل حاجة ترجع زي ما كانت: بياناتك وتمارينك وأوزانك وأكلك وقياساتك وصورك.', restore_pick:'اختار الملف',
+ have_account:'عندي حساب', installed_ok:'اتثبّت على الشاشة ✓', upd_title:'فيه تحديث جديد', upd_btn:'حدّث', upd_dl:'بينزّل…', upd_fail:'التحديث مجبش، جرب تاني', upd_retry:'جرب تاني', upd_install:'ثبّت', upd_ready:'التنزيل خلص — جاهز للتثبيت', upd_install_hint:'التنزيل خلص — التثبيت بيظهر في شريط الإشعارات', upd_blocked:'التثبيت مقفول — اسمح بيه الأول', upd_why_install:'التثبيت مش راضي يبدأ', upd_why_timeout:'التنزيل وقف', upd_why_bridge:'التطبيق مش قادر ينزّل', upd_why_shell:'التطبيق وقف التنزيل', upd_why_net:'مفيش نت', upd_why_other:'سبب مش معروف', upd_perm:'اسمح بالتثبيت', retrying:'بنحاول تاني…', play_fail:'السيرفر مش راضي يفتح السورة', retry_btn:'جرّب تاني', tap_again:'دوس على ▶ تاني للتشغيل', install_now:'ثبّت التطبيق', restore_t:'عندي حساب', restore_d:'اختار ملف النسخة اللي صدّرتها من التطبيق، وكل حاجة ترجع زي ما كانت: بياناتك وتمارينك وأوزانك وأكلك وقياساتك وصورك.', restore_pick:'اختار الملف',
  backup:'النسخة الاحتياطية', backup_d:'احفظ كل حاجة في ملف على تليفونك، وارجّعها وقت ما تحب.',
  backup_save:'احفظ نسخة', backup_load:'رجّع من نسخة', backup_done:'النسخة اتحفظت في التنزيلات.',
  backup_bad:'الملف ده مش نسخة من التطبيق.', backup_ask:'هيتم استبدال البيانات الحالية باللي في الملف. تكمل؟',
@@ -1040,7 +1041,7 @@ en:{
  dir_bulk_d_teen:'A bit more food to grow and get stronger', dir_cut_d_teen:'We do not cut food at your age, you stay at maintenance', dir_skip_d_teen:'Follow your main goal',
  nut_bulk_teen:'At your age the extra food is for growth and strength, not for gaining weight fast. Strength, technique and sleep matter more than the number.',
  teen_doctor:'If you want to change your weight, it is best to talk it through with a doctor or a coach first.',
- have_account:'I have an account', installed_ok:'Installed on your screen ✓', upd_title:'New update available', upd_btn:'Update now', upd_dl:'Downloading…', upd_fail:'The update did not come through. Try again', upd_retry:'Try again', upd_perm:'Allow installs', retrying:'Retrying…', play_fail:'The server is not serving this surah', retry_btn:'Try again', tap_again:'Tap ▶ again to play', install_now:'Install the app', restore_t:'I have an account', restore_d:'Pick the backup file you exported from the app and everything comes back as it was: your profile, workouts, weights, food, measurements and photos.', restore_pick:'Pick the file', backup:'Backup', backup_d:'Save everything to a file on your phone, and restore it any time.',
+ have_account:'I have an account', installed_ok:'Installed on your screen ✓', upd_title:'New update available', upd_btn:'Update now', upd_dl:'Downloading…', upd_fail:'The update did not come through. Try again', upd_retry:'Try again', upd_install:'Install', upd_ready:'Downloaded - ready to install', upd_install_hint:'Downloaded - the install shows in the notification bar', upd_blocked:'Installs are blocked - allow them first', upd_why_install:'the install will not start', upd_why_timeout:'the download stalled', upd_why_bridge:'the shell cannot download', upd_why_shell:'the shell stopped the download', upd_why_net:'no connection', upd_why_other:'unknown reason', upd_perm:'Allow installs', retrying:'Retrying…', play_fail:'The server is not serving this surah', retry_btn:'Try again', tap_again:'Tap ▶ again to play', install_now:'Install the app', restore_t:'I have an account', restore_d:'Pick the backup file you exported from the app and everything comes back as it was: your profile, workouts, weights, food, measurements and photos.', restore_pick:'Pick the file', backup:'Backup', backup_d:'Save everything to a file on your phone, and restore it any time.',
  backup_save:'Save a backup', backup_load:'Restore from a backup', backup_done:'Backup saved to your downloads.',
  backup_bad:'That file is not a backup from this app.', backup_ask:'This will replace the data you have now. Continue?',
  backup_ok:'Your data is back.',
@@ -1646,34 +1647,70 @@ function hasRealData(){
 }
 function hasProfile(){return !!(S&&S.profile&&(S.profile.name||S.profile.weight||S.profile.age))}
 
-/* ---------- update check ---------- */
+/* ---------- update check (page side; the APK shell owns install + download) ---------- */
 var SITE_VERSION_CODE=3;
 var UPD_URL='https://volten-app.github.io/version.json';
-var UPD=null,UPD_CHECKED=false,UPD_STATE='',UPD_PROG=0,UPD_T=null,UPD_PERM=null;
-/* the APK shell owns the real installed version and the download */
+var UPD_REC_KEY='volten_upd_offer';        /* durable: last versionCode offered */
+var UPD_COOLDOWN=24*60*60*1000;            /* after a dismiss, one more offer after 24h */
+var UPD=null,UPD_STATE='idle',UPD_PCT=0,UPD_REASON='',UPD_MSG='',UPD_TARGET=0;
+var UPD_T=null,UPD_DEADLINE=0,UPD_CHECKING=false,UPD_PERM=null;
+/* a usable version number is a positive integer, nothing else */
+function updPosInt(v){
+  if(v==null||typeof v==='boolean')return null;
+  var n=Number(v);
+  if(!isFinite(n)||n<=0||Math.floor(n)!==n)return null;
+  return n;
+}
 function updBridge(){
   try{
     if(window.VoltenUpdater&&typeof window.VoltenUpdater.getVersionCode==='function')return window.VoltenUpdater;
   }catch(e){}
   return null;
 }
-/* Android will not install from the app until he allows it once */
+/* read fresh every time: a cached value would re-offer an update he already installed */
+function installedCode(){
+  var b=updBridge();if(!b)return null;
+  try{return updPosInt(b.getVersionCode())}catch(e){return null}
+}
 function updCanInstall(){
   var b=updBridge();
   if(!b||typeof b.canInstall!=='function')return true;
   try{return b.canInstall()!==false}catch(e){return true}
 }
-function refreshUpdPerm(){
-  if(!UPD)return;
-  UPD_PERM=updCanInstall()?null:'need';
-}
 function askInstallPerm(){
   var b=updBridge();
   if(b&&typeof b.openInstallSettings==='function'){try{b.openInstallSettings();return}catch(e){}}
 }
-function installedCode(){
-  var b=updBridge();if(!b)return null;
-  try{var v=parseInt(b.getVersionCode(),10);return isNaN(v)?null:v}catch(e){return null}
+/* the shell reports its own download state as a JSON string */
+function shellState(){
+  var b=updBridge();
+  if(!b||typeof b.getUpdateState!=='function')return null;
+  try{
+    var raw=b.getUpdateState();
+    var o=(typeof raw==='string')?JSON.parse(raw):raw;
+    return (o&&typeof o==='object')?o:null;
+  }catch(e){return null}
+}
+function updRecGet(){
+  try{var r=JSON.parse(localStorage.getItem(UPD_REC_KEY)||'null');return (r&&typeof r==='object')?r:null}catch(e){return null}
+}
+function updRecSet(o){try{localStorage.setItem(UPD_REC_KEY,JSON.stringify(o))}catch(e){}}
+/* once per versionCode; a dismissed offer comes back once after 24 hours */
+function updMayOffer(code){
+  var r=updRecGet();
+  if(!r||r.code!==code)return true;
+  if(!r.dismissed)return false;
+  return (Date.now()-(+r.at||0))>=UPD_COOLDOWN;
+}
+function updOffer(code,inst){
+  var r=updRecGet();
+  if(r&&r.code===code&&r.dismissed)updRecSet({code:code,inst:inst,at:Date.now(),dismissed:false});
+  else if(!r||r.code!==code)updRecSet({code:code,inst:inst,at:Date.now(),dismissed:false});
+}
+function stopPoll(){if(UPD_T){clearInterval(UPD_T);UPD_T=null}}
+function clearUpd(){
+  stopPoll();
+  UPD=null;UPD_STATE='idle';UPD_PCT=0;UPD_REASON='';UPD_MSG='';UPD_TARGET=0;
 }
 function nativeBridge(){
   try{
@@ -1699,84 +1736,165 @@ function openExternal(url){
   }catch(e){}
   try{window.open(url,'_blank','noopener')}catch(e){}
 }
-/* once per launch, and only when the shell can tell us what is installed */
-function checkUpdate(){
-  if(UPD_CHECKED)return;UPD_CHECKED=true;
+/* fold the shell's state into what the bar shows */
+function applyShell(o){
+  if(!o)return;
+  var st=String(o.state||'');
   var inst=installedCode();
-  if(inst==null)return;                     /* no bridge: stay quiet */
-  if(navigator.onLine===false)return;       /* offline: stay quiet */
+  var target=updPosInt(o.targetVersionCode);
+  if(target==null)target=updPosInt(o.versionCode);
+  if(target!=null)UPD_TARGET=target;
+  var pct=null;
+  if(o.percent!=null&&isFinite(Number(o.percent)))pct=Math.max(0,Math.min(100,Math.round(Number(o.percent))));
+  else if(o.total>0&&o.bytes>=0)pct=Math.max(0,Math.min(100,Math.round(Number(o.bytes)/Number(o.total)*100)));
+  if(o.canInstall===false&&st!=='ready'&&st!=='downloading'){UPD_PERM='need';UPD_STATE='blocked';return}
+  if(st==='downloading'){
+    UPD_STATE='downloading';UPD_PCT=(pct==null?0:pct);UPD_REASON='';UPD_MSG='';
+    if(pct!=null)UPD_DEADLINE=Date.now()+180000;
+    return;
+  }
+  if(st==='ready'){
+    /* the shell refuses a file that is not newer: show it as idle, never as ready */
+    if(inst!=null&&UPD_TARGET&&!(UPD_TARGET>inst)){UPD_STATE='idle';UPD_PCT=0;return}
+    UPD_STATE='ready';UPD_PCT=100;UPD_REASON='';UPD_MSG='';
+    return;
+  }
+  if(st==='blocked'){UPD_STATE='blocked';UPD_PERM='need';UPD_REASON='';UPD_MSG='';return}
+  if(st==='failed'){
+    UPD_STATE='failed';UPD_REASON='shell';
+    UPD_MSG=(typeof o.message==='string'&&o.message)?o.message.slice(0,90):'';
+    return;
+  }
+  if(st==='idle'){if(UPD_STATE!=='failed')UPD_STATE='idle';return}
+}
+function pollShell(){
+  var o=shellState();
+  if(o){applyShell(o);refreshUpdateBars()}
+  if(UPD_STATE==='ready'||UPD_STATE==='failed'||UPD_STATE==='blocked'){stopPoll();return}
+  if(Date.now()>UPD_DEADLINE){stopPoll();UPD_STATE='failed';UPD_REASON='timeout';UPD_MSG='';refreshUpdateBars()}
+}
+function startPoll(){
+  stopPoll();
+  UPD_DEADLINE=Date.now()+180000;
+  UPD_T=setInterval(pollShell,800);
+}
+function checkUpdate(){
+  if(UPD_CHECKING)return;
+  if(navigator.onLine===false)return;
+  var inst=installedCode();
+  if(inst==null){if(UPD){clearUpd();refreshUpdateBars()}return}
+  UPD_CHECKING=true;
   var base=(window.UPD_URL||UPD_URL);
   var url=base+(base.indexOf('?')>=0?'&':'?')+'t='+Date.now();
   fetch(url,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
-    if(!j||!j.versionCode)return;
-    if((+j.versionCode)>inst){
-      UPD={code:+j.versionCode,name:j.versionName||('v'+j.versionCode),
-           apk:j.apk||'https://volten-app.github.io/volten.apk',notes:j.notes||'',hidden:false};
-      UPD_STATE='';UPD_PROG=0;refreshUpdPerm();
-      if(CUR==='home'&&typeof renderHome==='function')renderHome();
+    UPD_CHECKING=false;
+    var live=updPosInt(j&&j.versionCode);
+    if(live==null)return;                          /* unreadable catalogue: stay quiet */
+    if(!(live>inst)){                              /* already on it or newer: no bar, ever */
+      if(UPD){clearUpd();refreshUpdateBars()}
+      return;
     }
-  }).catch(function(){});                   /* any failure: nothing on screen */
+    var sh=shellState();
+    var inflight=!!(sh&&(sh.state==='downloading'||sh.state==='ready'));
+    if(!inflight&&!updMayOffer(live))return;        /* offered already, or inside the 24h cooldown */
+    if(!UPD){
+      UPD={code:live,name:j.versionName||('v'+live),
+           apk:j.apk||'https://volten-app.github.io/volten.apk',notes:j.notes||'',hidden:false};
+      UPD_STATE='idle';UPD_PCT=0;UPD_REASON='';UPD_MSG='';UPD_TARGET=live;
+    }
+    UPD_PERM=updCanInstall()?null:'need';
+    if(sh){applyShell(sh);if(UPD_STATE==='downloading')startPoll()}
+    refreshUpdateBars();
+  }).catch(function(){UPD_CHECKING=false});
+}
+function updReasonText(){
+  var k='upd_why_'+UPD_REASON,v=t(k);
+  if(v&&v!==k)return v;
+  return t('upd_why_other');
 }
 function updSub(){
-  if(UPD_STATE==='downloading')return UPD_PROG>0?(t('upd_dl')+' '+UPD_PROG+'%'):t('upd_dl');
-  if(UPD_STATE==='failed')return t('upd_fail');
+  if(UPD_STATE==='downloading')return UPD_PCT>0?(t('upd_dl')+' '+UPD_PCT+'%'):t('upd_dl');
+  if(UPD_STATE==='ready')return t('upd_ready');
+  if(UPD_STATE==='blocked')return t('upd_blocked');
+  if(UPD_STATE==='failed')return t('upd_fail')+' · '+updReasonText()+(UPD_MSG?' · '+UPD_MSG:'');
   return UPD&&UPD.notes?UPD.notes:'';
 }
 function updateBarHTML(){
   if(!UPD||UPD.hidden||CUR!=='home')return '';
-  var sub=updSub();
+  /* the offer is only counted once he can actually see the bar */
+  if(!UPD.rec){UPD.rec=1;updOffer(UPD.code,installedCode())}
+  var sub=updSub(),btn='';
+  if(UPD_STATE==='downloading'){btn='';}
+  else if(UPD_STATE==='blocked'||UPD_PERM==='need'){btn='<button class="ubtn" onclick="event.stopPropagation();askInstallPerm()">'+t('upd_perm')+'</button>';}
+  else if(UPD_STATE==='ready'){btn='<button class="ubtn" onclick="event.stopPropagation();installNow()">'+t('upd_install')+'</button>';}
+  else if(UPD_STATE==='failed'){btn='<button class="ubtn" onclick="event.stopPropagation();retryUpdate()">'+t('upd_retry')+'</button>';}
+  else{btn='<button class="ubtn" onclick="event.stopPropagation();startUpdate()">'+t('upd_btn')+'</button>';}
   return '<div class="upd"><div class="uic">⬆</div><div style="flex:1;min-width:0">'+
     '<div class="ut">'+t('upd_title')+' · '+esc(UPD.name)+'</div>'+
-    (sub?'<div class="ud">'+esc(sub)+'</div>':'')+'</div>'+
-    (UPD_STATE==='downloading'?'':(UPD_PERM==='need'?
-       '<button class="ubtn" onclick="event.stopPropagation();askInstallPerm()">'+t('upd_perm')+'</button>':
-       '<button class="ubtn" onclick="event.stopPropagation();startUpdate()">'+(UPD_STATE==='failed'?t('upd_retry'):t('upd_btn'))+'</button>'))+
+    (sub?'<div class="ud'+(UPD_STATE==='failed'?' udw':'')+'">'+esc(sub)+'</div>':'')+'</div>'+btn+
     '<button class="ux" onclick="event.stopPropagation();dismissUpdate()">✕</button></div>';
 }
-function dismissUpdate(){if(UPD)UPD.hidden=true;refreshUpdateBars()}
+function dismissUpdate(){
+  if(!UPD)return;
+  UPD.hidden=true;
+  var r=updRecGet();
+  if(r&&r.code===UPD.code)updRecSet({code:r.code,inst:r.inst,at:Date.now(),dismissed:true});
+  refreshUpdateBars();
+}
 function startUpdate(){
   if(!UPD)return;
-  refreshUpdPerm();
-  if(UPD_PERM==='need'){askInstallPerm();return}
+  /* a finished download must never start over */
+  if(UPD_STATE==='downloading'||UPD_STATE==='ready')return;
+  UPD_PERM=updCanInstall()?null:'need';
+  if(UPD_PERM==='need'){UPD_STATE='blocked';refreshUpdateBars();askInstallPerm();return}
   var b=updBridge(),ok=false;
   if(b&&typeof b.startUpdate==='function'){
     try{ok=(b.startUpdate(UPD.apk||'')===true)}catch(e){ok=false}
   }
-  if(!ok){openExternal(UPD.apk||'https://volten-app.github.io/volten.apk');return}
-  UPD_STATE='downloading';UPD_PROG=0;refreshUpdateBars();
-  if(UPD_T)clearInterval(UPD_T);
-  var started=Date.now();
-  UPD_T=setInterval(function(){
-    try{
-      var p=window.VoltenUpdater&&window.VoltenUpdater.progress;
-      if(typeof p==='number'&&isFinite(p)){UPD_PROG=Math.max(0,Math.min(100,Math.round(p)));refreshUpdateBars()}
-    }catch(e){}
-    if(Date.now()-started>180000){clearInterval(UPD_T);UPD_T=null;updFailed()}
-  },900);
+  if(!ok){UPD_STATE='failed';UPD_REASON='bridge';UPD_MSG='';refreshUpdateBars();return}
+  UPD_STATE='downloading';UPD_PCT=0;UPD_REASON='';UPD_MSG='';refreshUpdateBars();
+  startPoll();
 }
-function updProgress(p){
-  if(!UPD||UPD_STATE!=='downloading')return;
-  UPD_PROG=Math.max(0,Math.min(100,Math.round(+p||0)));
-  refreshUpdateBars();
+function retryUpdate(){
+  if(!UPD)return;
+  UPD_STATE='idle';UPD_PCT=0;UPD_REASON='';UPD_MSG='';refreshUpdateBars();
+  setTimeout(function(){startUpdate()},60);
 }
-function updFailed(){
-  if(UPD_T){clearInterval(UPD_T);UPD_T=null}
-  UPD_STATE='failed';refreshUpdateBars();
-}
-function updDone(){
-  if(UPD_T){clearInterval(UPD_T);UPD_T=null}
-  UPD_STATE='';UPD_PROG=0;
-}
-/* the shell reports progress and failure through these */
-window.voltenUpdateProgress=updProgress;
-document.addEventListener('visibilitychange',function(){
-  if(document.visibilityState==='visible'&&UPD){
-    refreshUpdPerm();
-    if(CUR==='home'){try{renderHome()}catch(e){}}
+/* the file is on the phone already: ask the shell to install it, never re-download */
+function installNow(){
+  if(!UPD||UPD_STATE!=='ready')return;
+  var b=updBridge(),ok=false;
+  if(b&&typeof b.installNow==='function'){
+    try{ok=(b.installNow()!==false)}catch(e){ok=false}
   }
+  if(!ok){UPD_REASON='install';refreshUpdateBars();return}
+  UPD_REASON='';refreshUpdateBars();
+}
+/* legacy shell hooks: they only nudge the UI, the poll is the source of truth */
+window.voltenUpdateProgress=function(p){
+  if(!UPD)return;
+  var v=Math.max(0,Math.min(100,Math.round(+p||0)));
+  if(v>=100){UPD_STATE='ready';UPD_PCT=100;stopPoll();refreshUpdateBars();return}
+  if(UPD_STATE==='downloading'){UPD_PCT=v;UPD_DEADLINE=Date.now()+180000;refreshUpdateBars()}
+};
+window.voltenUpdateFailed=function(msg){
+  if(!UPD)return;
+  stopPoll();UPD_STATE='failed';UPD_REASON='shell';
+  UPD_MSG=(typeof msg==='string'&&msg)?msg.slice(0,90):'';
+  refreshUpdateBars();
+};
+window.voltenUpdateDone=function(){
+  if(!UPD)return;
+  stopPoll();UPD_STATE='ready';UPD_PCT=100;UPD_REASON='';UPD_MSG='';
+  refreshUpdateBars();
+};
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState!=='visible')return;
+  /* he may have installed while the app was in the background: read the version again */
+  try{checkUpdate()}catch(e){}
+  if(UPD&&UPD_STATE==='downloading'){try{pollShell()}catch(e){}}
+  if(CUR==='home'){try{renderHome()}catch(e){}}
 });
-window.voltenUpdateFailed=updFailed;
-window.voltenUpdateDone=updDone;
 function refreshUpdateBars(){
   try{if(CUR==='home'&&typeof renderHome==='function')renderHome()}catch(e){}
 }
