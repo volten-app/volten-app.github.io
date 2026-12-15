@@ -229,6 +229,12 @@ html,body{overscroll-behavior:none}
 .hero .nm{font-size:22px;font-weight:900;margin-top:6px}
 .hero .mt{display:flex;gap:14px;margin-top:10px;color:#c9c9d0;font-size:12px;flex-wrap:wrap}
 .hero .mt b{color:#fff}
+.upd{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:linear-gradient(150deg,#101a2a,#0a0f18);border:1px solid #23405e}
+.upd .uic{width:26px;height:26px;border-radius:9px;background:#12314e;color:#7cc4ff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto}
+.upd .ut{font-size:13px;font-weight:900;color:#eaf4ff}
+.upd .ud{font-size:10.5px;color:#9fb4c9;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upd .ubtn{font-size:11.5px;font-weight:900;color:#04121f;background:#7cc4ff;border:0;border-radius:999px;padding:7px 14px;flex:0 0 auto}
+.upd .ux{width:24px;height:24px;border-radius:8px;background:transparent;border:0;color:#7c8ea3;font-size:12px;flex:0 0 auto}
 .ban{margin-top:12px;border:1px solid #3d0f18;border-radius:14px;padding:10px 12px;background:linear-gradient(150deg,#20080d,#120609);position:relative;cursor:pointer;display:flex;align-items:center;gap:10px}
 .ban .bk{display:none}
 .ban .bt{font-size:13.5px;font-weight:900}
@@ -765,7 +771,7 @@ ar:{
  dir_bulk_d_teen:'أكل أعلى شوية عشان تكبر وتقوى', dir_cut_d_teen:'مش بنقلل الأكل في سنك، هتفضل على احتياجك', dir_skip_d_teen:'امشي على هدفك الأساسي',
  nut_bulk_teen:'في سنك بنزوّد الأكل شوية عشان تكبر وتقوى، مش عشان تزود وزن بسرعة. القوة والتكنيك والنوم أهم من الرقم.',
  teen_doctor:'لو حابب تغيّر وزنك، الأفضل تتكلم مع دكتور أو مدرب الأول.',
- have_account:'عندي حساب', installed_ok:'اتثبّت على الشاشة ✓', retrying:'بنحاول تاني…', play_fail:'السيرفر مش راضي يفتح السورة', retry_btn:'جرّب تاني', tap_again:'دوس على ▶ تاني للتشغيل', install_now:'ثبّت التطبيق', restore_t:'عندي حساب', restore_d:'اختار ملف النسخة اللي صدّرتها من التطبيق، وكل حاجة ترجع زي ما كانت: بياناتك وتمارينك وأوزانك وأكلك وقياساتك وصورك.', restore_pick:'اختار الملف',
+ have_account:'عندي حساب', installed_ok:'اتثبّت على الشاشة ✓', upd_title:'فيه تحديث جديد', upd_btn:'تحديث', retrying:'بنحاول تاني…', play_fail:'السيرفر مش راضي يفتح السورة', retry_btn:'جرّب تاني', tap_again:'دوس على ▶ تاني للتشغيل', install_now:'ثبّت التطبيق', restore_t:'عندي حساب', restore_d:'اختار ملف النسخة اللي صدّرتها من التطبيق، وكل حاجة ترجع زي ما كانت: بياناتك وتمارينك وأوزانك وأكلك وقياساتك وصورك.', restore_pick:'اختار الملف',
  backup:'النسخة الاحتياطية', backup_d:'احفظ كل حاجة في ملف على تليفونك، وارجّعها وقت ما تحب.',
  backup_save:'احفظ نسخة', backup_load:'رجّع من نسخة', backup_done:'النسخة اتحفظت في التنزيلات.',
  backup_bad:'الملف ده مش نسخة من التطبيق.', backup_ask:'هيتم استبدال البيانات الحالية باللي في الملف. تكمل؟',
@@ -891,7 +897,7 @@ en:{
  dir_bulk_d_teen:'A bit more food to grow and get stronger', dir_cut_d_teen:'We do not cut food at your age, you stay at maintenance', dir_skip_d_teen:'Follow your main goal',
  nut_bulk_teen:'At your age the extra food is for growth and strength, not for gaining weight fast. Strength, technique and sleep matter more than the number.',
  teen_doctor:'If you want to change your weight, it is best to talk it through with a doctor or a coach first.',
- have_account:'I have an account', installed_ok:'Installed on your screen ✓', retrying:'Retrying…', play_fail:'The server is not serving this surah', retry_btn:'Try again', tap_again:'Tap ▶ again to play', install_now:'Install the app', restore_t:'I have an account', restore_d:'Pick the backup file you exported from the app and everything comes back as it was: your profile, workouts, weights, food, measurements and photos.', restore_pick:'Pick the file', backup:'Backup', backup_d:'Save everything to a file on your phone, and restore it any time.',
+ have_account:'I have an account', installed_ok:'Installed on your screen ✓', upd_title:'New update available', upd_btn:'Update', retrying:'Retrying…', play_fail:'The server is not serving this surah', retry_btn:'Try again', tap_again:'Tap ▶ again to play', install_now:'Install the app', restore_t:'I have an account', restore_d:'Pick the backup file you exported from the app and everything comes back as it was: your profile, workouts, weights, food, measurements and photos.', restore_pick:'Pick the file', backup:'Backup', backup_d:'Save everything to a file on your phone, and restore it any time.',
  backup_save:'Save a backup', backup_load:'Restore from a backup', backup_done:'Backup saved to your downloads.',
  backup_bad:'That file is not a backup from this app.', backup_ask:'This will replace the data you have now. Continue?',
  backup_ok:'Your data is back.',
@@ -1473,6 +1479,82 @@ function load(){
   if(S&&S.v!==1)S=null;
   if(!S)S=null;
 }
+/* ---------- first run vs returning install ---------- */
+function hasRealData(){
+  if(!S)return false;
+  var p=S.profile;
+  if(p&&(p.name||p.weight||p.age||p.height||p.goal))return true;
+  if(S.log&&S.log.length)return true;
+  if(S.meas&&S.meas.length)return true;
+  if(S.plan)return true;
+  if(S.split)return true;
+  if(S.sched)return true;
+  if(S.session)return true;
+  if(S.custom&&Object.keys(S.custom).length)return true;
+  if(S.sleep&&Object.keys(S.sleep).length)return true;
+  if(S.nut&&Object.keys(S.nut).length)return true;
+  return false;
+}
+function hasProfile(){return !!(S&&S.profile&&(S.profile.name||S.profile.weight||S.profile.age))}
+
+/* ---------- update check ---------- */
+var SITE_VERSION_CODE=3;
+var UPD_URL='https://volten-app.github.io/version.json';
+var UPD=null;
+function nativeBridge(){
+  try{
+    if(window.AndroidApp&&typeof window.AndroidApp.getVersionCode==='function')return window.AndroidApp;
+    if(window.VoltenNative&&typeof window.VoltenNative.getVersionCode==='function')return window.VoltenNative;
+  }catch(e){}
+  return null;
+}
+function appVersionCode(){
+  var b=nativeBridge();
+  if(b){
+    try{var v=parseInt(b.getVersionCode(),10);if(!isNaN(v)&&v>0)return v}catch(e){}
+  }
+  return SITE_VERSION_CODE;
+}
+function openExternal(url){
+  var b=nativeBridge();
+  if(b&&typeof b.openExternal==='function'){
+    try{b.openExternal(url);return}catch(e){}
+  }
+  try{
+    if(window.VoltenNative&&typeof window.VoltenNative.openExternal==='function'){window.VoltenNative.openExternal(url);return}
+  }catch(e){}
+  try{window.open(url,'_blank','noopener')}catch(e){}
+}
+function checkUpdate(){
+  try{
+    if(!nativeBridge()&&location.protocol==='file:')return;
+    var last=0;try{last=parseInt(localStorage.getItem('volten_upd_ts')||'0',10)||0}catch(e){}
+    if(last&&Date.now()-last<86400000)return;
+    if(navigator.onLine===false)return;
+    var url=window.UPD_URL||UPD_URL;
+    fetch(url,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      try{localStorage.setItem('volten_upd_ts',String(Date.now()))}catch(e){}
+      if(!j||!j.versionCode)return;
+      if((+j.versionCode)>appVersionCode()){
+        UPD={code:+j.versionCode,name:j.versionName||('v'+j.versionCode),apk:j.apk||'https://volten-app.github.io/volten.apk',notes:j.notes||'',hidden:false};
+        refreshUpdateBars();
+      }
+    }).catch(function(){});
+  }catch(e){}
+}
+function updateBarHTML(){
+  if(!UPD||UPD.hidden)return '';
+  return '<div class="upd"><div class="uic">⬆</div><div style="flex:1;min-width:0">'+
+    '<div class="ut">'+t('upd_title')+' · '+UPD.name+'</div>'+
+    (UPD.notes?'<div class="ud">'+esc(UPD.notes)+'</div>':'')+'</div>'+
+    '<button class="ubtn" onclick="event.stopPropagation();openExternal(\''+UPD.apk+'\')">'+t('upd_btn')+'</button>'+
+    '<button class="ux" onclick="event.stopPropagation();dismissUpdate()">✕</button></div>';
+}
+function dismissUpdate(){if(UPD)UPD.hidden=true;refreshUpdateBars()}
+function refreshUpdateBars(){
+  try{if(CUR==='home'&&typeof renderHome==='function')renderHome()}catch(e){}
+  try{if(CUR==='workouts'&&typeof renderWorkouts==='function')renderWorkouts()}catch(e){}
+}
 function save(){
   try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){
     toast((S&&S.lang==='en')?'Could not save. Storage may be full or blocked.':'مش قادر أحفظ. يمكن الذاكرة اتملّت.');
@@ -1489,6 +1571,7 @@ function ensureSched(){
     for(var k=0;k<7;k++)S.sched[String(k)]=(d&&d[String(k)]!=null)?d[String(k)]:-1}
 }
 function todayType(){
+  if(!S||!S.sched)return -1;
   var idx=S.sched[String(new Date().getDay())];
   if(idx==null)idx=-1;
   return idx;
@@ -2949,7 +3032,7 @@ function renderHome(){
   var wkTarget=0;for(var k in S.sched){if(S.sched[k]>=0)wkTarget++}
   var dk=dayKey(),done=mealsDone(dk),nd=nutDay(dk);
   var pl=S.plan||buildPlan();
-  var h='';
+  var h=updateBarHTML();
   h+='<div class="greet">'+t('greet')+' <span>'+esc(p.name.split(' ')[0])+'</span></div>';
   h+='<div class="today">'+fmtLong(new Date())+'</div>';
 
@@ -3072,7 +3155,7 @@ function openWarmup(idx){
 
 function renderWorkouts(){
   var pick=!S.split||PICKING;
-  var h='';
+  var h=updateBarHTML();
   if(pick){
     if(S.split)h+='<button class="btn btn-ghost" style="margin-top:12px" onclick="PICKING=false;renderWorkouts()">'+t('back')+'</button>';
     h+='<div class="card" style="margin-top:12px"><div class="b" style="font-size:16px">'+t('pick_split')+'</div>'+
@@ -4036,10 +4119,12 @@ function boot(){
   try{loadDownloads().then(function(){if(CUR==='quran')renderQuran()})}catch(e){}
   if(S&&S.profile){
     if(S.session&&!S.session.done&&S.session.ex&&S.session.i<S.session.ex.length)go('session');
+    else if(hasRealData())go('home');
     else go('welcome');
     if(S.waterRemind)startWaterReminder();
   }
   else go('welcome');
+  try{checkUpdate()}catch(e){}
 
   $('#btnStart').addEventListener('click',function(){
     if(S&&S.profile)go('home');else startSetup();
