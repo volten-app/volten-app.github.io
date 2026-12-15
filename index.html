@@ -1542,6 +1542,8 @@ function load(){
   try{var r=localStorage.getItem(LS);S=r?JSON.parse(r):null}catch(e){S=null}
   if(S&&S.v!==1)S=null;
   if(!S)S=null;
+  /* no key or proxy in the app any more: drop anything saved by an older build */
+  if(S&&(S.aiKey||S.aiProxy)){try{delete S.aiKey;delete S.aiProxy;localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 }
 /* ---------- first run vs returning install ---------- */
 function hasRealData(){
@@ -3554,39 +3556,8 @@ function aiPhotoPicked(e){
   try{e.target.value=''}catch(_){}
 }
 
-/* ---------- settings ---------- */
-function saveAiKey(){
-  var i=$('#aiKeyInp');if(!i)return;
-  S.aiKey=(i.value||'').trim();save();
-  if(S.aiKey)toast(t('ai_key_saved'),'ok');else toast(t('ai_key_cleared'),'ok');
-  renderProfile();
-}
-function clearAiKey(){
-  S.aiKey='';save();renderProfile();toast(t('ai_key_cleared'),'ok');
-}
-function saveAiProxy(){
-  var i=$('#aiProxyInp');if(!i)return;
-  S.aiProxy=(i.value||'').trim();save();renderProfile();toast(t('saved'),'ok');
-}
-function toggleProxy(){
-  var w=$('#aiProxyWrap');if(w)w.classList.toggle('hide');
-}
-function aiSettingsHTML(){
-  var h='<div class="sec-title">'+t('ai_title')+'</div><div class="card">'+
-    '<div class="field"><label>'+t('ai_key')+'</label>'+
-    '<input class="inp" id="aiKeyInp" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…" value="'+esc(S.aiKey||'')+'"></div>'+
-    '<div class="row" style="gap:8px"><button class="btn btn-red" style="flex:1" onclick="saveAiKey()">'+t('save')+'</button>'+
-    '<button class="btn btn-ghost" style="flex:1" onclick="clearAiKey()">'+t('ai_key_clear')+'</button></div>'+
-    '<div class="sm mut" style="margin-top:8px;line-height:1.7">'+t('ai_key_note')+'</div>'+
-    '<button class="btn btn-ghost" style="margin-top:10px" onclick="toggleProxy()">'+t('ai_advanced')+'</button>'+
-    '<div id="aiProxyWrap" class="'+(aiUserProxy()?'':'hide')+'">'+
-      '<div class="field" style="margin-top:10px"><label>'+t('ai_proxy')+'</label>'+
-      '<input class="inp" id="aiProxyInp" autocomplete="off" placeholder="https://…" value="'+esc(S.aiProxy||'')+'"></div>'+
-      '<button class="btn btn-ghost" onclick="saveAiProxy()">'+t('save')+'</button>'+
-      '<div class="sm mut" style="margin-top:6px">'+t('ai_proxy_note')+'</div></div>'+
-    '</div>';
-  return h;
-}
+/* ---------- settings: no key or proxy UI; the built-in proxy is always used ---------- */
+function aiSettingsHTML(){return ''}
 
 /* ---- coach_pro.js ---- */
 /* ================= coach speaks first (rules, no network, no model) ================= */
