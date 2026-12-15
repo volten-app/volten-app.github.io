@@ -923,7 +923,7 @@ ar:{
  /* quran */
  reciter:'القارئ', surah:'السورة', play:'تشغيل', pause:'إيقاف', next_s:'اللي بعدها', prev_s:'اللي قبلها',
  repeat:'تكرار', volume:'الصوت', needs_internet:'الصوت محتاج نت. باقي التطبيق شغال من غيره.',
- dl_btn:'حمّل', dl_delete:'امسح', dl_done:'اتحمّلت', dl_fail:'التحميل فشل — اتأكد من النت', dl_deleted:'اتمسحت من التليفون', on_phone:'على تليفونك', offline_ok:'شغالة من غير نت', streaming:'بتشتغل بالنت', hot_surahs:'الأكثر تلاوة', all_surahs:'كل السور', less_surahs:'اقفل القايمة', my_downloads:'على تليفونك', dl_hint:'حمّل السورة مرة واحدة، تفضل على تليفونك وتشتغل من غير نت. اللي مش محمّل بيشتغل بالنت.', quran_note:'التلاوة بتتشغل من الإنترنت. حمّل السورة قبل ما تقطع النت لو عايز تسمعها بره.', watch_video:'شاهد فيديو الشرح', video_sub:'شرح التطبيق من أوله لآخره', video_missing:'الفيديو مش موجود في النسخة دي',
+ dl_btn:'حمّل', dl_delete:'امسح', dl_done:'اتحمّلت', dl_fail:'التحميل فشل — اتأكد من النت', dl_deleted:'اتمسحت من التليفون', on_phone:'على تليفونك', offline_ok:'شغالة من غير نت', streaming:'بتشتغل بالنت', hot_surahs:'الأكثر تلاوة', all_surahs:'كل السور', less_surahs:'اقفل القايمة', my_downloads:'على تليفونك', dl_hint:'حمّل السورة مرة واحدة، تفضل على تليفونك وتشتغل من غير نت. اللي مش محمّل بيشتغل بالنت.', quran_note:'التلاوة بتتشغل من الإنترنت. حمّل السورة قبل ما تقطع النت لو عايز تسمعها بره.', watch_video:'شاهد فيديو الشرح', video_sub:'شرح التطبيق من أوله لآخره', video_missing:'الفيديو مش موجود في النسخة دي', resume_t:'فيه تمرين مفتوح', resume_d:'الوقت واقف — مش بيعدّي وانت بره التمرين. تكمّله ولا تبدأ من جديد؟', resume_btn:'كمّل التمرين', resume_restart:'ابدأ من جديد',
  surahs:'السور', now_playing:'بيتشغل دلوقتي'
 },
 en:{
@@ -1040,7 +1040,7 @@ en:{
 
  reciter:'Reciter', surah:'Surah', play:'Play', pause:'Pause', next_s:'Next', prev_s:'Previous',
  repeat:'Repeat', volume:'Volume', needs_internet:'Audio needs internet. The rest of the app works offline.',
- dl_btn:'Download', dl_delete:'Delete', dl_done:'Downloaded', dl_fail:'Download failed - check your connection', dl_deleted:'Removed from your phone', on_phone:'On your phone', offline_ok:'Works offline', streaming:'Streaming', hot_surahs:'Most listened', all_surahs:'All surahs', less_surahs:'Hide the list', my_downloads:'On your phone', dl_hint:'Download a surah once and it stays on your phone, working with no connection. Anything not downloaded streams.', quran_note:'Recitation streams online. Download a surah before going offline if you want it with you.', watch_video:'Watch the explainer video', video_sub:'The whole app in one clip', video_missing:'This copy has no explainer video',
+ dl_btn:'Download', dl_delete:'Delete', dl_done:'Downloaded', dl_fail:'Download failed - check your connection', dl_deleted:'Removed from your phone', on_phone:'On your phone', offline_ok:'Works offline', streaming:'Streaming', hot_surahs:'Most listened', all_surahs:'All surahs', less_surahs:'Hide the list', my_downloads:'On your phone', dl_hint:'Download a surah once and it stays on your phone, working with no connection. Anything not downloaded streams.', quran_note:'Recitation streams online. Download a surah before going offline if you want it with you.', watch_video:'Watch the explainer video', video_sub:'The whole app in one clip', video_missing:'This copy has no explainer video', resume_t:'A workout is open', resume_d:'The clock is stopped while you are away. Continue it or start over?', resume_btn:'Continue the workout', resume_restart:'Start over',
  surahs:'Surahs', now_playing:'Now playing'
 }
 };
@@ -1828,28 +1828,34 @@ function sheet(html){
 }
 function closeSheet(){$('#sheetHost').innerHTML=''}
 
-/* ---------- explainer video (relative path: works from APK assets and the site) ---------- */
+/* ---------- explainer video ---------- */
+/* the same file sits next to index.html on the site and under assets/ in the APK;
+   every plausible path is tried in order before we say it is missing */
+var VEXP_CAND=['volten_explainer.mp4','assets/volten_explainer.mp4','./volten_explainer.mp4',
+  'file:///android_asset/assets/volten_explainer.mp4','file:///android_asset/volten_explainer.mp4'];
 function openExplainer(){
   var h=$('#videoHost');if(!h)return;
   h.innerHTML='<div class="vfull" onclick="if(event.target===this)closeExplainer()">'+
     '<button class="vx" aria-label="close" onclick="closeExplainer()">✕</button>'+
-    '<video id="vExp" controls playsinline preload="metadata" src="volten_explainer.mp4"></video>'+
+    '<video id="vExp" controls playsinline preload="auto"></video>'+
     '<div class="vmiss hide" id="vMiss">'+t('video_missing')+'</div></div>';
   h.classList.remove('hide');
-  var v=$('#vExp'),m=$('#vMiss');
-  var triedAssets=false;
-  function miss(){if(!v)return;
-    /* one retry from assets/ (APK layout), then the honest line */
-    if(!triedAssets){triedAssets=true;try{v.src='assets/volten_explainer.mp4';v.load()}catch(e){}return}
+  var v=$('#vExp'),m=$('#vMiss'),i=0,done=false;
+  function miss(){if(done)return;done=true;
     try{v.pause();v.removeAttribute('src');v.load()}catch(e){}
     v.classList.add('hide');if(m)m.classList.remove('hide')}
-  if(v){
-    v.addEventListener('error',miss);
-    v.addEventListener('loadedmetadata',function(){
-      if(!v.duration||!isFinite(v.duration)||v.duration<=0)miss();
-    });
-    setTimeout(function(){try{if(v.readyState===0&&v.networkState===3)miss()}catch(e){}},1600);
+  function next(){
+    if(done)return;
+    if(i>=VEXP_CAND.length){miss();return}
+    try{v.src=VEXP_CAND[i++];v.load()}catch(e){miss()}
   }
+  v.addEventListener('error',function(){if(!done)next()});
+  v.addEventListener('loadedmetadata',function(){
+    if(done)return;
+    if(!v.duration||!isFinite(v.duration)||v.duration<=0)next();
+  });
+  v.addEventListener('loadeddata',function(){if(!done){/* a real frame decoded: it works */}});
+  next();
 }
 function closeExplainer(){
   var h=$('#videoHost'),v=$('#vExp');
@@ -3959,6 +3965,15 @@ function weekStart(d){
   var s=new Date(d.getFullYear(),d.getMonth(),d.getDate()-diff);
   return s;
 }
+function sessResumeHTML(){
+  var s=S.session;
+  if(!s||s.done||!s.ex||!s.ex.length)return '';
+  return '<div class="card" style="margin-top:12px;border-color:#3a1c22">'+
+    '<div class="b" style="font-size:14px">'+t('resume_t')+'</div>'+
+    '<div class="sm mut" style="margin-top:5px">'+L(s.dayName)+' · '+t('duration')+' '+mmss(sessDur())+'</div>'+
+    '<button class="btn btn-red" style="margin-top:10px" onclick="resumeSession()">'+t('resume_btn')+'</button>'+
+    '<button class="btn btn-ghost" style="margin-top:8px" onclick="dropSession()">'+t('resume_restart')+'</button></div>';
+}
 function renderHome(){
   if(!S||!S.profile){go('welcome');return}
   var p=S.profile;
@@ -3971,6 +3986,7 @@ function renderHome(){
   var dk=dayKey(),done=mealsDone(dk),nd=nutDay(dk);
   var pl=S.plan||buildPlan();
   var h=updateBarHTML();
+  h+=sessResumeHTML();
   h+=cpNudgeHTML();
   cpMaybeSync();
   h+='<div class="greet">'+t('greet')+' <span>'+esc(p.name.split(' ')[0])+'</span></div>';
@@ -4869,7 +4885,13 @@ function startWorkout(idx){
   clearToast();
   var tpl=dayTpl(idx);
   if(!tpl){toast(t('no_workout_today'));return}
-  if(S.session&&!S.session.done){go('session');return}
+  if(S.session&&!S.session.done){
+    sheet('<h3>'+t('resume_t')+'</h3><div class="sd">'+t('resume_d')+'</div>'+
+      '<button class="btn btn-red" style="margin-top:12px" onclick="closeSheet();resumeSession()">'+t('resume_btn')+'</button>'+
+      '<button class="btn btn-ghost" style="margin-top:8px" onclick="closeSheet();dropSession();startWorkout('+idx+')">'+t('resume_restart')+'</button>'+
+      '<button class="btn btn-ghost" style="margin-top:8px" onclick="closeSheet()">'+t('cancel')+'</button>');
+    return;
+  }
   openWarmup(idx);
 }
 function beginSession(idx){
@@ -4882,15 +4904,31 @@ function beginSession(idx){
     return {id:id,sets:[],ts:sr.sets,tr:sr.reps,sec:sr.sec?1:0};
   }).filter(Boolean);
   if(!ex.length){toast(t('no_workout_today'));return}
-  S.session={dayId:tpl.id,dayName:{ar:tpl.ar,en:tpl.en},split:S.split,start:Date.now(),
+  S.session={dayId:tpl.id,dayName:{ar:tpl.ar,en:tpl.en},split:S.split,start:Date.now(),elapsed:0,paused:0,
     ex:ex,i:0,setIdx:0,saved:0};
   save();go('session');
 }
 function curEx(){var s=S.session;return s?s.ex[s.i]:null}
+/* the workout clock: stops while the app is closed or the workout is paused */
+function sessDur(){
+  var s=S.session;if(!s)return 0;
+  var e=+s.elapsed||0;
+  if(s.paused||!s.start)return e;
+  return e+Math.max(0,(Date.now()-s.start)/1000);
+}
+function resumeSession(){
+  var s=S.session;if(!s||s.done)return;
+  s.paused=0;s.start=Date.now();save();go('session');
+}
+function dropSession(){S.session=null;save();if(CUR==='home')renderHome();else go('home')}
+function freezeSession(){
+  var s=S.session;if(!s||s.done||s.paused)return;
+  s.elapsed=Math.min(14400,Math.round(sessDur()));s.start=Date.now();s.paused=1;
+}
 function sessTotals(){
   var s=S.session,sets=0,reps=0;
   s.ex.forEach(function(e){e.sets.forEach(function(x){sets++;reps+=x.reps})});
-  return {sets:sets,reps:reps,dur:Math.max(0,Math.round((Date.now()-s.start)/1000))};
+  return {sets:sets,reps:reps,dur:Math.max(0,Math.round(sessDur()))};
 }
 function renderSession(){
   if(!S.session){go('home');return}
@@ -5026,7 +5064,7 @@ function startSessionClock(){
   clockInt=setInterval(function(){
     if(!S.session||CUR!=='session'){clearInterval(clockInt);clockInt=null;return}
     var el=document.getElementById('sessClock');
-    if(el)el.textContent=mmss((Date.now()-S.session.start)/1000);
+    if(el)el.textContent=mmss(sessDur());
   },1000);
 }
 function saveLog(tt){
@@ -5067,6 +5105,14 @@ var __booted=false;
 function boot(){
   if(__booted)return;__booted=true;
   load();
+  /* a workout left open from an earlier run: keep it, but stopped, and never jump into it */
+  if(S&&S.session&&!S.session.done){
+    try{
+      var _s=S.session;
+      if(!_s.paused){_s.elapsed=Math.min(14400,Math.round((+_s.elapsed||0)+Math.max(0,(Date.now()-(+_s.start||Date.now()))/1000)))}
+      _s.elapsed=Math.min(14400,+_s.elapsed||0);_s.paused=1;_s.start=null;save();
+    }catch(e){}
+  }
   if(S&&S.profile){ensureSched();if(!S.plan)S.plan=buildPlan();}
   applyI18n();
   try{initPWA()}catch(e){}
@@ -5087,10 +5133,7 @@ function boot(){
   try{checkUpdate()}catch(e){}
 
   $('#btnStart').addEventListener('click',function(){
-    if(S&&S.profile){
-      if(S.session&&!S.session.done&&S.session.ex&&S.session.i<S.session.ex.length)go('session');
-      else go('home');
-    } else startSetup();
+    if(S&&S.profile){go('home')} else startSetup();
   });
   $('#btnNext').addEventListener('click',setupNext);
   $('#btnBack').addEventListener('click',setupBack);
@@ -5106,7 +5149,16 @@ function boot(){
     if(lg){setLang(S&&S.lang==='ar'?'en':'ar')}
   });
   window.addEventListener('beforeunload',function(){
+    try{if(S&&S.session&&!S.session.done){freezeSession()}}catch(e){}
     if(S&&S.session)save();
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden'){
+      try{if(S&&S.session&&!S.session.done){freezeSession();save()}}catch(e){}
+    }
+  });
+  window.addEventListener('pagehide',function(){
+    try{if(S&&S.session&&!S.session.done){freezeSession();save()}}catch(e){}
   });
 }
 document.addEventListener('DOMContentLoaded',boot);
