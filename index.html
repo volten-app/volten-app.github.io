@@ -470,6 +470,10 @@ html,body{overscroll-behavior:none}
 .sheet .opt{margin-bottom:8px}
 
 /* ---------- toast ---------- */
+.vfull{position:fixed;inset:0;z-index:95;background:#050505;display:flex;align-items:center;justify-content:center}
+.vfull video{width:100%;max-height:100%;background:#000;outline:none}
+.vfull .vx{position:absolute;top:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;border:1px solid #2c2c33;background:rgba(18,18,22,.92);color:#fff;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.vmiss{padding:26px;text-align:center;color:#9a9aa2;font-size:14px;line-height:1.8}
 #toast{position:fixed;left:0;right:0;bottom:calc(var(--nav) + 16px);z-index:90;display:flex;pointer-events:none;
  justify-content:center;pointer-events:none;padding:0 20px}
 #toast .t{max-width:420px;background:#17171a;border:1px solid #2e2e33;color:#fff;padding:12px 18px;
@@ -788,6 +792,7 @@ html,body{overscroll-behavior:none}
 <div id="mini" class="hide"></div>
 <div id="toast"></div>
 <div id="sheetHost"></div>
+<div id="videoHost" class="hide"></div>
 <div id="timerHost"></div>
 </div>
 <script>
@@ -918,7 +923,7 @@ ar:{
  /* quran */
  reciter:'القارئ', surah:'السورة', play:'تشغيل', pause:'إيقاف', next_s:'اللي بعدها', prev_s:'اللي قبلها',
  repeat:'تكرار', volume:'الصوت', needs_internet:'الصوت محتاج نت. باقي التطبيق شغال من غيره.',
- dl_btn:'حمّل', dl_delete:'امسح', dl_done:'اتحمّلت', dl_fail:'التحميل فشل — اتأكد من النت', dl_deleted:'اتمسحت من التليفون', on_phone:'على تليفونك', offline_ok:'شغالة من غير نت', streaming:'بتشتغل بالنت', hot_surahs:'الأكثر تلاوة', all_surahs:'كل السور', less_surahs:'اقفل القايمة', my_downloads:'على تليفونك', dl_hint:'حمّل السورة مرة واحدة، تفضل على تليفونك وتشتغل من غير نت. اللي مش محمّل بيشتغل بالنت.', quran_note:'التلاوة بتتشغل من الإنترنت. حمّل السورة قبل ما تقطع النت لو عايز تسمعها بره.',
+ dl_btn:'حمّل', dl_delete:'امسح', dl_done:'اتحمّلت', dl_fail:'التحميل فشل — اتأكد من النت', dl_deleted:'اتمسحت من التليفون', on_phone:'على تليفونك', offline_ok:'شغالة من غير نت', streaming:'بتشتغل بالنت', hot_surahs:'الأكثر تلاوة', all_surahs:'كل السور', less_surahs:'اقفل القايمة', my_downloads:'على تليفونك', dl_hint:'حمّل السورة مرة واحدة، تفضل على تليفونك وتشتغل من غير نت. اللي مش محمّل بيشتغل بالنت.', quran_note:'التلاوة بتتشغل من الإنترنت. حمّل السورة قبل ما تقطع النت لو عايز تسمعها بره.', watch_video:'شاهد فيديو الشرح', video_sub:'شرح التطبيق من أوله لآخره', video_missing:'الفيديو مش موجود في النسخة دي',
  surahs:'السور', now_playing:'بيتشغل دلوقتي'
 },
 en:{
@@ -1035,7 +1040,7 @@ en:{
 
  reciter:'Reciter', surah:'Surah', play:'Play', pause:'Pause', next_s:'Next', prev_s:'Previous',
  repeat:'Repeat', volume:'Volume', needs_internet:'Audio needs internet. The rest of the app works offline.',
- dl_btn:'Download', dl_delete:'Delete', dl_done:'Downloaded', dl_fail:'Download failed - check your connection', dl_deleted:'Removed from your phone', on_phone:'On your phone', offline_ok:'Works offline', streaming:'Streaming', hot_surahs:'Most listened', all_surahs:'All surahs', less_surahs:'Hide the list', my_downloads:'On your phone', dl_hint:'Download a surah once and it stays on your phone, working with no connection. Anything not downloaded streams.', quran_note:'Recitation streams online. Download a surah before going offline if you want it with you.',
+ dl_btn:'Download', dl_delete:'Delete', dl_done:'Downloaded', dl_fail:'Download failed - check your connection', dl_deleted:'Removed from your phone', on_phone:'On your phone', offline_ok:'Works offline', streaming:'Streaming', hot_surahs:'Most listened', all_surahs:'All surahs', less_surahs:'Hide the list', my_downloads:'On your phone', dl_hint:'Download a surah once and it stays on your phone, working with no connection. Anything not downloaded streams.', quran_note:'Recitation streams online. Download a surah before going offline if you want it with you.', watch_video:'Watch the explainer video', video_sub:'The whole app in one clip', video_missing:'This copy has no explainer video',
  surahs:'Surahs', now_playing:'Now playing'
 }
 };
@@ -1820,6 +1825,35 @@ function sheet(html){
     '<button class="xbtn" onclick="closeSheet()">✕</button><div class="grab"></div>'+html+'</div></div>';
 }
 function closeSheet(){$('#sheetHost').innerHTML=''}
+
+/* ---------- explainer video (relative path: works from APK assets and the site) ---------- */
+function openExplainer(){
+  var h=$('#videoHost');if(!h)return;
+  h.innerHTML='<div class="vfull" onclick="if(event.target===this)closeExplainer()">'+
+    '<button class="vx" aria-label="close" onclick="closeExplainer()">✕</button>'+
+    '<video id="vExp" controls playsinline preload="metadata" src="volten_explainer.mp4"></video>'+
+    '<div class="vmiss hide" id="vMiss">'+t('video_missing')+'</div></div>';
+  h.classList.remove('hide');
+  var v=$('#vExp'),m=$('#vMiss');
+  var triedAssets=false;
+  function miss(){if(!v)return;
+    /* one retry from assets/ (APK layout), then the honest line */
+    if(!triedAssets){triedAssets=true;try{v.src='assets/volten_explainer.mp4';v.load()}catch(e){}return}
+    try{v.pause();v.removeAttribute('src');v.load()}catch(e){}
+    v.classList.add('hide');if(m)m.classList.remove('hide')}
+  if(v){
+    v.addEventListener('error',miss);
+    v.addEventListener('loadedmetadata',function(){
+      if(!v.duration||!isFinite(v.duration)||v.duration<=0)miss();
+    });
+    setTimeout(function(){try{if(v.readyState===0&&v.networkState===3)miss()}catch(e){}},1600);
+  }
+}
+function closeExplainer(){
+  var h=$('#videoHost'),v=$('#vExp');
+  if(v){try{v.pause();v.removeAttribute('src');v.load()}catch(e){}}
+  if(h){h.innerHTML='';h.classList.add('hide')}
+}
 
 /* ---------- nav ---------- */
 var SCRY={},NO_PUSH=false;
@@ -4582,6 +4616,9 @@ function renderProfile(){
     '<div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/></svg></div>'+
     '<div><div class="t">'+t('nav_quran')+'</div><div class="d">'+t('quran_sub')+'</div></div></button>';
 
+  h+='<button class="q" style="width:100%;margin-top:10px" onclick="openExplainer()">'+
+    '<div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><path d="M10.2 9.2v5.6l4.6-2.8z"/></svg></div>'+
+    '<div><div class="t">'+t('watch_video')+'</div><div class="d">'+t('video_sub')+'</div></div></button>';
   h+='<div class="sec-title">'+t('about')+'</div><div class="card"><div class="sm mut" style="line-height:1.8">'+t('about_d')+'</div>'+
     '<div class="divider"></div><div class="kv"><div>'+t('target_kcal')+'</div><div class="v num">'+pl.kcal+' kcal</div></div>'+
     '<div class="kv"><div>'+t('protein')+'</div><div class="v num">'+pl.pr+'g</div></div>'+
