@@ -133,6 +133,7 @@ html[dir="rtl"] select.inp{background-position:20px 22px,26px 22px}
 .chip{padding:8px 13px;border-radius:999px;background:#141416;border:1px solid #2b2b2e;
  font-size:12.5px;font-weight:700;color:#cfcfd4}
 .chip.on{background:rgba(255,21,53,.14);border-color:rgba(255,21,53,.55);color:#ff5c72}
+.flame{width:13px;height:13px;fill:#FF1535;display:inline-block;vertical-align:-1px;margin-inline-start:2px}
 .savedq{display:inline-flex;align-items:center;gap:7px;padding-right:10px}
 .savedq b{color:#ff5c72;font-size:11px;font-weight:900;padding:0 1px;line-height:1}
 .msgimg{max-width:170px;border-radius:12px;display:block;margin-bottom:6px}
@@ -221,7 +222,7 @@ html,body{overscroll-behavior:none}
 .setup .foot{margin-top:auto;padding:18px 0 22px;display:flex;gap:10px}
 
 /* ---------- home ---------- */
-.greet{font-size:24px;font-weight:900;letter-spacing:-.4px;line-height:1.25}
+.greet{font-size:24px;font-weight:900;letter-spacing:-.4px;line-height:1.25;margin-top:6px}
 .greet span{color:var(--red)}
 .today{font-size:12px;color:var(--mut);margin-top:5px}
 .hero{position:relative;overflow:hidden;border-radius:22px;padding:18px;margin-top:14px;
@@ -296,7 +297,7 @@ html,body{overscroll-behavior:none}
 .wd.tr .p{background:var(--red);box-shadow:0 0 10px rgba(255,21,53,.6)}
 .wd.rest .p{background:#2a2a2e}
 .wd.now{border-color:rgba(255,21,53,.6);background:rgba(255,21,53,.08)}
-.wd .n{font-size:9px;color:#7a7a82;margin-top:5px;height:11px;overflow:hidden}
+.wd .n{font-size:9px;color:#7a7a82;margin-top:4px;min-height:14px;line-height:1.5;overflow:visible}
 .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .q{display:flex;align-items:center;gap:10px;padding:14px;border-radius:16px;background:#111113;
  border:1px solid #242428;text-align:start}
@@ -890,7 +891,7 @@ ar:{
  nut_edit:'تعديل', meals_done:'وجبات خلصت',
 
  /* body */
- muscle_map:'خريطة العضلات', front:'قدام', back:'ضهر', history:'سجل التمرين', measurements:'القياسات',
+ muscle_map:'خريطة العضلات', side_f:'قدام', side_b:'ضهر', history:'سجل التمرين', measurements:'القياسات',
  add_measure:'ضيف قياس', waist:'الوسط', chest:'الصدر', arm:'الدراع', thigh:'الفخذ',
  no_history:'لسه مفيش تمارين محفوظة. ابدأ أول تمرين.', no_meas:'لسه مفيش قياسات. ضيف أول واحد.',
  map_hint:'دوس على عضلة تشوف تمارينها.', exercises_for:'تمارين', save_meas:'احفظ القياس',
@@ -1010,7 +1011,7 @@ en:{
  balanced_note:'Built from your height, weight, age and goal. Swap any meal you like.',
  nut_edit:'Edit', meals_done:'meals done',
 
- muscle_map:'Muscle map', front:'Front', back:'Back', history:'Workout history', measurements:'Measurements',
+ muscle_map:'Muscle map', side_f:'Front', side_b:'Back', history:'Workout history', measurements:'Measurements',
  add_measure:'Add measurement', waist:'Waist', chest:'Chest', arm:'Arm', thigh:'Thigh',
  no_history:'No workouts saved yet. Start your first one.', no_meas:'No measurements yet. Add the first.',
  map_hint:'Tap a muscle to see its exercises.', exercises_for:'Exercises', save_meas:'Save',
@@ -1662,7 +1663,8 @@ function weekStats(ws){
     if(d>today)continue;
     if(!isPlanned(d))continue;
     planned++;
-    if(done[dayKey(d)])hit++; else missed++;
+    if(done[dayKey(d)])hit++;
+    else if(dayKey(d)!==dayKey())missed++;   /* today is not missed yet, the day is not over */
   }
   return {planned:planned,hit:hit,missed:missed,ok:planned>0&&missed===0};
 }
@@ -3977,7 +3979,7 @@ function renderHome(){
   /* stats */
   var streak=streakWeeks();
   h+='<div class="stat"><div class="s"><div class="v num">'+wk+'<span class="sm mut">/'+wkTarget+'</span></div><div class="l">'+t('this_week_d')+'</div></div>'+
-     '<div class="s'+(streak>0?' on':'')+'"><div class="v num">'+streak+'<span class="sm mut">'+(streak>0?' 🔥':'')+'</span></div><div class="l">'+t('streak_w')+'</div></div>'+
+     '<div class="s'+(streak>0?' on':'')+'"><div class="v num">'+streak+'<span class="sm mut">'+(streak>0?'<svg class="flame" viewBox="0 0 24 24"><path d="M12 2.6c3.2 3.9 4.8 6.6 4.8 9.1a4.8 4.8 0 1 1-9.6 0c0-2.5 1.6-5.2 4.8-9.1z"/></svg>':'')+'</span></div><div class="l">'+t('streak_w')+'</div></div>'+
      '<div class="s"><div class="v num">'+done+'<span class="sm mut">/4</span></div><div class="l">'+t('meals')+'</div></div>'+
      '<div class="s"><div class="v num">'+(nd.w||0)+'<span class="sm mut">/8</span></div><div class="l">'+t('water')+'</div></div></div>';
 
@@ -4321,8 +4323,8 @@ function renderBody(){
     }).join('')+'</div></div>';
   if(BODY.tab==='map'){
     h+='<div class="maptabs"><div class="seg" style="flex:1">'+
-      '<button class="'+(BODY.side==='f'?'on':'')+'" onclick="BODY.side=\'f\';renderBody()">'+t('front')+'</button>'+
-      '<button class="'+(BODY.side==='b'?'on':'')+'" onclick="BODY.side=\'b\';renderBody()">'+t('back')+'</button></div></div>';
+      '<button class="'+(BODY.side==='f'?'on':'')+'" onclick="BODY.side=\'f\';renderBody()">'+t('side_f')+'</button>'+
+      '<button class="'+(BODY.side==='b'?'on':'')+'" onclick="BODY.side=\'b\';renderBody()">'+t('side_b')+'</button></div></div>';
     h+='<div class="mlegend" style="margin:2px 0 10px">';
     Object.keys(MUSCLES).forEach(function(m){
       if(MUSCLES[m].side!==BODY.side)return;
