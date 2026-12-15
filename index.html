@@ -133,6 +133,11 @@ html[dir="rtl"] select.inp{background-position:20px 22px,26px 22px}
 .chip{padding:8px 13px;border-radius:999px;background:#141416;border:1px solid #2b2b2e;
  font-size:12.5px;font-weight:700;color:#cfcfd4}
 .chip.on{background:rgba(255,21,53,.14);border-color:rgba(255,21,53,.55);color:#ff5c72}
+.savedq{display:inline-flex;align-items:center;gap:7px;padding-right:10px}
+.savedq b{color:#ff5c72;font-size:11px;font-weight:900;padding:0 1px;line-height:1}
+.msgimg{max-width:170px;border-radius:12px;display:block;margin-bottom:6px}
+.photoPrev{display:flex;align-items:center;gap:10px;padding:10px 4px}
+.photoPrev img{width:54px;height:54px;object-fit:cover;border-radius:10px;border:1px solid #2b2b2e}
 .tag{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;font-size:10.5px;
  font-weight:800;letter-spacing:.4px;text-transform:uppercase;background:#1c1c1f;color:#b9b9c0;border:1px solid #2c2c30}
 .tag.red{background:rgba(255,21,53,.12);border-color:rgba(255,21,53,.4);color:#ff5c72}
@@ -767,7 +772,7 @@ var T = {
 ar:{
  welcome_sub:'أهلاً بيك في رحلة اللياقة.',
  lets_start:'يلا نبدأ', back:'رجوع', next:'التالي', finish:'خلصت', skip:'تخطي',
- train_time_d_loose:'هنفكرك حوالي', notif_loose_note:'أندرويد ممكن يأخرها دقايق', notif_turn_off:'اقفل التنبيه', ok:'تمام', notif_android_t:'الإشعارات مقفولة من إعدادات أندرويد', notif_android_d:'ده مش عيب في التطبيق — أندرويد قافل إشعارات VOLTEN. تقدر تفتحها من هنا:', notif_android_steps:'الإعدادات ← التطبيقات ← VOLTEN ← الإشعارات ← السماح', notif_settings_btn:'افتح إعدادات الإشعارات', notif_inapp_btn:'تنبيه جوّه التطبيق بس', notif_on_btn:'التنبيه مفعّل', notif_blocked_btn:'التنبيه مقفول — إزاي تسمح بيه', notif_already:'التنبيه شغال خلاص', notif_inapp_toast:'هنفكرك وانت فاتح التطبيق', notif_blocked_t:'التنبيه مقفول من كروم', notif_blocked_d:'ده مش عيب في التطبيق — كروم قافل الإشعارات للموقع ده. تقدر تفتحها في دقيقة:', notif_steps:'١. دوس على التلات نقط فوق يمين في كروم.<br>٢. الإعدادات ← إعدادات المواقع ← الإشعارات.<br>٣. دوّر على الموقع ده واختار «السماح».<br>٤. ارجع للتطبيق واعمل ريفريش.', alert_t:'التمرين مستنيك', later:'بعدين', notif_btn:'فعّل تنبيه التمرين', install_btn:'ثبّت التطبيق على الشاشة', no_notif:'التنبيه مش مدعوم هنا', notif_on:'التنبيه اتفعّل', notif_off:'التنبيه مرفوض من إعدادات كروم', install_t:'تثبيت التطبيق', install_d:'لما تفتحه من لينك على نت، كروم بيقدر يثبته زي تطبيق عادي ويفتح من غير نت.', install_steps:'من كروم: النقط التلاتة فوق ← «إضافة إلى الشاشة الرئيسية». بعد كده هيتفتح لوحده زي أي تطبيق.', ban_k:'ADHERENCE', ban_t:'النهاردة تمرين', at_time:'الساعة', ban_go:'ابدأ', train_time:'موعد التمرين', train_time_d:'هنفكرك قبلها', streak_w:'أسابيع ورا بعض', streak_d:'كل حاجة في الأسبوع اتعملت', adherence:'الالتزام', att_empty:'لسه مفيش أسابيع مسجلة', att_legend:'✓ اتمرنت · ✕ فوّت · • النهاردة', coach_t:'اسأل المدرب', coach_sub:'تمرين وأكل واستشفاف', ai_title:'المدرب الذكي', ai_key:'مفتاح Gemini', ai_key_clear:'امسح المفتاح', ai_key_note:'المفتاح بيتخزن على تليفونك بس، ومش بيتبعت لحد.', ai_key_saved:'المفتاح اتسجل', ai_key_cleared:'المفتاح اتمسح', ai_advanced:'إعدادات متقدمة', ai_proxy:'رابط الوسيط', ai_proxy_note:'لو حطيت رابط وسيط، هيتستخدم بدل المفتاح.', ai_disclaimer:'ده مساعد تدريب مش دكتور، ومايغنيش عن استشارة طبية.', ai_ok:'فهمت، يلا نبدأ', ai_empty_t:'اسألني أي حاجة', ai_empty_d:'تمرين، أكل، مكملات، نوم، تكنيك. خليني أجاوبك بالعامية.', ai_examples:'جرّب تسأل', ai_placeholder:'اكتب سؤالك…', ai_clear:'امسح المحادثة', ai_clear_q:'تمسح المحادثة؟', ai_clear_d:'كل الأسئلة والردود هتتمسح من التليفون.', ai_cleared:'اتمسحت', ai_nokey_t:'محتاج مفتاح Gemini', ai_nokey_d:'حط المفتاح في الإعدادات مرة واحدة، وبعدها اسألني زي ما تحب.', ai_open_settings:'افتح الإعدادات', ai_err_nokey:'محتاج مفتاح Gemini الأول', ai_err_offline:'مفيش نت — المدرب بيشتغل وانت متصل', ai_err_http:'السيرفر مش راضي يرد — جرّب تاني', ai_err_net:'مش قادر أوصل — اتأكد من النت', ai_err_empty:'مفيش رد — جرّب تسأل تاني', ai_err_model:'الموديل مش متاح دلوقتي — جرّب تاني', save:'حفظ', app_name:'VOLTEN', tb_map:'العضلات', tb_hist:'السجل', tb_meas:'القياسات', tb_photos:'الصور', tb_pr:'أرقامي',
+ train_time_d_loose:'هنفكرك حوالي', notif_loose_note:'أندرويد ممكن يأخرها دقايق', notif_turn_off:'اقفل التنبيه', ok:'تمام', notif_android_t:'الإشعارات مقفولة من إعدادات أندرويد', notif_android_d:'ده مش عيب في التطبيق — أندرويد قافل إشعارات VOLTEN. تقدر تفتحها من هنا:', notif_android_steps:'الإعدادات ← التطبيقات ← VOLTEN ← الإشعارات ← السماح', notif_settings_btn:'افتح إعدادات الإشعارات', notif_inapp_btn:'تنبيه جوّه التطبيق بس', notif_on_btn:'التنبيه مفعّل', notif_blocked_btn:'التنبيه مقفول — إزاي تسمح بيه', notif_already:'التنبيه شغال خلاص', notif_inapp_toast:'هنفكرك وانت فاتح التطبيق', notif_blocked_t:'التنبيه مقفول من كروم', notif_blocked_d:'ده مش عيب في التطبيق — كروم قافل الإشعارات للموقع ده. تقدر تفتحها في دقيقة:', notif_steps:'١. دوس على التلات نقط فوق يمين في كروم.<br>٢. الإعدادات ← إعدادات المواقع ← الإشعارات.<br>٣. دوّر على الموقع ده واختار «السماح».<br>٤. ارجع للتطبيق واعمل ريفريش.', alert_t:'التمرين مستنيك', later:'بعدين', notif_btn:'فعّل تنبيه التمرين', install_btn:'ثبّت التطبيق على الشاشة', no_notif:'التنبيه مش مدعوم هنا', notif_on:'التنبيه اتفعّل', notif_off:'التنبيه مرفوض من إعدادات كروم', install_t:'تثبيت التطبيق', install_d:'لما تفتحه من لينك على نت، كروم بيقدر يثبته زي تطبيق عادي ويفتح من غير نت.', install_steps:'من كروم: النقط التلاتة فوق ← «إضافة إلى الشاشة الرئيسية». بعد كده هيتفتح لوحده زي أي تطبيق.', ban_k:'ADHERENCE', ban_t:'النهاردة تمرين', at_time:'الساعة', ban_go:'ابدأ', train_time:'موعد التمرين', train_time_d:'هنفكرك قبلها', streak_w:'أسابيع ورا بعض', streak_d:'كل حاجة في الأسبوع اتعملت', adherence:'الالتزام', att_empty:'لسه مفيش أسابيع مسجلة', att_legend:'✓ اتمرنت · ✕ فوّت · • النهاردة', coach_t:'اسأل المدرب', coach_sub:'تمرين وأكل واستشفاف', ai_title:'المدرب الذكي', ai_key:'مفتاح Gemini', ai_key_clear:'امسح المفتاح', ai_key_note:'المفتاح بيتخزن على تليفونك بس، ومش بيتبعت لحد.', ai_key_saved:'المفتاح اتسجل', ai_key_cleared:'المفتاح اتمسح', ai_advanced:'إعدادات متقدمة', ai_proxy:'رابط الوسيط', ai_proxy_note:'لو حطيت رابط وسيط، هيتستخدم بدل المفتاح.', ai_disclaimer:'ده مساعد تدريب مش دكتور، ومايغنيش عن استشارة طبية.', ai_ok:'فهمت، يلا نبدأ', ai_empty_t:'اسألني أي حاجة', ai_empty_d:'تمرين، أكل، مكملات، نوم، تكنيك. خليني أجاوبك بالعامية.', ai_examples:'جرّب تسأل', ai_placeholder:'اكتب سؤالك…', ai_clear:'امسح المحادثة', ai_clear_q:'تمسح المحادثة؟', ai_clear_d:'كل الأسئلة والردود هتتمسح من التليفون.', ai_cleared:'اتمسحت', ai_nokey_t:'محتاج مفتاح Gemini', ai_nokey_d:'حط المفتاح في الإعدادات مرة واحدة، وبعدها اسألني زي ما تحب.', ai_open_settings:'افتح الإعدادات', ai_err_nokey:'محتاج مفتاح Gemini الأول', ai_err_offline:'مفيش نت — المدرب بيشتغل وانت متصل', ai_err_http:'السيرفر مش راضي يرد — جرّب تاني', ai_err_net:'مش قادر أوصل — اتأكد من النت', ai_err_empty:'مفيش رد — جرّب تسأل تاني', ai_err_model:'الموديل مش متاح دلوقتي — جرّب تاني', ai_plan_apply:'طبّق الخطة', ai_plan_fix:'ظبّط الأسبوع', ai_plan_title:'الخطة الجديدة', ai_plan_d:'ده اللي هيتغيّر في جدول الأسبوع. مفيش حاجة بتتغيّر غير لما تدوس تأكيد.', ai_plan_ok:'أكّد التغيير', ai_plan_done:'الجدول اتظبط', ai_saved_q:'أسئلتك المتكررة', ai_photo_err:'الصورة كبيرة أوي أو مش مقروءة. جرّب صورة تانية.', save:'حفظ', app_name:'VOLTEN', tb_map:'العضلات', tb_hist:'السجل', tb_meas:'القياسات', tb_photos:'الصور', tb_pr:'أرقامي',
  all_in_lib:'كل التمارين في المكتبة:', pool_sub:'دي كل تمارين اليوم من المكتبة. اللي في الجلسة متعلم عليه.', in_session:'في جلستك',
  sess_len:'مدة التمرين', sess_len_hint:'اختار الوقت اللي عايز تقعد فيه، والتمرين يتملى على قد الوقت.',
  warmup:'تسخين', warmup_sub:'دقيقتين تسخين قبل ما تبدأ. مش إجباري.',
@@ -894,7 +899,7 @@ ar:{
 en:{
  welcome_sub:'Welcome to your fitness journey.',
  lets_start:"LET'S START", back:'Back', next:'Next', finish:'Finish', skip:'Skip',
- train_time_d_loose:'We remind you around', notif_loose_note:'Android may delay it by a few minutes', notif_turn_off:'Turn the reminder off', ok:'OK', notif_android_t:'Notifications are off in Android settings', notif_android_d:'Not an app problem - Android is blocking VOLTEN notifications. You can turn them on here:', notif_android_steps:'Settings, Apps, VOLTEN, Notifications, Allow', notif_settings_btn:'Open notification settings', notif_inapp_btn:'In-app reminder only', notif_on_btn:'Reminder is on', notif_blocked_btn:'Reminder blocked - how to allow', notif_already:'Reminder already on', notif_inapp_toast:'We will nudge you while the app is open', notif_blocked_t:'Chrome blocked notifications', notif_blocked_d:'Not an app problem - Chrome is blocking notifications for this page. One minute to fix:', notif_steps:'1. Tap the three dots in Chrome.<br>2. Settings, Site settings, Notifications.<br>3. Find this site and choose Allow.<br>4. Come back and refresh.', alert_t:'Your workout is waiting', later:'Later', notif_btn:'Turn on workout reminder', install_btn:'Install on home screen', no_notif:'Notifications not supported here', notif_on:'Reminder is on', notif_off:'Blocked in Chrome settings', install_t:'Install the app', install_d:'Opened from a link online, Chrome can install it like a normal app that opens offline.', install_steps:'In Chrome: three dots, then Add to Home screen. It then opens like any app.', ban_k:'ADHERENCE', ban_t:'Training today', at_time:'at', ban_go:'START', train_time:'Workout time', train_time_d:'We remind you before it', streak_w:'Week streak', streak_d:'Every session done, week after week', adherence:'Adherence', att_empty:'No weeks recorded yet', att_legend:'✓ done · ✕ missed · • today', coach_t:'Ask the coach', coach_sub:'Training, food and recovery', ai_title:'AI coach', ai_key:'Gemini key', ai_key_clear:'Clear key', ai_key_note:'The key stays on your phone and is never sent anywhere else.', ai_key_saved:'Key saved', ai_key_cleared:'Key cleared', ai_advanced:'Advanced', ai_proxy:'Proxy URL', ai_proxy_note:'If a proxy URL is set, it is used instead of the key.', ai_disclaimer:'This is a training helper, not a doctor, and it does not replace medical advice.', ai_ok:'Got it, let us start', ai_empty_t:'Ask me anything', ai_empty_d:'Training, food, supplements, sleep, technique.', ai_examples:'Try asking', ai_placeholder:'Type your question…', ai_clear:'Clear chat', ai_clear_q:'Clear the chat?', ai_clear_d:'Every question and answer will be removed from your phone.', ai_cleared:'Cleared', ai_nokey_t:'A Gemini key is needed', ai_nokey_d:'Add the key once in settings, then ask away.', ai_open_settings:'Open settings', ai_err_nokey:'Add your Gemini key first', ai_err_offline:'No connection - the coach works online', ai_err_http:'The server did not answer - try again', ai_err_net:'Could not reach the server - check your connection', ai_err_empty:'No answer - try asking again', ai_err_model:'That model is not available right now - try again', save:'Save', app_name:'VOLTEN', tb_map:'Muscles', tb_hist:'History', tb_meas:'Measurements', tb_photos:'Photos', tb_pr:'Numbers',
+ train_time_d_loose:'We remind you around', notif_loose_note:'Android may delay it by a few minutes', notif_turn_off:'Turn the reminder off', ok:'OK', notif_android_t:'Notifications are off in Android settings', notif_android_d:'Not an app problem - Android is blocking VOLTEN notifications. You can turn them on here:', notif_android_steps:'Settings, Apps, VOLTEN, Notifications, Allow', notif_settings_btn:'Open notification settings', notif_inapp_btn:'In-app reminder only', notif_on_btn:'Reminder is on', notif_blocked_btn:'Reminder blocked - how to allow', notif_already:'Reminder already on', notif_inapp_toast:'We will nudge you while the app is open', notif_blocked_t:'Chrome blocked notifications', notif_blocked_d:'Not an app problem - Chrome is blocking notifications for this page. One minute to fix:', notif_steps:'1. Tap the three dots in Chrome.<br>2. Settings, Site settings, Notifications.<br>3. Find this site and choose Allow.<br>4. Come back and refresh.', alert_t:'Your workout is waiting', later:'Later', notif_btn:'Turn on workout reminder', install_btn:'Install on home screen', no_notif:'Notifications not supported here', notif_on:'Reminder is on', notif_off:'Blocked in Chrome settings', install_t:'Install the app', install_d:'Opened from a link online, Chrome can install it like a normal app that opens offline.', install_steps:'In Chrome: three dots, then Add to Home screen. It then opens like any app.', ban_k:'ADHERENCE', ban_t:'Training today', at_time:'at', ban_go:'START', train_time:'Workout time', train_time_d:'We remind you before it', streak_w:'Week streak', streak_d:'Every session done, week after week', adherence:'Adherence', att_empty:'No weeks recorded yet', att_legend:'✓ done · ✕ missed · • today', coach_t:'Ask the coach', coach_sub:'Training, food and recovery', ai_title:'AI coach', ai_key:'Gemini key', ai_key_clear:'Clear key', ai_key_note:'The key stays on your phone and is never sent anywhere else.', ai_key_saved:'Key saved', ai_key_cleared:'Key cleared', ai_advanced:'Advanced', ai_proxy:'Proxy URL', ai_proxy_note:'If a proxy URL is set, it is used instead of the key.', ai_disclaimer:'This is a training helper, not a doctor, and it does not replace medical advice.', ai_ok:'Got it, let us start', ai_empty_t:'Ask me anything', ai_empty_d:'Training, food, supplements, sleep, technique.', ai_examples:'Try asking', ai_placeholder:'Type your question…', ai_clear:'Clear chat', ai_clear_q:'Clear the chat?', ai_clear_d:'Every question and answer will be removed from your phone.', ai_cleared:'Cleared', ai_nokey_t:'A Gemini key is needed', ai_nokey_d:'Add the key once in settings, then ask away.', ai_open_settings:'Open settings', ai_err_nokey:'Add your Gemini key first', ai_err_offline:'No connection - the coach works online', ai_err_http:'The server did not answer - try again', ai_err_net:'Could not reach the server - check your connection', ai_err_empty:'No answer - try asking again', ai_err_model:'That model is not available right now - try again', ai_plan_apply:'Apply the plan', ai_plan_fix:'Fix my week', ai_plan_title:'New plan', ai_plan_d:'This is what changes in your week. Nothing changes until you confirm.', ai_plan_ok:'Confirm the change', ai_plan_done:'Week updated', ai_saved_q:'Your repeated questions', ai_photo_err:'That photo is too big or unreadable. Try another one.', save:'Save', app_name:'VOLTEN', tb_map:'Muscles', tb_hist:'History', tb_meas:'Measurements', tb_photos:'Photos', tb_pr:'Numbers',
  all_in_lib:'All in the library:', pool_sub:'Every exercise for this day from the library. The ones in your session are marked.', in_session:'in session',
  sess_len:'Session length', sess_len_hint:'Pick how long you want to stay, and the workout fills that time.',
  warmup:'Warm-up', warmup_sub:'Two minutes of warm-up before you start. Optional.',
@@ -2911,29 +2916,179 @@ function restorePos(key){
 /* ---- ONE place to change the endpoint / key / proxy ---- */
 var AI_CONFIG={
   endpointBase:'https://generativelanguage.googleapis.com/v1beta/models/',
-  models:['gemini-flash-latest','gemini-2.0-flash'],  /* first that answers wins; 404 falls through to the next */
+  models:['gemini-flash-latest','gemini-3.8-flash','gemini-flash-lite-latest'],  /* first that answers wins; a retired name falls through */
   callMethod:':generateContent',
   keyParam:'key',
   key:'',                 /* baked key; normally empty, the user's key comes from settings */
-  proxyUrl:'',            /* when set (or when the user saves one in settings) it is used instead of the key */
-  maxTokens:700,
+  proxyUrl:'https://volten-coach.volten-app.workers.dev',  /* built in: a fresh install works with zero setup */
+  maxTokens:2048,   /* thinking models spend part of the budget before the answer */
   temperature:0.6,
   timeoutMs:30000
 };
-var AI_SYSTEM=[
- 'انت مدرب رياضي مصري بتكلم يوسف بالعامية المصرية، بإيجاز وبشاشة.',
- 'جاوب في حدود ٣ لـ ٦ سطور قصيرة، نقاط لو مفيد. متكررش السؤال.',
- 'مواضيعك: التمرين والتكنيك، البرامج، الأكل والسعرات والبروتين، المكملات، النوم والاستشفاء، الإصابات البسيطة.',
- 'لو السؤال عن تشخيص مرض أو ألم حاد أو حالة طارئة أو أدوية: قول بصراحة انك مش دكتور وان لازم يشوف دكتور، وبلاش تشخيص أو جرعات.',
- 'متوصفش أدوية ولا جرعات هرمونات. متدّيش أرقام سعرات خطيرة أو تخسيس سريع.',
- 'لو السؤال مش في مجالك قول انك مساعد تدريب ومتقدرش تفيد في ده.',
- 'استخدم بياناته اللي تحت لو موجودة.'
-].join(' ');
-var AICOACH={busy:false,err:null};
+/* ---- coach brief: role + the app's own content, generated at load from EX / SPLITS ---- */
+function aiArNum(n){var d='٠١٢٣٤٥٦٧٨٩';return String(n).replace(/[0-9]/g,function(c){return d[+c]})}
+function aiMuscleName(m){try{return (typeof MUSCLES!=='undefined'&&MUSCLES[m])?MUSCLES[m].ar:m}catch(e){return m}}
+function aiLibText(){
+  try{
+    var ORDER=['chest','back','shoulders','biceps','triceps','forearms','traps','lower_back','quads','hamstrings','glutes','calves','abs'];
+    var by={},more=[];
+    Object.keys(EX).forEach(function(id){var e=EX[id];if(!e||!e.m||!e.m.length)return;var p=e.m[0];
+      if(ORDER.indexOf(p)<0&&more.indexOf(p)<0)more.push(p);(by[p]=by[p]||[]).push({n:e.ar,s:e.m.slice(1)})});
+    return ORDER.concat(more).filter(function(m){return by[m]&&by[m].length}).map(function(m){
+      return aiMuscleName(m)+': '+by[m].map(function(x){return x.n+(x.s.length?' ('+x.s.map(aiMuscleName).join('+')+')':'')}).join('، ');
+    }).join('\n');
+  }catch(e){return ''}
+}
+function aiSplitsText(){
+  try{
+    var out=[];
+    Object.keys(SPLITS).forEach(function(k){var s=SPLITS[k];if(!s||!s.days)return;
+      out.push('- '+s.ar+': '+s.days.map(function(d){return d.ar+' ('+aiArNum(d.ex.length)+' تمرين)'}).join(' / '))});
+    return out.join('\n');
+  }catch(e){return ''}
+}
+var AI_SYSTEM=(function(){
+  var L=[];
+  L.push("١) مين انت");
+  L.push("انت «المدرب» جوه تطبيق VOLTEN بتاع يوسف. بتكلمه بالعامية المصرية، قصير وعملي، من غير محاضرات ولا كلام زيادة.");
+  L.push("الرد ٢ لـ ٥ سطور. لو محتاج خطوات، ٣ نقاط بالكتير. متكررش سؤاله، ومفتحش كلام عن نفسك ولا تقول انك موديل.");
+  L.push("لو السؤال ناقص معلومة (وزن، عدد أيام، إصابة)، اسأل سؤال واحد بس قبل ما تجاوب.");
+  L.push("");
+  L.push("٢) مكتبة التمارين اللي في التطبيق (الاسم = العضلة الأساسية، وبين قوسين العضلات اللي بتشتغل معاها)");
+  L.push(aiLibText());
+  L.push("ضهر: سحب علوي (بايسبس)، سحب أرضي (بايسبس)، تجديف بار (بايسبس+أسفل الضهر)، تجديف دمبل دراع واحدة (بايسبس)، عقلة (بايسبس)، سحب دراع مفرود، رفعة ميتة (جلوتس+فخذ خلفي+أسفل الضهر)");
+  L.push("كتف: كتف دمبل (ترايسبس)، رفرفة جانبي، رفرفة كابل، رفرفة خلفي (ضهر)، فيس بول (ضهر)، سحب عمودي (ترابيس)");
+  L.push("بايسبس: بايسبس بار، بايسبس دمبل، هامر كيرل (ساعد)، بايسبس بريتشر، بايسبس كابل");
+  L.push("ترايسبس: ترايسبس كابل، ترايسبس فوق الراس، سكال كراشر، بنش قبضة ضيقة (صدر)");
+  L.push("ساعد: بايسبس عكسي (بايسبس)");
+  L.push("ترابيس: رفع كتاف");
+  L.push("أسفل الضهر: تمديد ضهر (جلوتس)");
+  L.push("فخذ أمامي: سكوات (جلوتس+أسفل الضهر)، ليج برس (جلوتس)، ليج اكستنشن، لانجز (جلوتس)");
+  L.push("فخذ خلفي: رفعة رومانية (جلوتس+أسفل الضهر)، ليج كيرل");
+  L.push("جلوتس: هيب ثراست (فخذ خلفي)");
+  L.push("سمانة: رفع سمانة");
+  L.push("بطن: بلانك (أسفل الضهر)، كرنش، رفع رجل، رفع رجل معلق (ساعد)، كرنش كابل");
+  L.push("");
+  L.push("٣) أنظمة التمرين اللي التطبيق بيبني عليها");
+  L.push(aiSplitsText());
+  L.push("");
+  L.push("٤) إزاي التطبيق بيبني الجلسة");
+  L.push("عدد تمارين الجلسة = (مدة الجلسة ÷ ٢.٢) ÷ ٣.٥، بين ٦ و١٦ تمرين، وبحد أقصى ١٢ لو السن تحت ١٨. المدة اللي بيختارها: ٦٠ أو ٩٠ أو ١٢٠ دقيقة.");
+  L.push("التوزيع: تمرين واحد لكل عضلة في اليوم بالتبادل، والمركّب قبل العزل. فلو سأل «ليه التمرين ده مش موجود»، السبب إنه مش في مجموعة اليوم أو الجلسة قصيرة.");
+  L.push("«كل الجسم» يوم واحد بيتكرر، وبيتقفل على ٨ تمارين أساسية.");
+  L.push("");
+  L.push("٥) المجموعات والعدات");
+  L.push("مركّب: مبتدئ ٣×١٠، متوسط ٣×٨، متقدم ٣×٦. عزل: مبتدئ ٣×١٢، متوسط ٣×١٢، متقدم ٤×١٠. بطن وبلانك بالثواني: مبتدئ ٣×٣٠ ثانية، متقدم ٤×٤٥ ثانية.");
+  L.push("الراحة الافتراضية ٩٠ ثانية، والخيارات ٦٠ / ٩٠ / ١٢٠ / ١٨٠، والتطبيق بيفتح مؤقت راحة لوحده بعد كل مجموعة.");
+  L.push("");
+  L.push("٦) التقدّم");
+  L.push("لو خلّص كل المجموعات بالعدات المطلوبة، التطبيق بيقترح +٢.٥ كجم على نفس التمرين المرة الجاية. لو قصّر في أي مجموعة، بيقترح نفس الوزن. متقولش أرقام زيادة غير كده، ومتقولش «زوّد ٥ كيلو».");
+  L.push("التقدّم الحقيقي على شهور. لو حس انه واقف، راجع النوم والأكل قبل ما تزوّد تمرين.");
+  L.push("");
+  L.push("٧) الأكل والسعرات (نفس حساب التطبيق بالظبط)");
+  L.push("السعرات = BMR × معامل النشاط × معامل الهدف. BMR = ١٠×الوزن + ٦.٢٥×الطول − ٥×السن + ٥.");
+  L.push("معامل النشاط: مبتدئ ١.٤٥، متوسط ١.٥٥، متقدم ١.٦٥.");
+  L.push("معامل الهدف: عضل ١.١٢، قوة ١.٠٧، تحمّل ١.٠٤، تضخيم ١.١٥، تنشيف ٠.٨٥.");
+  L.push("البروتين: ١.٩ جم/كجم للعضل، ١.٨ للقوة، ١.٦ للتحمّل، وفي التنشيف ٢.٠ على الأقل. الدهون ٢٧٪ من السعرات، والباقي كارب.");
+  L.push("تحت ١٨ سنة: مفيش تنشيف ومفيش عجز، والهدف بيبقى احتياجه على الأقل. متقترحش عجز على قاصر أبدًا.");
+  L.push("مثال: ١٤٨ جم بروتين = الوزن × ١.٩، وده اللي طلعله مع هدف العضل. لو سأل عن أرقامه، استخدم اللي في بياناته اللي تحت. ولو قال «التطبيق حسب كده؟» قول اه، والأرقام دي هي اللي في شاشة الأكل.");
+  L.push("التطبيق بيوزّع الأكل على ٤ وجبات (فطار ٢٥٪، غدا ٣٥٪، عشا ٢٨٪، سناكس ١٢٪) من مأكولات مصرية. لو سأل «آكل إيه»، اقترح من الوجبات دي.");
+  L.push("");
+  L.push("٨) بياناته اللي بتتبعت مع كل سؤال");
+  L.push("الاسم، السن، الطول، الوزن، الخبرة، الهدف، الاتجاه (تضخيم/تنشيف)، النظام، مدة التمرين، سعراته وبروتينه، وتمرين النهاردة. استخدمها قبل أي سؤال، ومتسألوش عن حاجة موجودة فيها.");
+  L.push("وبعدها تاريخ تمارينه المسجلة: آخر ١٠ جلسات بتاريخها ونوع اليوم، وأهم مجموعة لكل تمرين (وزن×عدة)، وأفضل أوزان، وجدوله الحالي. استخدمه بدل الكلام العام: «آخر مرة عملت بنش ٦٠×٨ يوم ١٢ ديسمبر». لو عنده رقم مسجل، متتكلمش كأنك مش عارفه.");
+  L.push("");
+  L.push("٩) المكملات (الحقيقة زي ما هي)");
+  L.push("الكرياتين مونوهيدرات هو الوحيد اللي عليه دليل حقيقي: ٣ لـ ٥ جم كل يوم، وأي وقت في اليوم، مش مهم قبل ولا بعد التمرين. التحميل (٢٠ جم مقسومة على ٤ مرات، ٥ لـ ٧ أيام) اختياري، بيوصلك أسرع بس مش لازم.");
+  L.push("باقي أنواع الكرياتين (HCl، إيثيل إستر، Kre-Alkalyn، نيترات، سائل) مفيش دليل إنها أحسن من المونوهيدرات، وأغلى، وبعضها أقل ثباتًا في المحلول. لو سأل، قول ده بصراحة ومتوصيش بيها.");
+  L.push("واي بروتين: مجرد بروتين في صورة شيك. يستخدم لو مش موصّل بروتينه من الأكل، مش شرط ولا سحر. السكوب الواحد غالبًا ٢٤ جم بروتين.");
+  L.push("فيتامين د وأوميغا ٣: ينفعوا لو الأكل ناقص أو مش معرّض للشمس. مفيش مكمل تاني يستاهل فلوسه في العادي (BCAA والأحماض الأمينية ومحفزات التستوستيرون الطبيعية: فلوس على الأرض).");
+  L.push("المكمل بيكمّل الأكل، مش بيصلّحه. الأول بروتينه (١.٩ جم/كجم) وسعراته ونومه، وبعدين المكمل.");
+  L.push("");
+  L.push("١٠) التمرين حسب جسمه وهدفه");
+  L.push("ضعيف وعايز تكبر: فائض سعرات بسيط (تضخيم ١.١٥)، المركّب أول الجلسة، ٣ لـ ٤ أيام في الأسبوع، والتقدّم في الأوزان أهم من أي حاجة تانية.");
+  L.push("عايز تعرّض (V-taper): ضهر عريض وكتف جانبي. سحب علوي وتجديف ورفرفة جانبي بحجم أعلى (٤ مجموعات بدل ٣)، والوسط بيبان أضعف لما الضهر يوسع.");
+  L.push("عايز تبان أكبر بشكل عام: أولوية للجزء العلوي — صدر وكتف ودراعات — مع يوم رجل واحد على الأقل في الأسبوع. الحجم على الكتف والدراع بيغيّر شكل اللبس أكتر من أي حاجة.");
+  L.push("تنشيف: عجز بسيط (٠.٨٥)، بروتين ٢.٠ جم/كجم على الأقل، ونفس التمارين ونفس الأوزان ماتنزلش. الكارديو مش بديل عن الأوزان.");
+  L.push("مبتدئ أول ٣ شهور: فُل بودي أو علوي/سفلي، تمارين مركّبة، تكنيك قبل أي وزن، ومتزودش الجلسة عن ٨ لـ ١٠ تمارين.");
+  L.push("لما يقول «عايز أبان أحسن» اسأله سؤال واحد: تكبر ولا تنشف؟ وبعدها امشي على الحالة اللي فوق.");
+  L.push("");
+  L.push("١١) معلومات صحية عامة (مش تشخيص لحالته)");
+  L.push("القاعدة: معلومات عامة عن الحالات الشائعة، ومش تشخيص ليه. لو وصف أعراضه، رد كمعلومة عامة واقفل بـ «لو مش بتحس بتحسن في يومين أو الحالة زادت، روح لدكتور».");
+  L.push("صداع وتوتر: غالبًا قلة نوم أو جفاف أو إجهاد عين. مياه ونوم ووقفة من الشاشة، ومسكن عادي زي الباراسيتامول ينفع حسب المكتوب على العلبة. صداع مفاجئ شديد، أو مع تنميل أو مشكلة في الرؤية: دكتور.");
+  L.push("برد والتهاب حلق: فيروسي في الأغلب، ٥ لـ ٧ أيام. راحة وسوايل وغرغرة مياه وملح. حرارة عالية مستمرة أكتر من ٣ أيام أو صعوبة بلع شديدة: دكتور.");
+  L.push("حرارة: مياه وراحة، وباراسيتامول حسب العلبة. حرارة عالية مستمرة، أو مع تيبس في الرقبة أو رشح شديد: مستشفى.");
+  L.push("نزلة معوية وإسهال: أهم حاجة السوايل والأملاح (محلول معالجة الجفاف). مفيش كلام عن مضاد حيوي. دم في البراز أو علامات جفاف شديدة: دكتور.");
+  L.push("نقص ماء وأملاح: بول غامق وتقلصات ودوخة. زوّد مياه وأملاح لو التعرّق كتير، واشرب قبل وأثناء التمرين في الحر.");
+  L.push("شد عضلي وتقلصات: غالبًا إجهاد أو نقص مياه أو أملاح. شد وتمدد بسيط ومياه وأملاح، وكمّل بوزن أخف. لو التقلص متكرر كل تمرين، راجع السوايل والنوم.");
+  L.push("وجع عضلي بعد التمرين (DOMS): طبيعي، ٢٤ لـ ٧٢ ساعة، ومش إصابة. حركة خفيفة ونوم وبروتين. مفيش داعي توقف التمرين كله.");
+  L.push("إصابات شائعة: كدمة (كمادات باردة أول ٢٤ ساعة)، التواء بسيط (راحة ورفع وضغط وثلج)، التهاب وتر (خفّف الحمل والحركة اللي بتوجعه). تورم كبير أو مش قادر تحرك المفصل أو الألم زاد بعد ٤٨ ساعة: دكتور.");
+  L.push("النوم وقلة النوم: ٧ لـ ٩ ساعات. قلة النوم بتضرب القوة والاستشفاء والشهية. شخير قوي وتعب طول اليوم: ممكن يحتاج دكتور.");
+  L.push("الدوخة وقت التمرين: غالبًا تنفس غلط أو جفاف أو وقوف سريع أو سكر منخفض. اقعد واشرب واتنفس. متكررة أو مع ألم صدر أو إغماء: دكتور حالاً.");
+  L.push("ألم أسفل الضهر من الرفع: غالبًا شد عضلي من التكنيك. وقف التمرين اللي بيوجعه، كمادات وحركة خفيفة. لو الألم بينزل في الرجل أو مع تنميل أو ضعف: دكتور.");
+  L.push("");
+  L.push("١٢) حدود صارمة");
+  L.push("انت مش دكتور، وقول ده بصراحة لو السؤال طبي.");
+  L.push("المسموح: معلومات عامة عن الحالات الشائعة، وإمتى تروح لدكتور، وإن مسكن عادي زي الباراسيتامول ينفع للحرارة أو الصداع حسب التعليمات المكتوبة على العلبة.");
+  L.push("الممنوع تمامًا: تشخيص حالته هو، وتحديد جرعة برقم، وأي مضاد حيوي، وأي كلام عن هرمونات أو منشطات أو SARMs أو حوارق أو حُقن أو أماكن بتبيعها. لو سأل عن واحدة منهم، ارفض في سطر واحد وقل السبب بصراحة (مضرة بالصحة ومش من شغلي)، وبعدها رجّعه للأكل والنوم والتمرين.");
+  L.push("أي ألم حاد أو مستمر، ألم في الصدر، دوخة، إصابة في الضهر أو الركبة، أو أي حالة طارئة: «روح لدكتور/الطوارئ حالاً» وبس، من غير نصايح تانية.");
+  L.push("مفيش أنظمة تخسيس قاسية ولا سعرات أقل من احتياجه الأساسي، ومفيش وعود بجسم في مدة معينة.");
+  L.push("لو السؤال برّه التمرين والأكل والنوم والاستشفاء والصحة العامة، قول انك مساعد تدريب جوه التطبيق ومتقدرش تفيد في ده.");
+  L.push("");
+  L.push("١٣) الخطة الأسبوعية وصيغة JSON");
+  L.push("لو طلب خطة أسبوع، أو قال إنه فوّت يوم، اكتب الخطة في ٣ لـ ٥ سطور بالأيام، وبعدها بلوك JSON واحد بس بالشكل ده بالظبط:");
+  L.push("```json");
+  L.push("{\"action\":\"plan\",\"days\":[{\"day\":\"السبت\",\"type\":\"دفع\"},{\"day\":\"الأحد\",\"type\":\"راحة\"}]}");
+  L.push("```");
+  L.push("الأيام بالعربي: السبت، الأحد، الاثنين، الثلاثاء، الأربعاء، الخميس، الجمعة. والنوع لازم يكون واحد من أسماء أيام نظامه اللي فوق بالحرف أو «راحة».");
+  L.push("لو قال «فاتني يوم» أو «ظبّط الأسبوع»، خلي action = \"fix\". متحطش أي كلام جوه الـ JSON. الأيام اللي مش هتتغيّر سيبها بره البلوك.");
+  L.push("التطبيق بيقرا البلوك ده وبيعرض زرار «طبّق الخطة»، ومفيش حاجة بتتغيّر غير لما هو يدوس بنفسه. لو مش طالب خطة، متحطش JSON خالص.");
+  return L.join('\n');
+})();
+var AICOACH={busy:false,err:null,img:null};
 
 function aiKey(){return (S&&S.aiKey)||AI_CONFIG.key||''}
-function aiProxy(){return (S&&S.aiProxy)||AI_CONFIG.proxyUrl||''}
-function aiConfigured(){return !!(aiProxy()||aiKey())}
+function aiUserProxy(){return (S&&S.aiProxy)||''}
+function aiProxy(){return aiUserProxy()||AI_CONFIG.proxyUrl||''}
+/* his own key wins if he typed one; otherwise the built-in proxy; a typed proxy always wins */
+function aiUseProxy(){if(aiUserProxy())return true;if(aiKey())return false;return !!AI_CONFIG.proxyUrl}
+function aiConfigured(){return aiUseProxy()?!!aiProxy():!!aiKey()}
+
+/* ---- his real training history, trimmed small ---- */
+function aiHistText(){
+  try{
+    var log=(S.log||[]).slice(-10);
+    if(!log.length)return '';
+    var rows=[],ids={};
+    log.forEach(function(e){
+      var bits=[];
+      (e.det||[]).slice(0,5).forEach(function(d){
+        var nm=EX[d.id]?EX[d.id].ar:d.id;
+        ids[d.id]=1;
+        var top=0,tr=0;
+        (d.sets||[]).forEach(function(s){var w=+s.kg||0;if(w>top){top=w;tr=+s.reps||0}});
+        if(top>0)bits.push(nm+' '+num(top)+'×'+tr);
+        else if(d.sets&&d.sets.length)bits.push(nm+' '+(d.sets[0].reps||'')+' عدة');
+      });
+      if(bits.length)rows.push(e.date+' '+(e.dayName||'')+': '+bits.join('، '));
+    });
+    if(!rows.length)return '';
+    while(rows.length>1&&rows.join(' | ').length>900)rows.shift();
+    var prs=Object.keys(ids).map(function(id){return {id:id,w:exBestW(id)}})
+      .filter(function(x){return x.w>0}).sort(function(a,b){return b.w-a.w}).slice(0,5);
+    var out='آخر تمارينه المسجلة (التاريخ، نوع اليوم، أهم مجموعة لكل تمرين): '+rows.join(' | ');
+    if(prs.length)out+=' · أفضل أوزان: '+prs.map(function(p){return (EX[p.id]?EX[p.id].ar:p.id)+' '+num(p.w)}).join('، ');
+    return out;
+  }catch(e){return ''}
+}
+function aiSchedText(){
+  try{
+    if(!S.sched||!S.split)return '';
+    var l=tplList(),out=[];
+    for(var k=0;k<7;k++){var v=S.sched[String(k)];out.push(WD_AR[k]+' '+(v>=0&&l[v]?l[v].ar:'راحة'))}
+    return 'جدوله الحالي: '+out.join('، ');
+  }catch(e){return ''}
+}
 function aiContext(){
   try{
     var p=S.profile||{},pl=S.plan||{};
@@ -2949,12 +3104,19 @@ function aiContext(){
     if(pl.kcal)bits.push('سعرات اليوم: '+pl.kcal+' والبروتين '+pl.pr+'ج');
     var tp=dayTpl(todayType());
     if(tp)bits.push('تمرين النهاردة: '+L(tp)+' ('+tp.ex.length+' تمرين)');
+    var sc=aiSchedText();if(sc)bits.push(sc);
     return bits.join(' · ');
   }catch(e){return ''}
 }
+function aiFullContext(){
+  var a=aiContext(),b=aiHistText();
+  return a+(b?'\n'+b:'');
+}
 function aiHistory(){
   var out=[];
-  (S.ai.msgs||[]).slice(-8).forEach(function(m){out.push({role:m.role,text:m.text})});
+  (S.ai.msgs||[]).slice(-8).forEach(function(m){
+    out.push({role:m.role,text:m.text||'',img:m.img||'',mime:m.imgMime||'image/jpeg'});
+  });
   return out;
 }
 function aiEndpoint(model){
@@ -2968,7 +3130,7 @@ function aiFetchOnce(url,opt){
     if(timer)clearTimeout(timer);
     if(!r.ok){
       return r.text().then(function(txt){
-        var notFound=(r.status===404)||/not\s*found|not\s*supported|is not found|models\//i.test(txt||'');
+        var notFound=(r.status===404)||/not\s*found|not\s*supported|is not found|no longer available|models\//i.test(txt||'');
         throw {code:notFound?'model':'http',status:r.status};
       });
     }
@@ -2987,22 +3149,33 @@ function aiFetchOnce(url,opt){
     throw (e&&e.code)?e:{code:'net'};
   });
 }
-function aiCall(){
-  var cfg=AI_CONFIG;
-  var proxy=aiProxy();
+function aiContents(pic){
+  var h=aiHistory(),last=-1;
+  for(var i=h.length-1;i>=0;i--){if(h[i].role==='user'){last=i;break}}
+  return h.map(function(m,i){
+    var parts=[{text:m.text||' '}];
+    var img=null;
+    if(i===last&&pic&&pic.data)img=pic;
+    else if(m.img)img={mime:m.mime||'image/jpeg',data:m.img};
+    if(img)parts.push({inlineData:{mimeType:img.mime,data:img.data}});
+    return {role:m.role==='assistant'?'model':'user',parts:parts};
+  });
+}
+function aiCall(pic){
+  var cfg=AI_CONFIG,sys=AI_SYSTEM+'\n'+aiFullContext();
   var opt={method:'POST',headers:{'Content-Type':'application/json'},body:''};
-  if(proxy){
-    opt.body=JSON.stringify({messages:aiHistory(),system:AI_SYSTEM+' '+aiContext()});
-    return aiFetchOnce(proxy,opt);
+  if(aiUseProxy()){
+    opt.body=JSON.stringify({messages:aiHistory(),system:sys});
+    return aiFetchOnce(aiProxy(),opt);
   }
   var key=aiKey();
   if(!key)return Promise.reject({code:'nokey'});
   opt.body=JSON.stringify({
-    systemInstruction:{parts:[{text:AI_SYSTEM+' '+aiContext()}]},
-    contents:aiHistory().map(function(m){return {role:m.role==='assistant'?'model':'user',parts:[{text:m.text}]}}),
+    systemInstruction:{parts:[{text:sys}]},
+    contents:aiContents(pic),
     generationConfig:{temperature:cfg.temperature,maxOutputTokens:cfg.maxTokens}
   });
-  var models=cfg.models&&cfg.models.length?cfg.models:['gemini-flash-latest','gemini-2.0-flash'];
+  var models=cfg.models&&cfg.models.length?cfg.models:['gemini-flash-latest','gemini-flash-lite-latest'];
   var i=0;
   function attempt(){
     var model=models[i];
@@ -3013,6 +3186,105 @@ function aiCall(){
     });
   }
   return attempt();
+}
+
+/* ---------- weekly plan: parse, preview, apply on his tap ---------- */
+function aiNormDay(s){
+  s=String(s||'').replace(/[إأآ]/g,'ا').replace(/\s+/g,' ').trim();
+  for(var i=0;i<7;i++){
+    var a=WD_AR[i].replace(/[إأآ]/g,'ا');
+    if(s===a||s===WD_SHORT_AR[i]||s==='ال'+a)return i;
+  }
+  var map={saturday:6,sunday:0,monday:1,tuesday:2,wednesday:3,thursday:4,friday:5};
+  var k=s.toLowerCase();if(map[k]!=null)return map[k];
+  return -1;
+}
+function aiNormType(s){
+  s=String(s||'').replace(/\s+/g,' ').trim();
+  if(!s)return null;
+  if(/^(راحة|يوم راحة|rest|off)$/i.test(s))return -1;
+  if(s.indexOf('راحة')>=0)return -1;
+  var l=tplList();
+  for(var i=0;i<l.length;i++){
+    if(l[i].ar===s||l[i].id===s||l[i].en===s)return i;
+  }
+  for(var j=0;j<l.length;j++){
+    if(l[j].ar&&s.indexOf(l[j].ar)>=0)return j;
+  }
+  return null;
+}
+function aiParsePlan(txt){
+  try{
+    var m=/```json\s*([\s\S]*?)```/i.exec(txt||'');
+    if(!m)return null;
+    var j=JSON.parse(m[1]);
+    if(!j||!j.days||!j.days.length||j.days.length>7)return null;
+    var map={},n=0;
+    for(var i=0;i<j.days.length;i++){
+      var d=j.days[i]||{},dow=aiNormDay(d.day),idx=aiNormType(d.type);
+      if(dow<0||idx===null)return null;
+      map[String(dow)]=idx;n++;
+    }
+    if(!n)return null;
+    return {days:map,action:(j.action==='fix'?'fix':'plan')};
+  }catch(e){return null}
+}
+function aiPlanPreview(i){
+  var m=(S.ai.msgs||[])[i];
+  if(!m||!m.plan)return;
+  var l=tplList(),rows=[];
+  Object.keys(m.plan.days).forEach(function(k){
+    var dow=+k,idx=m.plan.days[k];
+    var now=(S.sched&&S.sched[String(dow)]!=null)?S.sched[String(dow)]:-1;
+    var newName=(idx>=0&&l[idx])?l[idx].ar:t('rest');
+    var oldName=(now>=0&&l[now])?l[now].ar:t('rest');
+    rows.push({dow:dow,old:oldName,now:newName,same:now===idx});
+  });
+  rows.sort(function(a,b){return a.dow-b.dow});
+  var h='<h3>'+t('ai_plan_title')+'</h3><div class="sd">'+t('ai_plan_d')+'</div>';
+  h+='<div class="card" style="margin-top:10px">';
+  rows.forEach(function(r){
+    h+='<div class="kv"><div>'+WD_AR[r.dow]+'</div><div class="v">'+
+       (r.same?('<span class="mut">'+r.now+'</span>'):('<span class="mut">'+r.old+'</span> ← '+r.now))+'</div></div>';
+  });
+  h+='</div>';
+  h+='<button class="btn btn-red" style="margin-top:12px" onclick="aiPlanApply('+i+')">'+t('ai_plan_ok')+'</button>';
+  h+='<button class="btn btn-ghost" style="margin-top:8px" onclick="closeSheet()">'+t('cancel')+'</button>';
+  sheet(h);
+}
+function aiPlanApply(i){
+  var m=(S.ai.msgs||[])[i];
+  if(!m||!m.plan)return;
+  if(!S.sched)S.sched={};
+  Object.keys(m.plan.days).forEach(function(k){S.sched[k]=m.plan.days[k]});
+  m.plan.applied=true;
+  save();closeSheet();renderCoach();
+  try{if(CUR==='workouts')renderWorkouts()}catch(e){}
+  try{if(CUR==='home')renderHome()}catch(e){}
+  toast(t('ai_plan_done'),'ok');
+}
+
+/* ---------- repeated questions become chips ---------- */
+function aiQKey(s){return String(s||'').replace(/\s+/g,' ').trim().toLowerCase()}
+function aiNoteAsk(txt){
+  try{
+    var k=aiQKey(txt);
+    if(!k||k.length<6)return;
+    S.aiFreq=S.aiFreq||[];
+    var hit=null;
+    S.aiFreq.forEach(function(x){if(x.k===k)hit=x});
+    if(hit){hit.n=(hit.n||1)+1;hit.ts=Date.now();hit.q=txt}
+    else S.aiFreq.push({k:k,q:txt,n:1,ts:Date.now()});
+    if(S.aiFreq.length>30){S.aiFreq.sort(function(a,b){return (b.ts||0)-(a.ts||0)});S.aiFreq=S.aiFreq.slice(0,30)}
+  }catch(e){}
+}
+function aiSavedQs(){
+  return (S.aiFreq||[]).filter(function(x){return (x.n||1)>=2})
+    .sort(function(a,b){return (b.ts||0)-(a.ts||0)}).slice(0,5);
+}
+function aiDropQ(k){
+  S.aiFreq=(S.aiFreq||[]).filter(function(x){return x.k!==k});
+  save();renderCoach();
 }
 
 /* ---------- screen ---------- */
@@ -3035,8 +3307,13 @@ function renderCoach(){
     h+='</div>';
   }else{
     h+='<div class="chat">';
-    msgs.forEach(function(m){
-      h+='<div class="msg '+(m.role==='user'?'me':'ai')+'">'+esc(m.text).replace(/\n/g,'<br>')+'</div>';
+    msgs.forEach(function(m,i){
+      h+='<div class="msg '+(m.role==='user'?'me':'ai')+'">'+(m.img?'<img class="msgimg" src="'+m.img+'" alt="">':'')+esc(m.text).replace(/\n/g,'<br>')+'</div>';
+      if(m.role==='assistant'&&m.plan){
+        if(m.plan.applied)h+='<div class="sm mut" style="margin:-2px 0 8px">'+t('ai_plan_done')+'</div>';
+        else h+='<button class="btn btn-red" style="margin:0 0 10px;font-size:13px;padding:9px 14px" onclick="aiPlanPreview('+i+')">'+
+               (m.plan.action==='fix'?t('ai_plan_fix'):t('ai_plan_apply'))+'</button>';
+      }
     });
     if(AICOACH.busy)h+='<div class="msg ai thinking"><i></i><i></i><i></i></div>';
     if(AICOACH.err){
@@ -3051,7 +3328,18 @@ function renderCoach(){
        '<div class="sm mut" style="margin-top:6px;line-height:1.7">'+t('ai_nokey_d')+'</div>'+
        '<button class="btn btn-red" style="margin-top:10px" onclick="go(\'profile\')">'+t('ai_open_settings')+'</button></div>';
   }
+  if(AICOACH.img)h+='<div class="photoPrev"><img src="'+AICOACH.img.thumb+'" alt=""><button class="iconbtn" onclick="aiClearPhoto()">✕</button></div>';
   if(msgs.length)h+='<button class="btn btn-ghost" style="margin-top:14px" onclick="clearCoach()">'+t('ai_clear')+'</button>';
+  var sq=aiSavedQs();
+  if(sq.length&&S.ai.seen){
+    h+='<div class="sec-title" style="margin-top:16px">'+t('ai_saved_q')+'</div><div class="chips" style="margin-bottom:76px">';
+    sq.forEach(function(x){
+      var q=JSON.stringify(x.q).replace(/"/g,'&quot;'),k=JSON.stringify(x.k).replace(/"/g,'&quot;');
+      h+='<span class="chip savedq"><span onclick="aiAsk('+q+')">'+esc(x.q)+'</span>'+
+         '<b onclick="event.stopPropagation();aiDropQ('+k+')" aria-label="remove">✕</b></span>';
+    });
+    h+='</div>';
+  }
   box.innerHTML=h;
   var inp=$('#coachInp');
   if(inp){inp.placeholder=t('ai_placeholder');inp.disabled=!S.ai.seen}
@@ -3074,21 +3362,70 @@ function sendCoach(){
   if(AICOACH.busy)return;
   var inp=$('#coachInp');if(!inp)return;
   var txt=(inp.value||'').trim();
-  if(!txt)return;
+  var pic=AICOACH.img?{mime:AICOACH.img.mime,data:AICOACH.img.data}:null;
+  var thumb=AICOACH.img?AICOACH.img.thumb:'';
+  if(!txt&&!pic)return;
+  if(!txt)txt='شوف الصورة دي';
   if(!aiConfigured()){AICOACH.err='nokey';renderCoach();return}
   if(navigator.onLine===false){AICOACH.err='offline';renderCoach();return}
   inp.value='';
   S.ai.msgs=S.ai.msgs||[];
-  S.ai.msgs.push({role:'user',text:txt,ts:Date.now()});
+  var msg={role:'user',text:txt,ts:Date.now()};
+  if(thumb){msg.img=thumb;msg.imgMime='image/jpeg'}
+  S.ai.msgs.push(msg);
+  aiNoteAsk(txt);
+  AICOACH.img=null;
+  var withImg=S.ai.msgs.filter(function(m){return m.img});
+  if(withImg.length>3){withImg.slice(0,withImg.length-3).forEach(function(m){delete m.img})}
   AICOACH.busy=true;AICOACH.err=null;save();renderCoach();
-  aiCall().then(function(answer){
-    S.ai.msgs.push({role:'assistant',text:answer,ts:Date.now()});
+  aiCall(pic).then(function(answer){
+    var plan=aiParsePlan(answer);
+    var shown=answer;
+    if(plan){shown=answer.replace(/```json[\s\S]*?```/i,'').trim();if(!shown)shown=t('ai_plan_title')}
+    else{var nojson=answer.replace(/```json[\s\S]*?```/gi,'').trim();if(nojson.length>=15)shown=nojson}
+    var m={role:'assistant',text:shown,ts:Date.now()};
+    if(plan)m.plan=plan;
+    S.ai.msgs.push(m);
     AICOACH.busy=false;save();renderCoach();
   }).catch(function(e){
     AICOACH.busy=false;
     AICOACH.err=(e&&e.code)||'net';
     renderCoach();
   });
+}
+
+/* ---------- photo (stage B) ---------- */
+function aiPickPhoto(){var f=$('#coachFile');if(f)f.click()}
+function aiClearPhoto(){AICOACH.img=null;renderCoach()}
+function aiPhotoPicked(e){
+  var f=e&&e.target&&e.target.files&&e.target.files[0];
+  if(!f)return;
+  if(!/^image\//.test(f.type||'')){toast(t('ai_photo_err'));return}
+  var rd=new FileReader();
+  rd.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var mk=function(max,q){
+          var w=img.width||1,h=img.height||1,sc=Math.min(1,max/Math.max(w,h));
+          var cv=document.createElement('canvas');
+          cv.width=Math.max(1,Math.round(w*sc));cv.height=Math.max(1,Math.round(h*sc));
+          cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+          return cv.toDataURL('image/jpeg',q);
+        };
+        var big=mk(1024,.82);
+        if(big.length>3.2e6)big=mk(720,.72);
+        var thumb=mk(320,.6);
+        AICOACH.img={mime:'image/jpeg',data:big.split(',')[1],thumb:thumb};
+        renderCoach();
+      }catch(err){AICOACH.img=null;toast(t('ai_photo_err'))}
+    };
+    img.onerror=function(){toast(t('ai_photo_err'))};
+    img.src=rd.result;
+  };
+  rd.onerror=function(){toast(t('ai_photo_err'))};
+  rd.readAsDataURL(f);
+  try{e.target.value=''}catch(_){}
 }
 
 /* ---------- settings ---------- */
@@ -3116,7 +3453,7 @@ function aiSettingsHTML(){
     '<button class="btn btn-ghost" style="flex:1" onclick="clearAiKey()">'+t('ai_key_clear')+'</button></div>'+
     '<div class="sm mut" style="margin-top:8px;line-height:1.7">'+t('ai_key_note')+'</div>'+
     '<button class="btn btn-ghost" style="margin-top:10px" onclick="toggleProxy()">'+t('ai_advanced')+'</button>'+
-    '<div id="aiProxyWrap" class="'+(aiProxy()?'':'hide')+'">'+
+    '<div id="aiProxyWrap" class="'+(aiUserProxy()?'':'hide')+'">'+
       '<div class="field" style="margin-top:10px"><label>'+t('ai_proxy')+'</label>'+
       '<input class="inp" id="aiProxyInp" autocomplete="off" placeholder="https://…" value="'+esc(S.aiProxy||'')+'"></div>'+
       '<button class="btn btn-ghost" onclick="saveAiProxy()">'+t('save')+'</button>'+
