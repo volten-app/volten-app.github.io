@@ -229,6 +229,21 @@ html,body{overscroll-behavior:none}
 .hero .nm{font-size:22px;font-weight:900;margin-top:6px}
 .hero .mt{display:flex;gap:14px;margin-top:10px;color:#c9c9d0;font-size:12px;flex-wrap:wrap}
 .hero .mt b{color:#fff}
+.chat{display:flex;flex-direction:column;gap:8px;margin-top:14px;padding-bottom:8px}
+.msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.msg.me{align-self:flex-start;background:linear-gradient(150deg,#FF1535,#b60c26);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-end;background:#141418;border:1px solid #26262c;color:#e9e9ee;border-bottom-left-radius:6px}
+.msg.err{align-self:center;background:#2a1015;border:1px solid #4a1c24;color:#ff8497;font-size:12px;text-align:center}
+.msg.thinking{display:flex;gap:4px;align-items:center;padding:12px 14px}
+.msg.thinking i{width:6px;height:6px;border-radius:50%;background:#6b6b76;display:block;animation:blink 1.1s infinite}
+.msg.thinking i:nth-child(2){animation-delay:.18s}
+.msg.thinking i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.cbar{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + 10px);z-index:70;display:flex;gap:8px;align-items:center;background:rgba(14,14,17,.94);border:1px solid #2a2a30;border-radius:999px;padding:7px 8px;backdrop-filter:blur(14px)}
+.cbar.hide{display:none}
+.cbar .cinp{flex:1;min-width:0;background:transparent;border:0;color:#fff;font-size:13.5px;padding:8px 10px;outline:none;font-family:inherit}
+.cbar .csend{width:38px;height:38px;border-radius:50%;background:#FF1535;color:#fff;border:0;font-size:15px;flex:0 0 auto}
+#s-coach{padding-bottom:90px}
 .upd{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:linear-gradient(150deg,#101a2a,#0a0f18);border:1px solid #23405e}
 .upd .uic{width:26px;height:26px;border-radius:9px;background:#12314e;color:#7cc4ff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 auto}
 .upd .ut{font-size:13px;font-weight:900;color:#eaf4ff}
@@ -696,6 +711,20 @@ html,body{overscroll-behavior:none}
 </section>
 
 <!-- ============ MACHINES ============ -->
+<section class="scr" id="s-coach">
+  <div class="hdr">
+    <button class="iconbtn" id="btnCoachBack">‹</button>
+    <div><h1 data-i18n="coach_t">اسأل المدرب</h1><div class="sub" data-i18n="coach_sub">تمرين وأكل واستشفاف</div></div>
+    <div class="sp"></div>
+    <button class="iconbtn" onclick="clearCoach()" aria-label="clear">🗑</button>
+  </div>
+  <div id="coachBody"></div>
+  <div class="cbar hide" id="coachBar">
+    <input id="coachInp" class="cinp" type="text" autocomplete="off" onkeydown="coachKey(event)">
+    <button class="csend" onclick="sendCoach()" aria-label="send">←</button>
+  </div>
+</section>
+
 <section class="scr" id="s-machines">
   <div id="machBody"></div>
 </section>
@@ -738,7 +767,7 @@ var T = {
 ar:{
  welcome_sub:'أهلاً بيك في رحلة اللياقة.',
  lets_start:'يلا نبدأ', back:'رجوع', next:'التالي', finish:'خلصت', skip:'تخطي',
- train_time_d_loose:'هنفكرك حوالي', notif_loose_note:'أندرويد ممكن يأخرها دقايق', notif_turn_off:'اقفل التنبيه', ok:'تمام', notif_android_t:'الإشعارات مقفولة من إعدادات أندرويد', notif_android_d:'ده مش عيب في التطبيق — أندرويد قافل إشعارات VOLTEN. تقدر تفتحها من هنا:', notif_android_steps:'الإعدادات ← التطبيقات ← VOLTEN ← الإشعارات ← السماح', notif_settings_btn:'افتح إعدادات الإشعارات', notif_inapp_btn:'تنبيه جوّه التطبيق بس', notif_on_btn:'التنبيه مفعّل', notif_blocked_btn:'التنبيه مقفول — إزاي تسمح بيه', notif_already:'التنبيه شغال خلاص', notif_inapp_toast:'هنفكرك وانت فاتح التطبيق', notif_blocked_t:'التنبيه مقفول من كروم', notif_blocked_d:'ده مش عيب في التطبيق — كروم قافل الإشعارات للموقع ده. تقدر تفتحها في دقيقة:', notif_steps:'١. دوس على التلات نقط فوق يمين في كروم.<br>٢. الإعدادات ← إعدادات المواقع ← الإشعارات.<br>٣. دوّر على الموقع ده واختار «السماح».<br>٤. ارجع للتطبيق واعمل ريفريش.', alert_t:'التمرين مستنيك', later:'بعدين', notif_btn:'فعّل تنبيه التمرين', install_btn:'ثبّت التطبيق على الشاشة', no_notif:'التنبيه مش مدعوم هنا', notif_on:'التنبيه اتفعّل', notif_off:'التنبيه مرفوض من إعدادات كروم', install_t:'تثبيت التطبيق', install_d:'لما تفتحه من لينك على نت، كروم بيقدر يثبته زي تطبيق عادي ويفتح من غير نت.', install_steps:'من كروم: النقط التلاتة فوق ← «إضافة إلى الشاشة الرئيسية». بعد كده هيتفتح لوحده زي أي تطبيق.', ban_k:'ADHERENCE', ban_t:'النهاردة تمرين', at_time:'الساعة', ban_go:'ابدأ', train_time:'موعد التمرين', train_time_d:'هنفكرك قبلها', streak_w:'أسابيع ورا بعض', streak_d:'كل حاجة في الأسبوع اتعملت', adherence:'الالتزام', att_empty:'لسه مفيش أسابيع مسجلة', att_legend:'✓ اتمرنت · ✕ فوّت · • النهاردة', app_name:'VOLTEN', tb_map:'العضلات', tb_hist:'السجل', tb_meas:'القياسات', tb_photos:'الصور', tb_pr:'أرقامي',
+ train_time_d_loose:'هنفكرك حوالي', notif_loose_note:'أندرويد ممكن يأخرها دقايق', notif_turn_off:'اقفل التنبيه', ok:'تمام', notif_android_t:'الإشعارات مقفولة من إعدادات أندرويد', notif_android_d:'ده مش عيب في التطبيق — أندرويد قافل إشعارات VOLTEN. تقدر تفتحها من هنا:', notif_android_steps:'الإعدادات ← التطبيقات ← VOLTEN ← الإشعارات ← السماح', notif_settings_btn:'افتح إعدادات الإشعارات', notif_inapp_btn:'تنبيه جوّه التطبيق بس', notif_on_btn:'التنبيه مفعّل', notif_blocked_btn:'التنبيه مقفول — إزاي تسمح بيه', notif_already:'التنبيه شغال خلاص', notif_inapp_toast:'هنفكرك وانت فاتح التطبيق', notif_blocked_t:'التنبيه مقفول من كروم', notif_blocked_d:'ده مش عيب في التطبيق — كروم قافل الإشعارات للموقع ده. تقدر تفتحها في دقيقة:', notif_steps:'١. دوس على التلات نقط فوق يمين في كروم.<br>٢. الإعدادات ← إعدادات المواقع ← الإشعارات.<br>٣. دوّر على الموقع ده واختار «السماح».<br>٤. ارجع للتطبيق واعمل ريفريش.', alert_t:'التمرين مستنيك', later:'بعدين', notif_btn:'فعّل تنبيه التمرين', install_btn:'ثبّت التطبيق على الشاشة', no_notif:'التنبيه مش مدعوم هنا', notif_on:'التنبيه اتفعّل', notif_off:'التنبيه مرفوض من إعدادات كروم', install_t:'تثبيت التطبيق', install_d:'لما تفتحه من لينك على نت، كروم بيقدر يثبته زي تطبيق عادي ويفتح من غير نت.', install_steps:'من كروم: النقط التلاتة فوق ← «إضافة إلى الشاشة الرئيسية». بعد كده هيتفتح لوحده زي أي تطبيق.', ban_k:'ADHERENCE', ban_t:'النهاردة تمرين', at_time:'الساعة', ban_go:'ابدأ', train_time:'موعد التمرين', train_time_d:'هنفكرك قبلها', streak_w:'أسابيع ورا بعض', streak_d:'كل حاجة في الأسبوع اتعملت', adherence:'الالتزام', att_empty:'لسه مفيش أسابيع مسجلة', att_legend:'✓ اتمرنت · ✕ فوّت · • النهاردة', coach_t:'اسأل المدرب', coach_sub:'تمرين وأكل واستشفاف', ai_title:'المدرب الذكي', ai_key:'مفتاح Gemini', ai_key_clear:'امسح المفتاح', ai_key_note:'المفتاح بيتخزن على تليفونك بس، ومش بيتبعت لحد.', ai_key_saved:'المفتاح اتسجل', ai_key_cleared:'المفتاح اتمسح', ai_advanced:'إعدادات متقدمة', ai_proxy:'رابط الوسيط', ai_proxy_note:'لو حطيت رابط وسيط، هيتستخدم بدل المفتاح.', ai_disclaimer:'ده مساعد تدريب مش دكتور، ومايغنيش عن استشارة طبية.', ai_ok:'فهمت، يلا نبدأ', ai_empty_t:'اسألني أي حاجة', ai_empty_d:'تمرين، أكل، مكملات، نوم، تكنيك. خليني أجاوبك بالعامية.', ai_examples:'جرّب تسأل', ai_placeholder:'اكتب سؤالك…', ai_clear:'امسح المحادثة', ai_clear_q:'تمسح المحادثة؟', ai_clear_d:'كل الأسئلة والردود هتتمسح من التليفون.', ai_cleared:'اتمسحت', ai_nokey_t:'محتاج مفتاح Gemini', ai_nokey_d:'حط المفتاح في الإعدادات مرة واحدة، وبعدها اسألني زي ما تحب.', ai_open_settings:'افتح الإعدادات', ai_err_nokey:'محتاج مفتاح Gemini الأول', ai_err_offline:'مفيش نت — المدرب بيشتغل وانت متصل', ai_err_http:'السيرفر مش راضي يرد — جرّب تاني', ai_err_net:'مش قادر أوصل — اتأكد من النت', ai_err_empty:'مفيش رد — جرّب تسأل تاني', ai_err_model:'الموديل مش متاح دلوقتي — جرّب تاني', save:'حفظ', app_name:'VOLTEN', tb_map:'العضلات', tb_hist:'السجل', tb_meas:'القياسات', tb_photos:'الصور', tb_pr:'أرقامي',
  all_in_lib:'كل التمارين في المكتبة:', pool_sub:'دي كل تمارين اليوم من المكتبة. اللي في الجلسة متعلم عليه.', in_session:'في جلستك',
  sess_len:'مدة التمرين', sess_len_hint:'اختار الوقت اللي عايز تقعد فيه، والتمرين يتملى على قد الوقت.',
  warmup:'تسخين', warmup_sub:'دقيقتين تسخين قبل ما تبدأ. مش إجباري.',
@@ -865,7 +894,7 @@ ar:{
 en:{
  welcome_sub:'Welcome to your fitness journey.',
  lets_start:"LET'S START", back:'Back', next:'Next', finish:'Finish', skip:'Skip',
- train_time_d_loose:'We remind you around', notif_loose_note:'Android may delay it by a few minutes', notif_turn_off:'Turn the reminder off', ok:'OK', notif_android_t:'Notifications are off in Android settings', notif_android_d:'Not an app problem - Android is blocking VOLTEN notifications. You can turn them on here:', notif_android_steps:'Settings, Apps, VOLTEN, Notifications, Allow', notif_settings_btn:'Open notification settings', notif_inapp_btn:'In-app reminder only', notif_on_btn:'Reminder is on', notif_blocked_btn:'Reminder blocked - how to allow', notif_already:'Reminder already on', notif_inapp_toast:'We will nudge you while the app is open', notif_blocked_t:'Chrome blocked notifications', notif_blocked_d:'Not an app problem - Chrome is blocking notifications for this page. One minute to fix:', notif_steps:'1. Tap the three dots in Chrome.<br>2. Settings, Site settings, Notifications.<br>3. Find this site and choose Allow.<br>4. Come back and refresh.', alert_t:'Your workout is waiting', later:'Later', notif_btn:'Turn on workout reminder', install_btn:'Install on home screen', no_notif:'Notifications not supported here', notif_on:'Reminder is on', notif_off:'Blocked in Chrome settings', install_t:'Install the app', install_d:'Opened from a link online, Chrome can install it like a normal app that opens offline.', install_steps:'In Chrome: three dots, then Add to Home screen. It then opens like any app.', ban_k:'ADHERENCE', ban_t:'Training today', at_time:'at', ban_go:'START', train_time:'Workout time', train_time_d:'We remind you before it', streak_w:'Week streak', streak_d:'Every session done, week after week', adherence:'Adherence', att_empty:'No weeks recorded yet', att_legend:'✓ done · ✕ missed · • today', app_name:'VOLTEN', tb_map:'Muscles', tb_hist:'History', tb_meas:'Measurements', tb_photos:'Photos', tb_pr:'Numbers',
+ train_time_d_loose:'We remind you around', notif_loose_note:'Android may delay it by a few minutes', notif_turn_off:'Turn the reminder off', ok:'OK', notif_android_t:'Notifications are off in Android settings', notif_android_d:'Not an app problem - Android is blocking VOLTEN notifications. You can turn them on here:', notif_android_steps:'Settings, Apps, VOLTEN, Notifications, Allow', notif_settings_btn:'Open notification settings', notif_inapp_btn:'In-app reminder only', notif_on_btn:'Reminder is on', notif_blocked_btn:'Reminder blocked - how to allow', notif_already:'Reminder already on', notif_inapp_toast:'We will nudge you while the app is open', notif_blocked_t:'Chrome blocked notifications', notif_blocked_d:'Not an app problem - Chrome is blocking notifications for this page. One minute to fix:', notif_steps:'1. Tap the three dots in Chrome.<br>2. Settings, Site settings, Notifications.<br>3. Find this site and choose Allow.<br>4. Come back and refresh.', alert_t:'Your workout is waiting', later:'Later', notif_btn:'Turn on workout reminder', install_btn:'Install on home screen', no_notif:'Notifications not supported here', notif_on:'Reminder is on', notif_off:'Blocked in Chrome settings', install_t:'Install the app', install_d:'Opened from a link online, Chrome can install it like a normal app that opens offline.', install_steps:'In Chrome: three dots, then Add to Home screen. It then opens like any app.', ban_k:'ADHERENCE', ban_t:'Training today', at_time:'at', ban_go:'START', train_time:'Workout time', train_time_d:'We remind you before it', streak_w:'Week streak', streak_d:'Every session done, week after week', adherence:'Adherence', att_empty:'No weeks recorded yet', att_legend:'✓ done · ✕ missed · • today', coach_t:'Ask the coach', coach_sub:'Training, food and recovery', ai_title:'AI coach', ai_key:'Gemini key', ai_key_clear:'Clear key', ai_key_note:'The key stays on your phone and is never sent anywhere else.', ai_key_saved:'Key saved', ai_key_cleared:'Key cleared', ai_advanced:'Advanced', ai_proxy:'Proxy URL', ai_proxy_note:'If a proxy URL is set, it is used instead of the key.', ai_disclaimer:'This is a training helper, not a doctor, and it does not replace medical advice.', ai_ok:'Got it, let us start', ai_empty_t:'Ask me anything', ai_empty_d:'Training, food, supplements, sleep, technique.', ai_examples:'Try asking', ai_placeholder:'Type your question…', ai_clear:'Clear chat', ai_clear_q:'Clear the chat?', ai_clear_d:'Every question and answer will be removed from your phone.', ai_cleared:'Cleared', ai_nokey_t:'A Gemini key is needed', ai_nokey_d:'Add the key once in settings, then ask away.', ai_open_settings:'Open settings', ai_err_nokey:'Add your Gemini key first', ai_err_offline:'No connection - the coach works online', ai_err_http:'The server did not answer - try again', ai_err_net:'Could not reach the server - check your connection', ai_err_empty:'No answer - try asking again', ai_err_model:'That model is not available right now - try again', save:'Save', app_name:'VOLTEN', tb_map:'Muscles', tb_hist:'History', tb_meas:'Measurements', tb_photos:'Photos', tb_pr:'Numbers',
  all_in_lib:'All in the library:', pool_sub:'Every exercise for this day from the library. The ones in your session are marked.', in_session:'in session',
  sess_len:'Session length', sess_len_hint:'Pick how long you want to stay, and the workout fills that time.',
  warmup:'Warm-up', warmup_sub:'Two minutes of warm-up before you start. Optional.',
@@ -1562,11 +1591,12 @@ function save(){
 }
 function fresh(){
   return {v:1,lang:'ar',profile:null,split:null,sched:null,sessLen:60,custom:{},log:[],nut:{},meas:[],
-    rest:90,waterRemind:false,session:null,quran:{reciter:'afs',surah:1},seen:0,sleep:{}};
+    rest:90,waterRemind:false,session:null,quran:{reciter:'afs',surah:1},seen:0,sleep:{},ai:{msgs:[],seen:false},aiKey:'',aiProxy:''};
 }
 function ensureSched(){
   if(S&&S.sessLen==null)S.sessLen=60;
   if(S&&!S.trainTime)S.trainTime='18:00';
+  if(S&&!S.ai)S.ai={msgs:[],seen:false};
   if(!S.sched){S.sched={};var d=S.split?(DEFAULT_SCHED[S.split]||DEFAULT_SCHED.ppl):null;
     for(var k=0;k<7;k++)S.sched[String(k)]=(d&&d[String(k)]!=null)?d[String(k)]:-1}
 }
@@ -1771,7 +1801,7 @@ function go(id,noPush){
   $$('#nav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-go')===id)});
   $('#nav').classList.toggle('hide',!S||!S.profile||id==='welcome'||id==='setup');
   var r={home:renderHome,workouts:renderWorkouts,nutrition:renderNutrition,body:renderBody,
-    choose:renderChoose,profile:renderProfile,quran:renderQuran,session:renderSession,machines:renderMachines}[id];
+    choose:renderChoose,profile:renderProfile,quran:renderQuran,session:renderSession,machines:renderMachines,coach:renderCoach}[id];
   if(r)r();
   if(typeof renderMini==='function')renderMini();
   syncBack();
@@ -2876,6 +2906,225 @@ function restorePos(key){
   }).catch(function(){});
 }
 
+/* ---- ai_coach.js ---- */
+/* ================= AI coach ================= */
+/* ---- ONE place to change the endpoint / key / proxy ---- */
+var AI_CONFIG={
+  endpointBase:'https://generativelanguage.googleapis.com/v1beta/models/',
+  models:['gemini-flash-latest','gemini-2.0-flash'],  /* first that answers wins; 404 falls through to the next */
+  callMethod:':generateContent',
+  keyParam:'key',
+  key:'',                 /* baked key; normally empty, the user's key comes from settings */
+  proxyUrl:'',            /* when set (or when the user saves one in settings) it is used instead of the key */
+  maxTokens:700,
+  temperature:0.6,
+  timeoutMs:30000
+};
+var AI_SYSTEM=[
+ 'انت مدرب رياضي مصري بتكلم يوسف بالعامية المصرية، بإيجاز وبشاشة.',
+ 'جاوب في حدود ٣ لـ ٦ سطور قصيرة، نقاط لو مفيد. متكررش السؤال.',
+ 'مواضيعك: التمرين والتكنيك، البرامج، الأكل والسعرات والبروتين، المكملات، النوم والاستشفاء، الإصابات البسيطة.',
+ 'لو السؤال عن تشخيص مرض أو ألم حاد أو حالة طارئة أو أدوية: قول بصراحة انك مش دكتور وان لازم يشوف دكتور، وبلاش تشخيص أو جرعات.',
+ 'متوصفش أدوية ولا جرعات هرمونات. متدّيش أرقام سعرات خطيرة أو تخسيس سريع.',
+ 'لو السؤال مش في مجالك قول انك مساعد تدريب ومتقدرش تفيد في ده.',
+ 'استخدم بياناته اللي تحت لو موجودة.'
+].join(' ');
+var AICOACH={busy:false,err:null};
+
+function aiKey(){return (S&&S.aiKey)||AI_CONFIG.key||''}
+function aiProxy(){return (S&&S.aiProxy)||AI_CONFIG.proxyUrl||''}
+function aiConfigured(){return !!(aiProxy()||aiKey())}
+function aiContext(){
+  try{
+    var p=S.profile||{},pl=S.plan||{};
+    var bits=['الاسم: '+(p.name||'')];
+    if(p.age)bits.push('السن: '+p.age);
+    if(p.height)bits.push('الطول: '+p.height);
+    if(p.weight)bits.push('الوزن: '+p.weight);
+    if(p.exp)bits.push('الخبرة: '+t(p.exp));
+    if(p.goal)bits.push('الهدف: '+t('goal_'+p.goal));
+    if(p.dir)bits.push('الاتجاه: '+(p.dir==='bulk'?'تضخيم':'تنشيف'));
+    if(S.split&&SPLITS[S.split])bits.push('النظام: '+L(SPLITS[S.split]));
+    if(S.sessLen)bits.push('مدة التمرين: '+S.sessLen+' دقيقة');
+    if(pl.kcal)bits.push('سعرات اليوم: '+pl.kcal+' والبروتين '+pl.pr+'ج');
+    var tp=dayTpl(todayType());
+    if(tp)bits.push('تمرين النهاردة: '+L(tp)+' ('+tp.ex.length+' تمرين)');
+    return bits.join(' · ');
+  }catch(e){return ''}
+}
+function aiHistory(){
+  var out=[];
+  (S.ai.msgs||[]).slice(-8).forEach(function(m){out.push({role:m.role,text:m.text})});
+  return out;
+}
+function aiEndpoint(model){
+  return AI_CONFIG.endpointBase+encodeURIComponent(model)+AI_CONFIG.callMethod;
+}
+function aiFetchOnce(url,opt){
+  var ctrl=null,timer=null;
+  try{ctrl=new AbortController();timer=setTimeout(function(){try{ctrl.abort()}catch(e){}},AI_CONFIG.timeoutMs)}catch(e){}
+  if(ctrl)opt.signal=ctrl.signal;
+  return fetch(url,opt).then(function(r){
+    if(timer)clearTimeout(timer);
+    if(!r.ok){
+      return r.text().then(function(txt){
+        var notFound=(r.status===404)||/not\s*found|not\s*supported|is not found|models\//i.test(txt||'');
+        throw {code:notFound?'model':'http',status:r.status};
+      });
+    }
+    return r.json();
+  }).then(function(j){
+    var out='';
+    if(j&&typeof j.text==='string')out=j.text;
+    else if(j&&typeof j.reply==='string')out=j.reply;
+    else if(j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)
+      out=j.candidates[0].content.parts.map(function(p){return p.text||''}).join('');
+    out=(out||'').trim();
+    if(!out)throw {code:'empty'};
+    return out;
+  }).catch(function(e){
+    if(timer)clearTimeout(timer);
+    throw (e&&e.code)?e:{code:'net'};
+  });
+}
+function aiCall(){
+  var cfg=AI_CONFIG;
+  var proxy=aiProxy();
+  var opt={method:'POST',headers:{'Content-Type':'application/json'},body:''};
+  if(proxy){
+    opt.body=JSON.stringify({messages:aiHistory(),system:AI_SYSTEM+' '+aiContext()});
+    return aiFetchOnce(proxy,opt);
+  }
+  var key=aiKey();
+  if(!key)return Promise.reject({code:'nokey'});
+  opt.body=JSON.stringify({
+    systemInstruction:{parts:[{text:AI_SYSTEM+' '+aiContext()}]},
+    contents:aiHistory().map(function(m){return {role:m.role==='assistant'?'model':'user',parts:[{text:m.text}]}}),
+    generationConfig:{temperature:cfg.temperature,maxOutputTokens:cfg.maxTokens}
+  });
+  var models=cfg.models&&cfg.models.length?cfg.models:['gemini-flash-latest','gemini-2.0-flash'];
+  var i=0;
+  function attempt(){
+    var model=models[i];
+    var url=aiEndpoint(model)+(aiEndpoint(model).indexOf('?')>=0?'&':'?')+cfg.keyParam+'='+encodeURIComponent(key);
+    return aiFetchOnce(url,opt).catch(function(e){
+      if(e&&e.code==='model'&&i<models.length-1){i++;return attempt()}
+      throw e;
+    });
+  }
+  return attempt();
+}
+
+/* ---------- screen ---------- */
+function renderCoach(){
+  var box=$('#coachBody');if(!box)return;
+  var msgs=S.ai.msgs||[];
+  var h='';
+  if(!S.ai.seen){
+    h+='<div class="card" style="margin-top:12px;padding:14px"><div class="sm" style="line-height:1.8">'+t('ai_disclaimer')+'</div>'+
+       '<button class="btn btn-red" style="margin-top:10px" onclick="aiAccept()">'+t('ai_ok')+'</button></div>';
+  }
+  if(!msgs.length){
+    h+='<div class="card center" style="margin-top:12px;padding:20px">'+
+       '<div class="b" style="font-size:16px">'+t('ai_empty_t')+'</div>'+
+       '<div class="sm mut" style="margin-top:6px">'+t('ai_empty_d')+'</div></div>';
+    h+='<div class="sec-title">'+t('ai_examples')+'</div><div class="chips">';
+    ['التمرين ده كفاية لهدفي؟','أكل إيه قبل التمرين؟','إزاي أزود البنش؟','البروتين اليومي كام؟'].forEach(function(q){
+      h+='<button class="chip" onclick="aiAsk('+JSON.stringify(q).replace(/"/g,'&quot;')+')">'+q+'</button>';
+    });
+    h+='</div>';
+  }else{
+    h+='<div class="chat">';
+    msgs.forEach(function(m){
+      h+='<div class="msg '+(m.role==='user'?'me':'ai')+'">'+esc(m.text).replace(/\n/g,'<br>')+'</div>';
+    });
+    if(AICOACH.busy)h+='<div class="msg ai thinking"><i></i><i></i><i></i></div>';
+    if(AICOACH.err){
+      var _ek='ai_err_'+AICOACH.err,_et=t(_ek);
+      if(!_et||_et===_ek)_et=t('ai_err_net');
+      h+='<div class="msg err">'+_et+'</div>';
+    }
+    h+='</div>';
+  }
+  if(!aiConfigured()&&S.ai.seen){
+    h+='<div class="card" style="margin-top:12px;padding:14px"><div class="b" style="font-size:14px">'+t('ai_nokey_t')+'</div>'+
+       '<div class="sm mut" style="margin-top:6px;line-height:1.7">'+t('ai_nokey_d')+'</div>'+
+       '<button class="btn btn-red" style="margin-top:10px" onclick="go(\'profile\')">'+t('ai_open_settings')+'</button></div>';
+  }
+  if(msgs.length)h+='<button class="btn btn-ghost" style="margin-top:14px" onclick="clearCoach()">'+t('ai_clear')+'</button>';
+  box.innerHTML=h;
+  var inp=$('#coachInp');
+  if(inp){inp.placeholder=t('ai_placeholder');inp.disabled=!S.ai.seen}
+  var bar=$('#coachBar');if(bar)bar.classList.toggle('hide',!S.ai.seen);
+  setTimeout(function(){try{window.scrollTo(0,document.body.scrollHeight)}catch(e){}},60);
+}
+function aiAccept(){S.ai.seen=true;save();renderCoach()}
+function aiAsk(q){var i=$('#coachInp');if(i)i.value=q;sendCoach()}
+function coachKey(e){if(e&&e.key==='Enter'){e.preventDefault();sendCoach()}}
+function clearCoach(){
+  if(!(S.ai.msgs||[]).length)return;
+  sheet('<h3>'+t('ai_clear_q')+'</h3><div class="sd">'+t('ai_clear_d')+'</div>'+
+    '<button class="btn" style="background:#2a1015;border-color:#4a1c24;color:#ff8497" onclick="doClearCoach()">'+t('ai_clear')+'</button>'+
+    '<button class="btn btn-ghost" style="margin-top:8px" onclick="closeSheet()">'+t('cancel')+'</button>');
+}
+function doClearCoach(){
+  S.ai.msgs=[];AICOACH.err=null;save();closeSheet();renderCoach();toast(t('ai_cleared'),'ok');
+}
+function sendCoach(){
+  if(AICOACH.busy)return;
+  var inp=$('#coachInp');if(!inp)return;
+  var txt=(inp.value||'').trim();
+  if(!txt)return;
+  if(!aiConfigured()){AICOACH.err='nokey';renderCoach();return}
+  if(navigator.onLine===false){AICOACH.err='offline';renderCoach();return}
+  inp.value='';
+  S.ai.msgs=S.ai.msgs||[];
+  S.ai.msgs.push({role:'user',text:txt,ts:Date.now()});
+  AICOACH.busy=true;AICOACH.err=null;save();renderCoach();
+  aiCall().then(function(answer){
+    S.ai.msgs.push({role:'assistant',text:answer,ts:Date.now()});
+    AICOACH.busy=false;save();renderCoach();
+  }).catch(function(e){
+    AICOACH.busy=false;
+    AICOACH.err=(e&&e.code)||'net';
+    renderCoach();
+  });
+}
+
+/* ---------- settings ---------- */
+function saveAiKey(){
+  var i=$('#aiKeyInp');if(!i)return;
+  S.aiKey=(i.value||'').trim();save();
+  if(S.aiKey)toast(t('ai_key_saved'),'ok');else toast(t('ai_key_cleared'),'ok');
+  renderProfile();
+}
+function clearAiKey(){
+  S.aiKey='';save();renderProfile();toast(t('ai_key_cleared'),'ok');
+}
+function saveAiProxy(){
+  var i=$('#aiProxyInp');if(!i)return;
+  S.aiProxy=(i.value||'').trim();save();renderProfile();toast(t('saved'),'ok');
+}
+function toggleProxy(){
+  var w=$('#aiProxyWrap');if(w)w.classList.toggle('hide');
+}
+function aiSettingsHTML(){
+  var h='<div class="sec-title">'+t('ai_title')+'</div><div class="card">'+
+    '<div class="field"><label>'+t('ai_key')+'</label>'+
+    '<input class="inp" id="aiKeyInp" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…" value="'+esc(S.aiKey||'')+'"></div>'+
+    '<div class="row" style="gap:8px"><button class="btn btn-red" style="flex:1" onclick="saveAiKey()">'+t('save')+'</button>'+
+    '<button class="btn btn-ghost" style="flex:1" onclick="clearAiKey()">'+t('ai_key_clear')+'</button></div>'+
+    '<div class="sm mut" style="margin-top:8px;line-height:1.7">'+t('ai_key_note')+'</div>'+
+    '<button class="btn btn-ghost" style="margin-top:10px" onclick="toggleProxy()">'+t('ai_advanced')+'</button>'+
+    '<div id="aiProxyWrap" class="'+(aiProxy()?'':'hide')+'">'+
+      '<div class="field" style="margin-top:10px"><label>'+t('ai_proxy')+'</label>'+
+      '<input class="inp" id="aiProxyInp" autocomplete="off" placeholder="https://…" value="'+esc(S.aiProxy||'')+'"></div>'+
+      '<button class="btn btn-ghost" onclick="saveAiProxy()">'+t('save')+'</button>'+
+      '<div class="sm mut" style="margin-top:6px">'+t('ai_proxy_note')+'</div></div>'+
+    '</div>';
+  return h;
+}
+
 /* ---- d2_screens.js ---- */
 /* ================= setup ================= */
 var SU={step:0,name:'',age:'',height:'',weight:'',exp:'beginner',goal:'muscle',dir:null};
@@ -3161,7 +3410,8 @@ function renderWorkouts(){
     if(S.split)h+='<button class="btn btn-ghost" style="margin-top:12px" onclick="PICKING=false;renderWorkouts()">'+t('back')+'</button>';
     h+='<div class="card" style="margin-top:12px"><div class="b" style="font-size:16px">'+t('pick_split')+'</div>'+
        '<div class="sm mut" style="margin-top:6px">'+t('pick_hint')+'</div></div>';
-    h+='<div class="cfm" onclick="go(\'choose\')"><div class="k">CHOOSE FOR ME</div><div class="t">'+t('nav_choose')+'</div>'+
+    h+='<button class="btn btn-ghost" style="margin-top:10px" onclick="go(\'coach\')">'+t('coach_t')+'</button>';
+  h+='<div class="cfm" onclick="go(\'choose\')"><div class="k">CHOOSE FOR ME</div><div class="t">'+t('nav_choose')+'</div>'+
        '<div class="d">'+t('choose_for_me_d')+'</div></div>';
     h+='<div class="sec-title">'+t('split_title')+'</div>';
     Object.keys(SPLITS).forEach(function(k){
@@ -3634,6 +3884,9 @@ function renderProfile(){
     '<div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9v6M20 9v6M7 6.5v11M17 6.5v11M7 12h10"/></svg></div>'+
     '<div><div class="t">'+t('machines')+'</div><div class="d">'+t('machines_sub')+'</div></div></button>';
 
+  h+='<div class="sec-title">'+t('coach_t')+'</div><button class="q" style="width:100%" onclick="go(\'coach\')">'+
+    '<div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 1 1-3.2-6.4"/><path d="M8 12h8M8 8.5h5M8 15.5h6"/></svg></div>'+
+    '<div><div class="t">'+t('coach_t')+'</div><div class="d">'+t('coach_sub')+'</div></div></button>';
   h+='<div class="sec-title">'+t('nav_quran')+'</div><button class="q" style="width:100%" onclick="go(\'quran\')">'+
     '<div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/></svg></div>'+
     '<div><div class="t">'+t('nav_quran')+'</div><div class="d">'+t('quran_sub')+'</div></div></button>';
@@ -3643,6 +3896,7 @@ function renderProfile(){
     '<div class="kv"><div>'+t('protein')+'</div><div class="v num">'+pl.pr+'g</div></div>'+
     '<div class="kv"><div>'+t('this_week')+'</div><div class="v num">'+S.log.length+'</div></div></div>';
 
+  h+=aiSettingsHTML();
   h+='<div class="sec-title">'+t('backup')+'</div><div class="card"><div class="sm mut" style="line-height:1.8;margin-bottom:10px">'+t('backup_d')+'</div>'+
     '<button class="btn btn-ghost" onclick="exportData()">'+t('backup_save')+'</button>'+
     '<button class="btn btn-ghost" style="margin-top:8px" onclick="document.querySelector(\'#impFile\').click()">'+t('backup_load')+'</button>'+
@@ -4142,6 +4396,7 @@ function boot(){
   $('#btnProfile').addEventListener('click',function(){go('profile')});
   $('#btnProfBack').addEventListener('click',function(){go('home')});
   $('#btnQuranBack').addEventListener('click',function(){go('home')});
+  var _cb=$('#btnCoachBack');if(_cb)_cb.addEventListener('click',function(){go('home')});
   $('#btnQuit').addEventListener('click',quitSession);
   document.addEventListener('click',function(ev){
     var b=ev.target.closest?ev.target.closest('[data-go]'):null;
