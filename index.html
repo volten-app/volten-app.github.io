@@ -580,6 +580,10 @@ html,body{overscroll-behavior:none}
 html[dir="ltr"] .qthumb{transform:translate(-50%,-50%)}
 .qseek.dragging .qthumb,.qseek.dragging .qtr>i{transition:none}
 .qseek.dragging .qthumb{width:26px;height:26px}
+.phpick{position:relative;display:block;margin-top:10px}
+.phpick>label{margin:0}
+.phpick>input:active+label{opacity:.82}
+.phpick>input[type=file]{position:absolute;top:0;right:0;left:0;bottom:0;width:100%;height:100%;opacity:0;font-size:0;cursor:pointer;z-index:2}
 .sgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .scell{font-size:10.5px;padding:7px 9px;border-radius:10px;background:#101012;border:1px solid var(--line);color:#c9c9d1}
 .scell.has{border-color:#1f6b45;color:#5ff0a3}
@@ -2960,9 +2964,9 @@ function importData(inp){
 function renderPhotos(){
   var h='<div class="sec-title">'+t('photos')+'</div>';
   h+='<div class="note">'+t('photos_note')+'</div>';
-  h+='<button class="btn btn-red" style="margin-top:10px" onclick="pickPhoto()">'+t('add_photo')+'</button>'+
+  h+='<div class="phpick"><input type="file" accept="image/*" id="phFile" onchange="onPhotoPick(this)">'+
+     '<label class="btn btn-red" for="phFile">'+t('add_photo')+'</label></div>'+
      '<div class="note" style="margin-top:8px">'+t('photos_month')+'</div>';
-  h+='<input type="file" accept="image/*" capture="environment" id="phFile" style="display:none" onchange="onPhotoPick(this)">';
   h+='<div id="phWrap"><div class="card"><div class="empty"><span class="e">📷</span>'+t('photos_empty')+'</div></div></div>';
   return h;
 }
