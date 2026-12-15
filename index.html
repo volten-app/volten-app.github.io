@@ -585,6 +585,27 @@ html[dir="ltr"] .qthumb{transform:translate(-50%,-50%)}
 .phpick>label{margin:0}
 .phpick>input:active+label{opacity:.82}
 .phpick>input[type=file]{position:absolute;top:0;right:0;left:0;bottom:0;width:100%;height:100%;opacity:0;font-size:0;cursor:pointer;z-index:2}
+.wcard{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:#0c0c0f;border:1px solid #202027;margin-bottom:12px}
+.wcard .wt{font-size:13px;font-weight:800;color:#fff}
+.wcard .ws{font-size:10.5px;color:var(--mut);margin-top:3px}
+.wsw{width:46px;height:26px;border-radius:999px;background:#1c1c22;border:1px solid #34343c;position:relative;flex:0 0 auto;transition:.15s}
+.wsw i{position:absolute;top:2px;inset-inline-start:2px;width:20px;height:20px;border-radius:50%;background:#8a8a92;transition:.15s}
+.wsw.on{background:linear-gradient(135deg,#FF1535,#8f0a1d);border-color:#FF1535}
+.wsw.on i{inset-inline-start:22px;background:#fff}
+.qline{margin-top:10px;padding:10px 12px;border-radius:14px;background:#0c0c0f;border:1px solid #202027}
+.qline .qlrow{display:flex;align-items:center;gap:8px}
+.qline .qlt{flex:1;min-width:0;font-size:11.5px;font-weight:800;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qline .qlx{font-size:11px;font-weight:900;color:#ff8497;background:#2a1015;border:1px solid #4a1c24;border-radius:999px;padding:5px 12px;flex:0 0 auto}
+.qline .qlbar{height:5px;border-radius:99px;background:#1e1e21;margin-top:8px;overflow:hidden}
+.qline .qlbar i{display:block;height:100%;background:linear-gradient(90deg,#c00e26,#FF1535);transition:width .2s}
+.qnote{margin-top:10px;padding:12px;border-radius:14px;background:#150a0d;border:1px solid #4a1c24}
+.qnote .qnt{font-size:11.5px;font-weight:800;color:#ff8497;line-height:1.7}
+.qnote .qnb{display:flex;gap:8px;margin-top:10px}
+.qnote .qnb .btn{flex:1;margin:0}
+.pickbar{display:flex;gap:8px;margin-top:8px}
+.pickbar .btn{flex:1;margin:0}
+.srow.pick .selbox{width:22px;height:22px;border-radius:7px;border:1px solid #34343c;background:#141418;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;flex:0 0 auto}
+.srow.pick.on .selbox{background:linear-gradient(135deg,#FF1535,#8f0a1d);border-color:#FF1535}
 .sgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .scell{font-size:10.5px;padding:7px 9px;border-radius:10px;background:#101012;border:1px solid var(--line);color:#c9c9d1}
 .scell.has{border-color:#1f6b45;color:#5ff0a3}
@@ -915,7 +936,7 @@ ar:{
  dir_bulk_d_teen:'أكل أعلى شوية عشان تكبر وتقوى', dir_cut_d_teen:'مش بنقلل الأكل في سنك، هتفضل على احتياجك', dir_skip_d_teen:'امشي على هدفك الأساسي',
  nut_bulk_teen:'في سنك بنزوّد الأكل شوية عشان تكبر وتقوى، مش عشان تزود وزن بسرعة. القوة والتكنيك والنوم أهم من الرقم.',
  teen_doctor:'لو حابب تغيّر وزنك، الأفضل تتكلم مع دكتور أو مدرب الأول.',
- have_account:'عندي حساب', installed_ok:'اتثبّت على الشاشة ✓', upd_title:'فيه تحديث جديد', upd_btn:'حدّث', upd_dl:'بينزّل…', upd_fail:'التحديث مجبش، جرب تاني', upd_retry:'جرب تاني', upd_install:'ثبّت', upd_ready:'التنزيل خلص — جاهز للتثبيت', upd_install_hint:'التنزيل خلص — التثبيت بيظهر في شريط الإشعارات', upd_blocked:'التثبيت مقفول — اسمح بيه الأول', upd_why_install:'التثبيت مش راضي يبدأ', upd_why_timeout:'التنزيل وقف', upd_why_bridge:'التطبيق مش قادر ينزّل', upd_why_shell:'التطبيق وقف التنزيل', upd_why_net:'مفيش نت', upd_why_other:'سبب مش معروف', upd_perm:'اسمح بالتثبيت', retrying:'بنحاول تاني…', play_fail:'السيرفر مش راضي يفتح السورة', retry_btn:'جرّب تاني', tap_again:'دوس على ▶ تاني للتشغيل', install_now:'ثبّت التطبيق', restore_t:'عندي حساب', restore_d:'اختار ملف النسخة اللي صدّرتها من التطبيق، وكل حاجة ترجع زي ما كانت: بياناتك وتمارينك وأوزانك وأكلك وقياساتك وصورك.', restore_pick:'اختار الملف',
+ have_account:'عندي حساب', installed_ok:'اتثبّت على الشاشة ✓', upd_title:'فيه تحديث جديد', upd_btn:'حدّث', upd_dl:'بينزّل…', upd_fail:'التحديث مجبش، جرب تاني', upd_retry:'جرب تاني', upd_install:'ثبّت', upd_ready:'التنزيل خلص — جاهز للتثبيت', upd_install_hint:'التنزيل خلص — التثبيت بيظهر في شريط الإشعارات', upd_blocked:'التثبيت مقفول — اسمح بيه الأول', wifi_only:'حمّل على الواي فاي بس', wifi_only_d:'التحميل يبدأ على الواي فاي بس عشان الباقة ما تخلصش.', wifi_wifi:'متصل بواي فاي', wifi_cell:'على باقة الموبايل', wifi_unknown:'نوع الشبكة مش معروف', wifi_blocked:'التحميل مقفول على الباقة — فعّله أو استنى واي فاي', wifi_allow_once:'اسمح مرة', wifi_turn_on:'فعّل التحميل', dl_all_best:'حمّل اللي في أحسن التلاوات', pick_surahs:'اختار سور للتحميل', pick_cancel:'إلغاء', dl_selected:'حمّل المختار', queue_doing:'بيتنزّل %a من %b', queue_stop:'وقّف', queue_done:'خلص تحميل %n', queue_stopped:'التحميل اتوقف', dl_need_net:'مفيش نت', upd_why_install:'التثبيت مش راضي يبدأ', upd_why_timeout:'التنزيل وقف', upd_why_bridge:'التطبيق مش قادر ينزّل', upd_why_shell:'التطبيق وقف التنزيل', upd_why_net:'مفيش نت', upd_why_other:'سبب مش معروف', upd_perm:'اسمح بالتثبيت', retrying:'بنحاول تاني…', play_fail:'السيرفر مش راضي يفتح السورة', retry_btn:'جرّب تاني', tap_again:'دوس على ▶ تاني للتشغيل', install_now:'ثبّت التطبيق', restore_t:'عندي حساب', restore_d:'اختار ملف النسخة اللي صدّرتها من التطبيق، وكل حاجة ترجع زي ما كانت: بياناتك وتمارينك وأوزانك وأكلك وقياساتك وصورك.', restore_pick:'اختار الملف',
  backup:'النسخة الاحتياطية', backup_d:'احفظ كل حاجة في ملف على تليفونك، وارجّعها وقت ما تحب.',
  backup_save:'احفظ نسخة', backup_load:'رجّع من نسخة', backup_done:'النسخة اتحفظت في التنزيلات.',
  backup_bad:'الملف ده مش نسخة من التطبيق.', backup_ask:'هيتم استبدال البيانات الحالية باللي في الملف. تكمل؟',
@@ -1041,7 +1062,7 @@ en:{
  dir_bulk_d_teen:'A bit more food to grow and get stronger', dir_cut_d_teen:'We do not cut food at your age, you stay at maintenance', dir_skip_d_teen:'Follow your main goal',
  nut_bulk_teen:'At your age the extra food is for growth and strength, not for gaining weight fast. Strength, technique and sleep matter more than the number.',
  teen_doctor:'If you want to change your weight, it is best to talk it through with a doctor or a coach first.',
- have_account:'I have an account', installed_ok:'Installed on your screen ✓', upd_title:'New update available', upd_btn:'Update now', upd_dl:'Downloading…', upd_fail:'The update did not come through. Try again', upd_retry:'Try again', upd_install:'Install', upd_ready:'Downloaded - ready to install', upd_install_hint:'Downloaded - the install shows in the notification bar', upd_blocked:'Installs are blocked - allow them first', upd_why_install:'the install will not start', upd_why_timeout:'the download stalled', upd_why_bridge:'the shell cannot download', upd_why_shell:'the shell stopped the download', upd_why_net:'no connection', upd_why_other:'unknown reason', upd_perm:'Allow installs', retrying:'Retrying…', play_fail:'The server is not serving this surah', retry_btn:'Try again', tap_again:'Tap ▶ again to play', install_now:'Install the app', restore_t:'I have an account', restore_d:'Pick the backup file you exported from the app and everything comes back as it was: your profile, workouts, weights, food, measurements and photos.', restore_pick:'Pick the file', backup:'Backup', backup_d:'Save everything to a file on your phone, and restore it any time.',
+ have_account:'I have an account', installed_ok:'Installed on your screen ✓', upd_title:'New update available', upd_btn:'Update now', upd_dl:'Downloading…', upd_fail:'The update did not come through. Try again', upd_retry:'Try again', upd_install:'Install', upd_ready:'Downloaded - ready to install', upd_install_hint:'Downloaded - the install shows in the notification bar', upd_blocked:'Installs are blocked - allow them first', wifi_only:'Download on Wi-Fi only', wifi_only_d:'Downloads start on Wi-Fi only, so your data bundle is not eaten.', wifi_wifi:'On Wi-Fi', wifi_cell:'On mobile data', wifi_unknown:'Network type unknown', wifi_blocked:'Downloads are blocked on mobile data - allow it or wait for Wi-Fi', wifi_allow_once:'Allow once', wifi_turn_on:'Allow downloads', dl_all_best:'Download the best recitations', pick_surahs:'Pick surahs to download', pick_cancel:'Cancel', dl_selected:'Download selected', queue_doing:'Downloading %a of %b', queue_stop:'Stop', queue_done:'Downloaded %n', queue_stopped:'Download stopped', dl_need_net:'No connection', upd_why_install:'the install will not start', upd_why_timeout:'the download stalled', upd_why_bridge:'the shell cannot download', upd_why_shell:'the shell stopped the download', upd_why_net:'no connection', upd_why_other:'unknown reason', upd_perm:'Allow installs', retrying:'Retrying…', play_fail:'The server is not serving this surah', retry_btn:'Try again', tap_again:'Tap ▶ again to play', install_now:'Install the app', restore_t:'I have an account', restore_d:'Pick the backup file you exported from the app and everything comes back as it was: your profile, workouts, weights, food, measurements and photos.', restore_pick:'Pick the file', backup:'Backup', backup_d:'Save everything to a file on your phone, and restore it any time.',
  backup_save:'Save a backup', backup_load:'Restore from a backup', backup_done:'Backup saved to your downloads.',
  backup_bad:'That file is not a backup from this app.', backup_ask:'This will replace the data you have now. Continue?',
  backup_ok:'Your data is back.',
@@ -1905,10 +1926,11 @@ function save(){
 }
 function fresh(){
   return {v:1,lang:'ar',profile:null,split:null,sched:null,sessLen:60,custom:{},log:[],nut:{},meas:[],
-    rest:90,waterRemind:false,session:null,quran:{reciter:'afs',surah:1},seen:0,sleep:{},ai:{msgs:[],seen:false},aiKey:'',aiProxy:''};
+    rest:90,waterRemind:false,wifiOnly:true,session:null,quran:{reciter:'afs',surah:1},seen:0,sleep:{},ai:{msgs:[],seen:false},aiKey:'',aiProxy:''};
 }
 function ensureSched(){
   if(S&&S.sessLen==null)S.sessLen=60;
+  if(S&&S.wifiOnly==null)S.wifiOnly=true;
   if(S&&!S.trainTime)S.trainTime='18:00';
   if(S&&!S.ai)S.ai={msgs:[],seen:false};
   if(!S.sched){S.sched={};var d=S.split?(DEFAULT_SCHED[S.split]||DEFAULT_SCHED.ppl):null;
@@ -3092,7 +3114,8 @@ function renderPhotos(){
 /* ---- q_offline.js ---- */
 /* ================= offline Quran: IndexedDB, download, media session ================= */
 var QSIZE={"dosari:1":774896,"dosari:18":27902951,"dosari:32":7921996,"dosari:36":14662002,"dosari:44":6830705,"dosari:50":7745714,"dosari:55":8487077,"dosari:56":8528456,"dosari:62":3151829,"dosari:67":6131875,"dosari:68":5458126,"dosari:78":4085130,"dosari:87":1235901,"dosari:91":969246,"dosari:93":759846,"dosari:99":914495,"dosari:103":280447,"dosari:108":208561,"dosari:109":576783,"dosari:110":330184,"dosari:112":189334,"dosari:113":338962,"dosari:114":578451,"minshawi:1":840426,"minshawi:18":33646454,"minshawi:32":7180865,"minshawi:36":15251650,"minshawi:44":6905430,"minshawi:50":7139893,"minshawi:55":8522920,"minshawi:56":10043875,"minshawi:62":3354868,"minshawi:67":6673458,"minshawi:68":6851929,"minshawi:78":5057630,"minshawi:87":1868181,"minshawi:91":1594840,"minshawi:93":1127976,"minshawi:99":1008865,"minshawi:103":447538,"minshawi:108":350160,"minshawi:109":742205,"minshawi:110":541997,"minshawi:112":311705,"minshawi:113":488500,"minshawi:114":624333,"afs:1":837734,"afs:18":31938492,"afs:32":8390675,"afs:36":16963851,"afs:44":9232862,"afs:50":8964526,"afs:55":10872933,"afs:56":11477721,"afs:62":3424902,"afs:67":7293947,"afs:68":7304397,"afs:78":4682121,"afs:87":1731746,"afs:91":1357675,"afs:93":1048801,"afs:99":966885,"afs:103":445686,"afs:108":399295,"afs:109":875351,"afs:110":566058,"afs:112":354155,"afs:113":535966,"afs:114":807637};
-var QD={db:null,prog:{},have:{},busy:{},all:false};
+var QD={db:null,prog:{},have:{},busy:{},all:false,selMode:false,sel:{},blockMsg:0,allowOnce:false,ac:null};
+var QDQ={items:[],run:false,stop:false,done:0,total:0,cur:''};
 function qkey(reciter,n){return reciter+':'+n}
 function pad3(n){return ('00'+n).slice(-3)}
 function qUrl(reciter,n){return reciterOf(reciter).base+pad3(n)+'.mp3'}
@@ -3139,15 +3162,67 @@ function bestList(rid){return (QURAN.best&&QURAN.best[rid])||[]}
 function bestTrack(rid,i){var l=bestList(rid);return l[i]||null}
 function bestKey(rid,i){return 'bt:'+rid+':'+i}
 function bestHost(u){try{return String(u).split('/')[2]||''}catch(e){return ''}}
-function canDlBest(tr){return !!tr&&bestHost(tr.url)==='cdn.mp3quran.net'}
+var QPROXY='https://volten-coach.volten-app.workers.dev/audio?u=';
+/* media.altilawat.com sends no CORS header: download it through the worker, play it direct */
+function dlSrc(tr){
+  if(!tr)return '';
+  return bestHost(tr.url)==='media.altilawat.com'?QPROXY+encodeURIComponent(tr.url):tr.url;
+}
+function canDlBest(tr){return !!tr}
+
+/* ---------- Wi-Fi only downloads ---------- */
+function netType(){
+  try{
+    var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+    if(c&&typeof c.type==='string'&&c.type)return c.type;
+    if(c&&typeof c.effectiveType==='string'&&c.effectiveType)return 'eff:'+c.effectiveType;
+  }catch(e){}
+  return '';
+}
+function onWifi(){
+  var t=netType();
+  if(t==='wifi'||t==='ethernet')return true;
+  if(t==='cellular'||t==='2g'||t==='3g'||t==='4g'||t==='slow-2g')return false;
+  return null;                       /* unknown: do not block on a guess */
+}
+function netLabel(){
+  var w=onWifi();
+  if(w===true)return t('wifi_wifi');
+  if(w===false)return t('wifi_cell');
+  return t('wifi_unknown');
+}
+function dlBlocked(){
+  if(!S||S.wifiOnly!==true)return false;
+  if(QD.allowOnce)return false;
+  return onWifi()===false;
+}
+function toggleWifiOnly(){
+  S.wifiOnly=!(S.wifiOnly===true);save();
+  QD.blockMsg=0;
+  if(CUR==='quran')renderQuran();
+  toast(S.wifiOnly?t('wifi_only'):t('wifi_turn_on'),'ok');
+}
+function allowDlOnce(){
+  QD.allowOnce=true;QD.blockMsg=0;
+  if(CUR==='quran')renderQuran();
+}
+function dlAskWifi(){
+  QD.blockMsg=1;
+  if(CUR==='quran')renderQuran();
+  toast(t('wifi_blocked'),'bad');
+}
 function dlBest(rid,i){
   var tr=bestTrack(rid,i);if(!tr)return Promise.resolve();
   var key=bestKey(rid,i);
   if(QD.busy[key]||QD.have[key])return Promise.resolve();
-  if(!canDlBest(tr)){toast(t('listen_only'),'bad');return Promise.resolve();}
+  if(dlBlocked()){dlAskWifi();return Promise.resolve()}
+  if(navigator.onLine===false){toast(t('dl_need_net'),'bad');return Promise.resolve()}
+  var ac=null;
+  try{ac=(typeof AbortController!=='undefined')?new AbortController():null}catch(e){ac=null}
+  if(ac)QD.ac=ac;
   QD.busy[key]=true;QD.prog[key]={p:0,got:0,total:0};
   if(CUR==='quran')renderQuran();
-  return fetch(tr.url,{mode:'cors'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r}).then(function(resp){
+  return fetch(dlSrc(tr),{mode:'cors',signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r}).then(function(resp){
     var total=parseInt(resp.headers.get('content-length')||'0',10)||0;
     QD.prog[key].total=total;
     if(!resp.body||!resp.body.getReader){
@@ -3176,8 +3251,9 @@ function dlBest(rid,i){
     });
   }).catch(function(e){
     delete QD.prog[key];QD.busy[key]=false;
+    if(ac&&QD.ac===ac)QD.ac=null;
     if(CUR==='quran')renderQuran();
-    toast(t('dl_fail'),'bad');
+    if(!(e&&e.name==='AbortError'))toast(t('dl_fail'),'bad');
   });
 }
 function delBest(rid,i){
@@ -3194,9 +3270,14 @@ function dlSurah(n,reciter){
   reciter=reciter||S.quran.reciter;
   var key=qkey(reciter,n);
   if(QD.busy[key]||QD.have[key])return Promise.resolve();
+  if(dlBlocked()){dlAskWifi();return Promise.resolve()}
+  if(navigator.onLine===false){toast(t('dl_need_net'),'bad');return Promise.resolve()}
+  var ac=null;
+  try{ac=(typeof AbortController!=='undefined')?new AbortController():null}catch(e){ac=null}
+  if(ac)QD.ac=ac;
   QD.busy[key]=true;QD.prog[key]={p:0,got:0,total:0};
   if(CUR==='quran')renderQuran();
-  var tryFetch=function(url){return fetch(url,{mode:'cors'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r})};
+  var tryFetch=function(url){return fetch(url,{mode:'cors',signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r})};
   return tryFetch(qUrl(reciter,n)).catch(function(){
     return tryFetch(qUrlFallback(reciter,n)+'?r='+Date.now());
   }).then(function(resp){
@@ -3228,8 +3309,9 @@ function dlSurah(n,reciter){
     });
   }).catch(function(e){
     delete QD.prog[key];QD.busy[key]=false;
+    if(ac&&QD.ac===ac)QD.ac=null;
     if(CUR==='quran')renderQuran();
-    toast(t('dl_fail'),'bad');
+    if(!(e&&e.name==='AbortError'))toast(t('dl_fail'),'bad');
   });
 }
 function delSurah(n,reciter){
@@ -3314,6 +3396,55 @@ function restorePos(key){
     var apply=function(){try{a.currentTime=v.t}catch(e){}};
     if(a.readyState>=1)apply();else a.addEventListener('loadedmetadata',apply,{once:true});
   }).catch(function(){});
+}
+
+
+/* ---------- batch download queue ---------- */
+function queueBest(rid){
+  var l=bestList(rid),items=[];
+  l.forEach(function(tr,i){if(!QD.have[bestKey(rid,i)])items.push({type:'best',rid:rid,i:i,label:tr.name})});
+  if(!items.length){toast(t('on_phone'),'ok');return}
+  startQueue(items);
+}
+function queueSurahs(rid,nums){
+  var items=[];
+  nums.forEach(function(n){if(!QD.have[qkey(rid,n)])items.push({type:'surah',rid:rid,n:n,label:L(surahOf(n))})});
+  if(!items.length){toast(t('on_phone'),'ok');return}
+  startQueue(items);
+}
+function startQueue(items){
+  if(QDQ.run)return;
+  if(dlBlocked()){dlAskWifi();return}
+  QDQ.items=items.slice();QDQ.run=true;QDQ.stop=false;QDQ.total=items.length;QDQ.done=0;QDQ.cur='';
+  if(CUR==='quran')renderQuran();
+  queueStep();
+}
+function queueStep(){
+  if(!QDQ.run)return;
+  if(QDQ.stop||!QDQ.items.length){
+    var n=QDQ.done,stopped=QDQ.stop;
+    QDQ.run=false;QDQ.stop=false;QDQ.cur='';QD.allowOnce=false;
+    if(CUR==='quran')renderQuran();
+    toast(stopped?t('queue_stopped'):t('queue_done').replace('%n',n),stopped?'':'ok');
+    return;
+  }
+  var it=QDQ.items.shift();
+  QDQ.cur=it.label||'';
+  paintQueue();
+  var pr=it.type==='best'?dlBest(it.rid,it.i):dlSurah(it.n,it.rid);
+  Promise.resolve(pr).then(function(){QDQ.done++;setTimeout(queueStep,200)},function(){setTimeout(queueStep,200)});
+}
+function stopQueue(){
+  QDQ.stop=true;QDQ.run=false;QDQ.cur='';
+  try{if(QD.ac)QD.ac.abort()}catch(e){}
+  if(CUR==='quran')renderQuran();
+  toast(t('queue_stopped'));
+}
+function paintQueue(){
+  var el=document.getElementById('qline');if(!el)return;
+  var txt=el.querySelector('.qlt'),bar=el.querySelector('.qlbar i');
+  if(txt)txt.textContent=t('queue_doing').replace('%a',Math.min(QDQ.done+1,QDQ.total)).replace('%b',QDQ.total)+(QDQ.cur?' · '+QDQ.cur:'');
+  if(bar)bar.style.width=(QDQ.total?Math.round(QDQ.done/QDQ.total*100):0)+'%';
 }
 
 /* ---- ai_coach.js ---- */
@@ -5162,6 +5293,13 @@ function reciterOf(id){var r=QURAN.reciters.filter(function(x){return x.id===id}
 function surahOf(n){var r=(QURAN.all||QURAN.surahs).filter(function(x){return x.n===n});return r[0]||QURAN.surahs[0]}
 function surahRow(su,rc){
   var key=qkey(rc.id,su.n),have=QD.have[key],pr=QD.prog[key],on=(S.quran.surah===su.n);
+  if(QD.selMode){
+    var sel=!!QD.sel[su.n];
+    return '<div class="srow pick'+(sel?' on':'')+'" onclick="toggleSel('+su.n+')">'+
+      '<div class="selbox">'+(sel?'✓':'')+'</div>'+
+      '<div style="flex:1;min-width:0"><div class="nm">'+L(su)+'</div>'+
+      '<div class="mt">'+(have?t('on_phone')+' · '+fmtMB(sizeOf(rc.id,su.n)):L(rc))+'</div></div></div>';
+  }
   var act;
   if(pr){var pc=Math.round((pr.p||0)*100);
     act='<div class="dlbar on" data-dl="'+key+'"><i style="width:'+pc+'%"></i><span>'+pc+'%</span></div>';}
@@ -5208,6 +5346,7 @@ function recCard(r){
 }
 function renderReciters(){
   var h='';
+  h+=wifiCardHTML();
   h+='<div class="note">'+t('rec_pick')+'</div>';
   h+='<div class="rclist">';
   QURAN.reciters.forEach(function(r){if(r.main)h+=recCard(r)});
@@ -5246,6 +5385,7 @@ function renderQuran(){
   var h='';
   h+='<button class="rback" onclick="backToReciters()"><span>‹</span>'+t('reciters')+'</button>';
   h+='<div class="rchead">'+recAvatar(rc,'rchimg')+'<div style="flex:1;min-width:0"><div class="rcn">'+esc(L(rc))+'</div><div class="rcs">'+t('moshaf_line')+'</div></div></div>';
+  if(QDQ.run||QD.blockMsg)h+=queueLineHTML();
   h+='<div class="card" style="margin-top:12px;padding:14px"><div class="row"><div style="flex:1">'+
      '<div style="color:#ff8497;font-weight:800;letter-spacing:1.3px;font-size:9.5px">'+t('now_playing')+'</div>'+
      '<div style="font-size:17px;font-weight:900;margin-top:4px">'+L(cur)+'</div>'+
@@ -5254,7 +5394,7 @@ function renderQuran(){
      '<div class="qseek" id="qseek"><div class="qtr" id="qtr"><i id="qpb" style="width:'+(QP.dur?Math.min(100,QP.pos/QP.dur*100):0)+'%"></i>'+
        '<div class="qthumb" id="qth" style="inset-inline-start:'+(QP.dur?Math.min(100,QP.pos/QP.dur*100):0)+'%"></div></div></div>'+
      '<div class="row" style="margin-top:0"><div class="xs dim num" id="qtm">'+mmss(QP.pos)+'</div><div class="sp"></div>'+
-     '<div class="xs dim num" id="qdu">'+(QP.dur?mmss(QP.dur):'--:--')+'</div></div>'+
+     '<div class="xs dim num" id="qdu">'+((QP.dur||(btrk&&btrk.dur))?mmss(QP.dur||btrk.dur):'--:--')+'</div></div>'+
      '<div class="row" style="margin-top:10px;gap:8px"><button class="btn btn-ghost btn-sm" style="flex:1" onclick="prevSurah()">'+t('prev_s')+'</button>'+
      '<button class="btn btn-ghost btn-sm" style="flex:1" onclick="nextSurah()">'+t('next_s')+'</button>'+
      (btrk?(canDlBest(btrk)?
@@ -5268,21 +5408,26 @@ function renderQuran(){
        '<button class="btn btn-red btn-sm" style="margin-top:8px;width:100%" onclick="retryPlay()">'+t('retry_btn')+'</button>':'')+
      '</div>';
   h+='<div class="note">'+t('dl_hint')+'</div>';
-  var bl=bestList(rc.id);
+  var bl=bestList(rc.id),bpend=0;
   if(bl.length){
     h+='<div class="sec-title">'+t('best_recs')+'</div><div class="card">';
-    bl.forEach(function(tr,i){h+=bestRow(rc.id,i,tr)});
+    bl.forEach(function(tr,i){h+=bestRow(rc.id,i,tr);if(!QD.have[bestKey(rc.id,i)])bpend++});
     h+='</div>';
+    if(bpend&&!QDQ.run)h+='<button class="btn btn-ghost btn-sm" style="margin-top:8px;width:100%" onclick="queueBest(\''+rc.id+'\')">'+t('dl_all_best')+' · '+bpend+'</button>';
   }
   h+='<div class="sec-title">'+t('hot_surahs')+'</div><div class="card">';
   QURAN.surahs.forEach(function(su){h+=surahRow(su,rc)});
   h+='</div>';
+  if(!QD.selMode)h+='<button class="btn btn-ghost btn-sm" style="margin-top:8px;width:100%" onclick="startPick()">'+t('pick_surahs')+'</button>';
+  else h+='<div class="pickbar"><button class="btn btn-ghost btn-sm" onclick="cancelPick()">'+t('pick_cancel')+'</button>'+
+    '<button class="btn btn-red btn-sm" onclick="queueSelected(\''+rc.id+'\')">'+t('dl_selected')+(Object.keys(QD.sel).length?' ('+Object.keys(QD.sel).length+')':'')+'</button></div>';
   h+='<button class="btn btn-ghost" onclick="toggleAllSurahs()">'+(QD.all?t('less_surahs'):t('all_surahs'))+'</button>';
   if(QD.all){
     h+='<div class="sgrid">';
     QURAN.all.forEach(function(su){
       var have=QD.have[qkey(rc.id,su.n)];
-      h+='<button class="scell'+(have?' has':'')+'" onclick="togglePlaySurah('+su.n+')">'+su.n+' · '+L(su)+(have?' ✓':'')+'</button>';
+      var gsel=QD.selMode?(QD.sel[su.n]?' sel':''):'';
+      h+='<button class="scell'+(have?' has':'')+gsel+'" onclick="'+(QD.selMode?'toggleSel('+su.n+')':'togglePlaySurah('+su.n+')')+'">'+su.n+' · '+L(su)+(have?' ✓':(QD.selMode&&QD.sel[su.n]?' ●':''))+'</button>';
     });
     h+='</div>';
   }
@@ -5298,6 +5443,36 @@ function renderQuran(){
   mountAudio();
   bindMini();
   renderMini();
+}
+
+function wifiCardHTML(){
+  return '<div class="wcard"><div style="flex:1;min-width:0"><div class="wt">'+t('wifi_only')+'</div>'+
+    '<div class="ws">'+netLabel()+'</div></div>'+
+    '<button class="wsw'+(S.wifiOnly===true?' on':'')+'" onclick="toggleWifiOnly()" aria-label="wifi"><i></i></button></div>';
+}
+function queueLineHTML(){
+  if(!QDQ.run&&QD.blockMsg){
+    return '<div class="qnote"><div class="qnt">'+t('wifi_blocked')+'</div>'+
+      '<div class="qnb"><button class="btn btn-ghost btn-sm" onclick="allowDlOnce()">'+t('wifi_allow_once')+'</button>'+
+      '<button class="btn btn-ghost btn-sm" onclick="toggleWifiOnly()">'+t('wifi_turn_on')+'</button></div></div>';
+  }
+  var pct=QDQ.total?Math.round(QDQ.done/QDQ.total*100):0;
+  return '<div class="qline" id="qline"><div class="qlrow"><div class="qlt">'+
+    t('queue_doing').replace('%a',Math.min(QDQ.done+1,QDQ.total)).replace('%b',QDQ.total)+(QDQ.cur?' · '+esc(QDQ.cur):'')+
+    '</div><button class="qlx" onclick="stopQueue()">'+t('queue_stop')+'</button></div>'+
+    '<div class="qlbar"><i style="width:'+pct+'%"></i></div></div>';
+}
+function startPick(){QD.selMode=true;QD.sel={};renderQuran()}
+function cancelPick(){QD.selMode=false;QD.sel={};renderQuran()}
+function toggleSel(n){
+  if(QD.sel[n])delete QD.sel[n];else QD.sel[n]=1;
+  renderQuran();
+}
+function queueSelected(rid){
+  var nums=Object.keys(QD.sel).map(Number).sort(function(a,b){return a-b});
+  if(!nums.length){toast(t('pick_surahs'));return}
+  QD.selMode=false;QD.sel={};
+  queueSurahs(rid,nums);
 }
 
 /* ---------- seek bar: drag to scrub ---------- */
