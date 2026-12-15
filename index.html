@@ -470,6 +470,47 @@ html,body{overscroll-behavior:none}
 .sheet .opt{margin-bottom:8px}
 
 /* ---------- toast ---------- */
+.tchip{display:inline-block;margin-inline-start:8px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.3px;color:#ffb3bf;background:linear-gradient(135deg,rgba(255,21,53,.22),rgba(255,21,53,.08));border:1px solid rgba(255,21,53,.35);vertical-align:middle}
+.awstrip{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:11px 12px;border-radius:16px;background:#0d0d10;border:1px solid #22222a;cursor:pointer;text-align:start}
+.awstrip:active{background:#131317}
+.awmedals{display:flex;gap:3px;flex:0 0 auto}
+.awd{display:block;width:6px;height:20px;border-radius:3px;background:#232329}
+.awd.on{background:linear-gradient(180deg,#ff1535,#a30c22);box-shadow:0 0 6px rgba(255,21,53,.5)}
+.awtxt{flex:1;min-width:0}
+.awn{font-size:13px;font-weight:800;color:#fff}
+.awm{font-size:11px;color:#8a8a92;margin-top:2px}
+.awgo{color:#5c5c64;font-size:20px;line-height:1}
+.awfull{position:fixed;inset:0;z-index:95;background:#050505;overflow-y:auto;padding:0 16px 30px}
+.awh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:14px 0 12px;background:linear-gradient(180deg,#050505 70%,rgba(5,5,5,0))}
+.awh .vx{position:static;flex:0 0 auto}
+.awhh{flex:1;text-align:end}
+.awt{font-size:17px;font-weight:900;color:#fff}
+.aws{font-size:12px;color:#8a8a92;margin-top:3px}
+.awlist{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.awrow{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;background:#0b0b0e;border:1px solid #1e1e24;opacity:.45;filter:saturate(.2)}
+.awrow.on{opacity:1;filter:none;border-color:#3a1c22;background:linear-gradient(135deg,rgba(255,21,53,.10),rgba(255,21,53,.02) 60%,#0b0b0e)}
+.awmed{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #2a2a32;background:#101014}
+.awrow.on .awmed{border-color:#ff1535;background:radial-gradient(circle at 50% 30%,rgba(255,21,53,.35),rgba(255,21,53,.05));box-shadow:0 0 14px rgba(255,21,53,.25)}
+.awmed b{font-size:15px;font-weight:900;color:#fff;line-height:1}
+.awmed i{font-size:8px;color:#9a9aa2;font-style:normal;margin-top:1px}
+.awrow.on .awmed i{color:#ffb3bf}
+.awinfo{flex:1;min-width:0}
+.awtitle{font-size:15px;font-weight:900;color:#fff}
+.awsub{font-size:11.5px;color:#8a8a92;margin-top:3px}
+.awrow.on .awsub{color:#ff8497}
+.awlock{font-size:14px;color:#4d4d55}
+.awrow.on .awlock{color:#2fd07a}
+.cele{position:fixed;inset:0;z-index:96;background:radial-gradient(circle at 50% 38%,rgba(255,21,53,.20),rgba(5,5,5,.98) 62%),#050505;display:flex;align-items:center;justify-content:center;padding:24px}
+.cel-in{width:100%;max-width:360px;text-align:center}
+.cel-k{font-size:11px;font-weight:800;letter-spacing:2px;color:#ff8497}
+.cel-ring{width:150px;height:150px;margin:22px auto 18px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:2px solid #ff1535;background:radial-gradient(circle at 50% 35%,rgba(255,21,53,.30),rgba(255,21,53,.04));box-shadow:0 0 40px rgba(255,21,53,.35),inset 0 0 24px rgba(255,21,53,.18)}
+.cel-num{font-size:46px;font-weight:900;color:#fff;line-height:1;letter-spacing:-1px}
+.cel-unit{font-size:10px;font-weight:800;letter-spacing:2px;color:#ff8497;margin-top:6px}
+.cel-t{font-size:44px;font-weight:900;color:#fff;letter-spacing:-.5px;line-height:1.15}
+.cel-m{font-size:14.5px;color:#b9b9c0;line-height:1.8;margin-top:12px;padding:0 8px}
+.cel-b{margin-top:26px;width:100%;padding:15px;border-radius:14px;border:0;background:linear-gradient(135deg,#ff1535,#c00d27);color:#fff;font-size:15px;font-weight:900;font-family:inherit;cursor:pointer}
+.cel-brand{margin-top:22px;font-size:10px;letter-spacing:5px;color:#3d3d45;font-weight:800}
 .vfull{position:fixed;inset:0;z-index:95;background:#050505;display:flex;align-items:center;justify-content:center}
 .vfull video{width:100%;max-height:100%;background:#000;outline:none}
 .vfull .vx{position:absolute;top:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;border:1px solid #2c2c33;background:rgba(18,18,22,.92);color:#fff;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
@@ -793,6 +834,8 @@ html,body{overscroll-behavior:none}
 <div id="toast"></div>
 <div id="sheetHost"></div>
 <div id="videoHost" class="hide"></div>
+<div id="awardsHost" class="hide"></div>
+<div id="celebrateHost" class="hide"></div>
 <div id="timerHost"></div>
 </div>
 <script>
@@ -923,7 +966,7 @@ ar:{
  /* quran */
  reciter:'القارئ', surah:'السورة', play:'تشغيل', pause:'إيقاف', next_s:'اللي بعدها', prev_s:'اللي قبلها',
  repeat:'تكرار', volume:'الصوت', needs_internet:'الصوت محتاج نت. باقي التطبيق شغال من غيره.',
- dl_btn:'حمّل', dl_delete:'امسح', dl_done:'اتحمّلت', dl_fail:'التحميل فشل — اتأكد من النت', dl_deleted:'اتمسحت من التليفون', on_phone:'على تليفونك', offline_ok:'شغالة من غير نت', streaming:'بتشتغل بالنت', hot_surahs:'الأكثر تلاوة', all_surahs:'كل السور', less_surahs:'اقفل القايمة', my_downloads:'على تليفونك', dl_hint:'حمّل السورة مرة واحدة، تفضل على تليفونك وتشتغل من غير نت. اللي مش محمّل بيشتغل بالنت.', quran_note:'التلاوة بتتشغل من الإنترنت. حمّل السورة قبل ما تقطع النت لو عايز تسمعها بره.', watch_video:'شاهد فيديو الشرح', video_sub:'شرح التطبيق من أوله لآخره', video_missing:'الفيديو مش موجود في النسخة دي', resume_t:'فيه تمرين مفتوح', resume_d:'الوقت واقف — مش بيعدّي وانت بره التمرين. تكمّله ولا تبدأ من جديد؟', resume_btn:'كمّل التمرين', resume_restart:'ابدأ من جديد',
+ dl_btn:'حمّل', dl_delete:'امسح', dl_done:'اتحمّلت', dl_fail:'التحميل فشل — اتأكد من النت', dl_deleted:'اتمسحت من التليفون', on_phone:'على تليفونك', offline_ok:'شغالة من غير نت', streaming:'بتشتغل بالنت', hot_surahs:'الأكثر تلاوة', all_surahs:'كل السور', less_surahs:'اقفل القايمة', my_downloads:'على تليفونك', dl_hint:'حمّل السورة مرة واحدة، تفضل على تليفونك وتشتغل من غير نت. اللي مش محمّل بيشتغل بالنت.', quran_note:'التلاوة بتتشغل من الإنترنت. حمّل السورة قبل ما تقطع النت لو عايز تسمعها بره.', watch_video:'شاهد فيديو الشرح', video_sub:'شرح التطبيق من أوله لآخره', video_missing:'الفيديو مش موجود في النسخة دي', resume_t:'فيه تمرين مفتوح', resume_d:'الوقت واقف — مش بيعدّي وانت بره التمرين. تكمّله ولا تبدأ من جديد؟', resume_btn:'كمّل التمرين', resume_restart:'ابدأ من جديد', awards:'الأوسمة', awards_sub:'سلسلة أيامك وأوسمتك', no_title:'لسه مفيش وسام', streak_days:'%n يوم ورا بعض', days_left:'فاضل %n يوم', reached_on:'وصلته', new_badge:'وسام جديد', cel_done:'كمّلت',
  surahs:'السور', now_playing:'بيتشغل دلوقتي'
 },
 en:{
@@ -1040,7 +1083,7 @@ en:{
 
  reciter:'Reciter', surah:'Surah', play:'Play', pause:'Pause', next_s:'Next', prev_s:'Previous',
  repeat:'Repeat', volume:'Volume', needs_internet:'Audio needs internet. The rest of the app works offline.',
- dl_btn:'Download', dl_delete:'Delete', dl_done:'Downloaded', dl_fail:'Download failed - check your connection', dl_deleted:'Removed from your phone', on_phone:'On your phone', offline_ok:'Works offline', streaming:'Streaming', hot_surahs:'Most listened', all_surahs:'All surahs', less_surahs:'Hide the list', my_downloads:'On your phone', dl_hint:'Download a surah once and it stays on your phone, working with no connection. Anything not downloaded streams.', quran_note:'Recitation streams online. Download a surah before going offline if you want it with you.', watch_video:'Watch the explainer video', video_sub:'The whole app in one clip', video_missing:'This copy has no explainer video', resume_t:'A workout is open', resume_d:'The clock is stopped while you are away. Continue it or start over?', resume_btn:'Continue the workout', resume_restart:'Start over',
+ dl_btn:'Download', dl_delete:'Delete', dl_done:'Downloaded', dl_fail:'Download failed - check your connection', dl_deleted:'Removed from your phone', on_phone:'On your phone', offline_ok:'Works offline', streaming:'Streaming', hot_surahs:'Most listened', all_surahs:'All surahs', less_surahs:'Hide the list', my_downloads:'On your phone', dl_hint:'Download a surah once and it stays on your phone, working with no connection. Anything not downloaded streams.', quran_note:'Recitation streams online. Download a surah before going offline if you want it with you.', watch_video:'Watch the explainer video', video_sub:'The whole app in one clip', video_missing:'This copy has no explainer video', resume_t:'A workout is open', resume_d:'The clock is stopped while you are away. Continue it or start over?', resume_btn:'Continue the workout', resume_restart:'Start over', awards:'Badges', awards_sub:'Your streak and your badges', no_title:'No badge yet', streak_days:'%n days in a row', days_left:'%n days to go', reached_on:'Reached', new_badge:'New badge', cel_done:'Done',
  surahs:'Surahs', now_playing:'Now playing'
 }
 };
@@ -3819,6 +3862,148 @@ function coachSettingsHTML(){
     '</div>';
 }
 
+/* ---- tiers.js ---- */
+/* ================= streak ladder (أوسمة) ================= */
+var TIERS=[
+ {n:7,  ar:'قوي',      en:'Strong',      m:'أول أسبوع خلص. جسمك بدأ يحس.',            me:'First week done. Your body has started to feel it.'},
+ {n:14, ar:'بطل',      en:'Hero',        m:'أسبوعين ورا بعض. ده مش صدفة.',            me:'Two weeks straight. That is no accident.'},
+ {n:21, ar:'وحش',      en:'Beast',       m:'تلات أسابيع. بقى عادة مش حاجة بتعملها.',  me:'Three weeks. It is a habit now, not something you do.'},
+ {n:30, ar:'حديد',     en:'Iron',        m:'شهر كامل. ده اللي الناس بتتكلم عنه.',      me:'A full month. This is what people talk about.'},
+ {n:60, ar:'فولاذ',    en:'Steel',       m:'شهرين. مش سهل حد يوصل هنا.',              me:'Two months. Not many people get here.'},
+ {n:90, ar:'أسطورة',   en:'Legend',      m:'تسعين يوم. انت مش زي زمان.',              me:'Ninety days. You are not who you were.'},
+ {n:180,ar:'جبار',     en:'Titan',       m:'نص سنة.',                                 me:'Half a year.'},
+ {n:365,ar:'مفيش زيك', en:'One of a kind', m:'سنة كاملة. مفيش كلام.',                 me:'A full year. Nothing to say.'}
+];
+function tierName(x){return S&&S.lang==='en'?x.en:x.ar}
+function tierMsg(x){return S&&S.lang==='en'?x.me:x.m}
+
+/* consecutive days: a day counts if he trained it, or it was a scheduled rest day.
+   a scheduled training day he skipped breaks the run; today never breaks it (it is not over). */
+function streakDays(){
+  try{
+    if(!S||!S.log||!S.log.length)return 0;
+    var by={};S.log.forEach(function(e){if(e&&e.date)by[e.date]=1});
+    var dates=Object.keys(by).sort();
+    if(!dates.length)return 0;
+    var first=dates[0],n=0,d=new Date();
+    for(var i=0;i<800;i++){
+      var k=dayKey(d);
+      if(k<first)break;
+      var sc=(S.sched&&S.sched[String(d.getDay())]!=null)?+S.sched[String(d.getDay())]:-1;
+      var planned=sc>=0;
+      if(by[k])n++;
+      else if(!planned)n++;
+      else if(i>0)break;
+      d=new Date(d.getTime()-864e5);
+    }
+    return n;
+  }catch(e){return 0}
+}
+function awardsState(){if(!S.awards)S.awards={reached:{},seen:{}};if(!S.awards.reached)S.awards.reached={};if(!S.awards.seen)S.awards.seen={};return S.awards}
+function currentTier(){var n=streakDays(),t=null;TIERS.forEach(function(x){if(n>=x.n)t=x});return t}
+function nextTier(){var n=streakDays();for(var i=0;i<TIERS.length;i++){if(n<TIERS[i].n)return TIERS[i]}return null}
+function checkAwards(){
+  var a=awardsState(),n=streakDays(),ch=false;
+  TIERS.forEach(function(x){
+    if(n>=x.n&&!a.reached[x.n]){a.reached[x.n]=streakDateFor(x.n)||dayKey();ch=true}
+  });
+  if(ch)save();
+  return n;
+}
+/* the day his streak actually hit that number (not the day this build first saw it) */
+function streakDateFor(target){
+  try{
+    if(!S||!S.log)return null;
+    var by={};S.log.forEach(function(e){if(e&&e.date)by[e.date]=1});
+    var dates=Object.keys(by).sort();if(!dates.length)return null;
+    var first=dates[0],n=0,d=new Date();
+    for(var i=0;i<800;i++){
+      var k=dayKey(d);if(k<first)break;
+      var sc=(S.sched&&S.sched[String(d.getDay())]!=null)?+S.sched[String(d.getDay())]:-1;
+      if(by[k]||sc<0){n++;if(n>=target)return k}
+      else if(i>0)break;
+      d=new Date(d.getTime()-864e5);
+    }
+    return null;
+  }catch(e){return null}
+}
+function dshort(s){return String(s||'').slice(5).replace('-','/')}
+
+/* ---------- home: title next to the name + strip ---------- */
+function titleChipHTML(){
+  var t0=currentTier();if(!t0)return '';
+  return '<span class="tchip">'+esc(tierName(t0))+'</span>';
+}
+function awardsStripHTML(){
+  var n=streakDays(),cur=currentTier(),a=awardsState(),med='';
+  TIERS.forEach(function(x){med+='<i class="awd'+(a.reached[x.n]?' on':'')+'"></i>'});
+  return '<button class="awstrip" onclick="openAwards()">'+
+    '<div class="awmedals">'+med+'</div>'+
+    '<div class="awtxt"><div class="awn">'+(cur?esc(tierName(cur)):t('no_title'))+'</div>'+
+    '<div class="awm">'+(cur?t('streak_days').replace('%n',n):t('awards_sub'))+'</div></div>'+
+    '<div class="awgo">›</div></button>';
+}
+
+/* ---------- ladder screen ---------- */
+function openAwards(){
+  var h=$('#awardsHost');if(!h)return;
+  var n=streakDays(),a=awardsState(),cur=currentTier();
+  var rows='';
+  TIERS.forEach(function(x){
+    var on=!!a.reached[x.n];
+    rows+='<div class="awrow'+(on?' on':'')+'">'+
+      '<div class="awmed"><b>'+x.n+'</b><i>'+(S.lang==='en'?'d':'يوم')+'</i></div>'+
+      '<div class="awinfo"><div class="awtitle">'+esc(tierName(x))+'</div>'+
+      '<div class="awsub">'+(on?t('reached_on')+' · '+dshort(a.reached[x.n]):t('days_left').replace('%n',Math.max(0,x.n-n)))+'</div></div>'+
+      '<div class="awlock">'+(on?'✓':'🔒')+'</div></div>';
+  });
+  h.innerHTML='<div class="awfull"><div class="awh">'+
+    '<button class="vx" onclick="closeAwards()">✕</button>'+
+    '<div class="awhh"><div class="awt">'+t('awards')+'</div><div class="aws">'+(cur?esc(tierName(cur))+' · '+t('streak_days').replace('%n',n):t('no_title'))+'</div></div></div>'+
+    '<div class="awlist">'+rows+'</div></div>';
+  h.classList.remove('hide');
+}
+function closeAwards(){var h=$('#awardsHost');if(h){h.innerHTML='';h.classList.add('hide')}}
+
+/* ---------- celebration ---------- */
+var CELQ=[],CELON=false;
+function maybeCelebrate(){
+  if(CELON)return;
+  var a=awardsState(),n=streakDays(),pending=[];
+  TIERS.forEach(function(x){if(n>=x.n&&a.reached[x.n]&&!a.seen[x.n])pending.push(x.n)});
+  if(!pending.length)return;
+  /* a long streak that predates this feature unlocks several at once: celebrate the highest once */
+  if(pending.length>1){
+    pending.sort(function(x,y){return x-y});
+    pending.slice(0,-1).forEach(function(k){a.seen[k]=1});
+    save();
+    pending=[pending[pending.length-1]];
+  }
+  showCelebration(pending[0]);
+}
+function showCelebration(nn){
+  var x=null;TIERS.forEach(function(y){if(y.n===nn)x=y});
+  if(!x)return;
+  var h=$('#celebrateHost');if(!h)return;
+  CELON=true;
+  awardsState().seen[nn]=1;save();
+  h.innerHTML='<div class="cele"><div class="cel-in">'+
+    '<div class="cel-k">'+t('new_badge')+'</div>'+
+    '<div class="cel-ring"><div class="cel-num">'+x.n+'</div><div class="cel-unit">'+(S.lang==='en'?'DAYS':'يوم')+'</div></div>'+
+    '<div class="cel-t">'+esc(tierName(x))+'</div>'+
+    '<div class="cel-m">'+esc(tierMsg(x))+'</div>'+
+    '<button class="cel-b" onclick="closeCelebration()">'+t('cel_done')+'</button>'+
+    '<div class="cel-brand">VOLTEN</div></div></div>';
+  h.classList.remove('hide');
+}
+function closeCelebration(){
+  var h=$('#celebrateHost');
+  if(h){h.innerHTML='';h.classList.add('hide')}
+  CELON=false;
+  if(CELQ.length)setTimeout(function(){showCelebration(CELQ.shift())},260);
+  else if(CUR==='home')renderHome();
+}
+
 /* ---- d2_screens.js ---- */
 /* ================= setup ================= */
 var SU={step:0,name:'',age:'',height:'',weight:'',exp:'beginner',goal:'muscle',dir:null};
@@ -3989,8 +4174,11 @@ function renderHome(){
   h+=sessResumeHTML();
   h+=cpNudgeHTML();
   cpMaybeSync();
-  h+='<div class="greet">'+t('greet')+' <span>'+esc(p.name.split(' ')[0])+'</span></div>';
+  h+='<div class="greet">'+t('greet')+' <span>'+esc(p.name.split(' ')[0])+'</span>'+titleChipHTML()+'</div>';
   h+='<div class="today">'+fmtLong(new Date())+'</div>';
+  checkAwards();
+  h+=awardsStripHTML();
+  setTimeout(function(){try{maybeCelebrate()}catch(e){}},350);
 
   if(S.split&&!isRest&&!trainedOn(dayKey())){
     var tt=S.trainTime||'18:00';
@@ -4019,10 +4207,8 @@ function renderHome(){
     '<div><div class="ct">'+t('coach_t')+'</div><div class="cd">'+t('coach_sub')+'</div></div>'+
     '<div class="cb">'+t('ai_ask_btn')+'</div></button>';
 
-  /* stats */
-  var streak=streakWeeks();
+  /* stats (the streak lives in the badge strip now, not here) */
   h+='<div class="stat"><div class="s"><div class="v num">'+wk+'<span class="sm mut">/'+wkTarget+'</span></div><div class="l">'+t('this_week_d')+'</div></div>'+
-     '<div class="s'+(streak>0?' on':'')+'"><div class="v num">'+streak+'<span class="sm mut">'+(streak>0?'<svg class="flame" viewBox="0 0 24 24"><path d="M12 2.6c3.2 3.9 4.8 6.6 4.8 9.1a4.8 4.8 0 1 1-9.6 0c0-2.5 1.6-5.2 4.8-9.1z"/></svg>':'')+'</span></div><div class="l">'+t('streak_w')+'</div></div>'+
      '<div class="s"><div class="v num">'+done+'<span class="sm mut">/4</span></div><div class="l">'+t('meals')+'</div></div>'+
      '<div class="s"><div class="v num">'+(nd.w||0)+'<span class="sm mut">/8</span></div><div class="l">'+t('water')+'</div></div></div>';
 
