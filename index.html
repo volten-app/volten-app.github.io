@@ -573,6 +573,13 @@ html,body{overscroll-behavior:none}
 .btbadge{font-size:9px;font-weight:900;color:#ff8497;background:#2a1015;border:1px solid #4a1c24;border-radius:999px;padding:2px 7px;white-space:nowrap}
 .btonly{font-size:10px;font-weight:800;color:var(--mut);background:#141418;border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
 .btdur{font-size:10.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.qseek{position:relative;padding:16px 0 10px;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qtr{position:relative;height:6px;border-radius:99px;background:#1e1e21}
+.qtr>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c00e26,#FF1535);transition:width .12s}
+.qthumb{position:absolute;top:50%;inset-inline-start:0;width:20px;height:20px;border-radius:50%;background:#FF1535;border:2px solid #fff;transform:translate(50%,-50%);box-shadow:0 2px 10px rgba(255,21,53,.45);pointer-events:none;transition:inset-inline-start .12s}
+html[dir="ltr"] .qthumb{transform:translate(-50%,-50%)}
+.qseek.dragging .qthumb,.qseek.dragging .qtr>i{transition:none}
+.qseek.dragging .qthumb{width:26px;height:26px}
 .sgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .scell{font-size:10.5px;padding:7px 9px;border-radius:10px;background:#101012;border:1px solid var(--line);color:#c9c9d1}
 .scell.has{border-color:#1f6b45;color:#5ff0a3}
@@ -5122,8 +5129,9 @@ function renderQuran(){
      '<div style="font-size:17px;font-weight:900;margin-top:4px">'+L(cur)+'</div>'+
      '<div class="sm mut" style="margin-top:3px">'+L(prc)+' · '+(dl?t('offline_ok'):t('streaming'))+'</div></div>'+
      '<button class="qplay" onclick="togglePlay()">'+(QP.playing?'❚❚':'▶')+'</button></div>'+
-     '<div class="bar" style="margin-top:12px"><i id="qpb" style="width:'+(QP.dur?Math.min(100,QP.pos/QP.dur*100):0)+'%"></i></div>'+
-     '<div class="row" style="margin-top:6px"><div class="xs dim num" id="qtm">'+mmss(QP.pos)+'</div><div class="sp"></div>'+
+     '<div class="qseek" id="qseek"><div class="qtr" id="qtr"><i id="qpb" style="width:'+(QP.dur?Math.min(100,QP.pos/QP.dur*100):0)+'%"></i>'+
+       '<div class="qthumb" id="qth" style="inset-inline-start:'+(QP.dur?Math.min(100,QP.pos/QP.dur*100):0)+'%"></div></div></div>'+
+     '<div class="row" style="margin-top:0"><div class="xs dim num" id="qtm">'+mmss(QP.pos)+'</div><div class="sp"></div>'+
      '<div class="xs dim num" id="qdu">'+(QP.dur?mmss(QP.dur):'--:--')+'</div></div>'+
      '<div class="row" style="margin-top:10px;gap:8px"><button class="btn btn-ghost btn-sm" style="flex:1" onclick="prevSurah()">'+t('prev_s')+'</button>'+
      '<button class="btn btn-ghost btn-sm" style="flex:1" onclick="nextSurah()">'+t('next_s')+'</button>'+
@@ -5164,9 +5172,58 @@ function renderQuran(){
   }
   $('#quranBody').innerHTML=h;
   killDemos();
+  bindSeek();
   mountAudio();
   bindMini();
   renderMini();
+}
+
+/* ---------- seek bar: drag to scrub ---------- */
+var QDRAG={on:false,f:0};
+function seekFrac(x){
+  var tr=document.getElementById('qtr');if(!tr)return 0;
+  var r=tr.getBoundingClientRect();if(!r.width)return 0;
+  var rtl=getComputedStyle(tr).direction==='rtl';
+  var f=rtl?(r.right-x)/r.width:(x-r.left)/r.width;
+  return Math.max(0,Math.min(1,f));
+}
+function paintSeek(f){
+  f=Math.max(0,Math.min(1,f||0));
+  var fill=document.getElementById('qpb'),th=document.getElementById('qth');
+  if(fill)fill.style.width=(f*100)+'%';
+  if(th)th.style.insetInlineStart=(f*100)+'%';
+  var a=document.getElementById('qa'),dur=(a&&a.duration)||QP.dur||0;
+  var tm=document.getElementById('qtm');if(tm)tm.textContent=mmss(f*dur);
+  var du=document.getElementById('qdu');if(du&&dur)du.textContent=mmss(dur);
+}
+function bindSeek(){
+  if(window.__sb)return;window.__sb=1;
+  var box=null;
+  document.addEventListener('pointerdown',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('#qseek'):null;
+    if(!el)return;
+    box=el;QDRAG.on=true;QDRAG.f=seekFrac(e.clientX);
+    el.classList.add('dragging');paintSeek(QDRAG.f);
+    try{if(e.pointerId!=null&&el.setPointerCapture)el.setPointerCapture(e.pointerId)}catch(err){}
+    e.preventDefault();
+  },{passive:false});
+  document.addEventListener('pointermove',function(e){
+    if(!QDRAG.on)return;
+    QDRAG.f=seekFrac(e.clientX);paintSeek(QDRAG.f);
+    e.preventDefault();
+  },{passive:false});
+  function end(e){
+    if(!QDRAG.on)return;
+    QDRAG.on=false;
+    if(box){box.classList.remove('dragging');box=null}
+    var a=document.getElementById('qa'),dur=(a&&a.duration)||QP.dur||0;
+    if(a&&dur){try{a.currentTime=Math.max(0,Math.min(dur-0.3,QDRAG.f*dur))}catch(err){}}
+    QP.pos=dur*QDRAG.f;
+    paintSeek(QDRAG.f);
+    savePos();
+  }
+  document.addEventListener('pointerup',end,{passive:false});
+  document.addEventListener('pointercancel',end,{passive:false});
 }
 
 /* ---------- mini player gestures ---------- */
@@ -5210,10 +5267,13 @@ function audioEl(){
     a=document.createElement('audio');a.id='qa';a.preload='none';
     a.addEventListener('timeupdate',function(){
       QP.pos=a.currentTime||0;QP.dur=a.duration||0;
-      var b=document.getElementById('qpb');if(b&&QP.dur)b.style.width=(QP.pos/QP.dur*100)+'%';
+      if(!QDRAG.on&&QP.dur)paintSeek(QP.pos/QP.dur);
       var m=document.getElementById('mpb');if(m&&QP.dur)m.style.width=(QP.pos/QP.dur*100)+'%';
-      var tt=document.getElementById('qtm');if(tt)tt.textContent=mmss(QP.pos);
-      var dd=document.getElementById('qdu');if(dd&&QP.dur)dd.textContent=mmss(QP.dur);
+      if(!QDRAG.on){
+        var b=document.getElementById('qpb');if(b&&QP.dur)b.style.width=(QP.pos/QP.dur*100)+'%';
+        var tt=document.getElementById('qtm');if(tt)tt.textContent=mmss(QP.pos);
+        var dd=document.getElementById('qdu');if(dd&&QP.dur)dd.textContent=mmss(QP.dur);
+      }
       if(!window.__lastPos||Date.now()-window.__lastPos>5000){window.__lastPos=Date.now();savePos()}
     });
     a.addEventListener('loadedmetadata',function(){
@@ -5230,6 +5290,13 @@ function audioEl(){
   }
   return a;
 }
+function posFor(key,resume){
+  if(resume)return restorePos(key);
+  qDel('pos',key).catch(function(){});
+  var a=document.getElementById('qa');
+  if(a){try{a.currentTime=0}catch(e){}}
+  return Promise.resolve();
+}
 function mountBest(){
   var a=audioEl();
   var tr=QP.best?bestTrack(QP.best.rid,QP.best.i):null;
@@ -5238,7 +5305,9 @@ function mountBest(){
   var tag=(QD.have[key]?'blob:':'stream:')+key;
   if(QP.track===tag&&a.getAttribute('src'))return Promise.resolve(a);
   if(QD.mounting&&QD.mounting.tag===tag)return QD.mounting.p;
+  var resume=(QP.activeKey===key);
   QP.track=tag;QP.dur=tr.dur||0;QP.pos=0;
+  QP.activeKey=key;
   setMedia({n:tr.n,ar:tr.name,en:tr.name},reciterOf(QP.best.rid));
   var pr;
   if(tag.indexOf('blob:')===0){
@@ -5246,11 +5315,11 @@ function mountBest(){
       if(!v||!v.blob)throw new Error('missing');
       if(a.dataset.blobUrl)URL.revokeObjectURL(a.dataset.blobUrl);
       var u=URL.createObjectURL(v.blob);a.dataset.blobUrl=u;a.src=u;
-      return restorePos(key);
-    }).catch(function(){a.src=tr.url;return restorePos(key)});
+      return posFor(key,resume);
+    }).catch(function(){a.src=tr.url;return posFor(key,resume)});
   }else{
     a.src=tr.url;
-    pr=restorePos(key);
+    pr=posFor(key,resume);
   }
   QD.mounting={tag:tag,p:pr};
   pr.then(function(){if(QD.mounting&&QD.mounting.p===pr)QD.mounting=null;},
@@ -5264,7 +5333,9 @@ function mountAudio(){
   var tag=(QD.have[key]?'blob:':'stream:')+key;
   if(QP.track===tag&&a.getAttribute('src'))return Promise.resolve(a);
   if(QD.mounting&&QD.mounting.tag===tag)return QD.mounting.p;
+  var resume=(QP.activeKey===key);
   QP.track=tag;QP.dur=0;QP.pos=0;
+  QP.activeKey=key;
   setMedia(surahOf(n),rc);
   var pr;
   if(tag.indexOf('blob:')===0){
@@ -5272,11 +5343,11 @@ function mountAudio(){
       if(!v||!v.blob)throw new Error('missing');
       if(a.dataset.blobUrl)URL.revokeObjectURL(a.dataset.blobUrl);
       var u=URL.createObjectURL(v.blob);a.dataset.blobUrl=u;a.src=u;
-      return restorePos(key);
-    }).catch(function(){a.src=qUrl(rc.id,n);return restorePos(key)});
+      return posFor(key,resume);
+    }).catch(function(){a.src=qUrl(rc.id,n);return posFor(key,resume)});
   }else{
     a.src=qUrl(rc.id,n);
-    pr=restorePos(key);
+    pr=posFor(key,resume);
   }
   QD.mounting={tag:tag,p:pr};
   pr.then(function(){if(QD.mounting&&QD.mounting.p===pr)QD.mounting=null;},
