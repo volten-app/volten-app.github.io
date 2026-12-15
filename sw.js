@@ -1,5 +1,5 @@
 /* VOLTEN service worker: offline app shell, never caches Quran audio */
-var CACHE = 'volten-shell-v8';
+var CACHE = 'volten-shell-v9';
 var SHELL = ['/', '/index.html', '/manifest.json'];
 
 self.addEventListener('install', function (e) {
