@@ -12,6 +12,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none;touch-action:pan-y}
+body{overscroll-behavior:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+a,button,select,label,.chip,.btn,.card,.row,.exitem,.surah,.srow,.scell,.hdr,.nav,.sheet,.q,.cfm,.split,.stat,.hero,.wd,.schrow,.opt,.bigred,.qplay,.iconbtn,.backbtn,.xbtn,.dlbtn,.mini-x,.tag,.dots,.seg,.bar{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable="true"],.sel-text{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+button,a,select,.chip,.btn,.nav button,.surah,.srow,.scell,.dlbtn,.qplay,.iconbtn,.backbtn,.xbtn,.mini-x,.seg button{touch-action:manipulation}
 :root{
  --bg:#050505;--card:#151515;--card2:#1b1b1c;--ink:#0d0d0d;
  --red:#FF1535;--red2:#c00e26;--red3:#8a0a1b;
@@ -23,7 +28,7 @@
 html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
  font-family:Roboto,"Noto Kufi Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-body{overscroll-behavior-y:none;min-height:100vh}
+body{overscroll-behavior:none;min-height:100vh}
 button,input,select,textarea{font-family:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer}
 a{color:var(--red);text-decoration:none}
@@ -60,7 +65,7 @@ a{color:var(--red);text-decoration:none}
 .hdr .sp{flex:1}
 .iconbtn{width:38px;height:38px;border-radius:12px;background:#141416;border:1px solid var(--line);
  display:grid;place-items:center;color:#dcdcdf;font-size:16px}
-.iconbtn:active{transform:scale(.95)}
+.iconbtn:active{opacity:.72}
 .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#2a2a2e,#101012);
  border:1px solid #333;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px;
  box-shadow:0 0 0 1px rgba(255,21,53,.25) inset}
@@ -88,7 +93,7 @@ html[dir="rtl"] .sec-title::after{background:linear-gradient(270deg,var(--line),
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
  padding:15px 18px;border-radius:16px;font-size:15.5px;font-weight:800;letter-spacing:.2px;
  background:#1b1b1d;border:1px solid #2c2c2f;color:#fff;transition:transform .12s,filter .12s}
-.btn:active{transform:scale(.98)}
+.btn:active{opacity:.82}
 .btn-red{background:linear-gradient(135deg,#FF1535,#c00e26);border-color:#ff3550;
  box-shadow:0 12px 30px rgba(255,21,53,.30)}
 .btn-red:active{filter:brightness(.95)}
@@ -159,7 +164,7 @@ html[dir="rtl"] select.inp{background-position:20px 22px,26px 22px}
  stroke-linecap:round;stroke-linejoin:round}
 .nav button.on{color:#fff}
 .nav button.on svg{stroke:var(--red)}
-.nav button:active{transform:scale(.93)}
+.nav button:active{opacity:.7}
 .nav button.hot{color:#ff5c72}
 .nav button.hot svg{stroke:var(--red)}
 .nav button.hot .lbl{color:#ff5c72}
@@ -190,7 +195,7 @@ html[dir="rtl"] select.inp{background-position:20px 22px,26px 22px}
 /* ---------- setup ---------- */
 .setup{padding-top:18px;min-height:100vh;display:flex;flex-direction:column}
 .swipeable{touch-action:pan-y}
-html,body{overscroll-behavior-x:none}
+html,body{overscroll-behavior:none}
 #mini .in{touch-action:pan-y}
 .dots{display:flex;gap:6px;margin:6px 0 26px}
 .dots i{flex:1;height:4px;border-radius:9px;background:#222226;transition:background .3s}
@@ -307,7 +312,7 @@ html,body{overscroll-behavior-x:none}
 .bigred{width:100%;padding:19px;border-radius:18px;font-size:17px;font-weight:900;letter-spacing:.3px;
  background:linear-gradient(135deg,#FF1535,#b80f26);color:#fff;
  box-shadow:0 14px 34px rgba(255,21,53,.34);margin-top:14px}
-.bigred:active{transform:scale(.985)}
+.bigred:active{opacity:.88}
 .restchips{display:flex;gap:7px;margin-top:10px}
 .restchips button{flex:1;padding:8px;border-radius:10px;background:#151518;border:1px solid #2a2a2e;
  font-size:11.5px;font-weight:800;color:#b9b9c0}
@@ -556,7 +561,7 @@ html,body{overscroll-behavior-x:none}
  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
  border:1px solid rgba(255,255,255,.16);
  box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.28)}
-.backbtn:active{transform:scale(.94)}
+.backbtn:active{opacity:.7}
 .backbtn.hide{display:none}
 .xbtn{position:absolute;top:10px;right:12px;z-index:2;width:38px;height:38px;border-radius:13px;
  display:grid;place-items:center;font-size:15px;color:#e8e8ee;
