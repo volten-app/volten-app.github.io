@@ -1,10 +1,26 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "io.github.volten_app",
-      "sha256_cert_fingerprints": ["98:3D:2E:C5:F7:3E:39:8B:0F:1D:DC:70:B4:88:69:C2:54:05:10:C2:7D:F5:CF:7A:40:AF:67:42:AC:EF:CD:75"]
+      "sha256_cert_fingerprints": [
+        "98:3D:2E:C5:F7:3E:39:8B:0F:1D:DC:70:B4:88:69:C2:54:05:10:C2:7D:F5:CF:7A:40:AF:67:42:AC:EF:CD:75"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.volten_app.quran",
+      "sha256_cert_fingerprints": [
+        "8D:12:5B:D9:A1:B2:EC:D5:12:BB:D8:3C:F0:E9:34:51:2B:C0:F9:52:44:C5:4D:FB:9D:E0:59:25:48:69:94:95"
+      ]
     }
   }
 ]
