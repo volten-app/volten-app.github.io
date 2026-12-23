@@ -22,5 +22,17 @@
         "8D:12:5B:D9:A1:B2:EC:D5:12:BB:D8:3C:F0:E9:34:51:2B:C0:F9:52:44:C5:4D:FB:9D:E0:59:25:48:69:94:95"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.quran.player",
+      "sha256_cert_fingerprints": [
+        "8D:12:5B:D9:A1:B2:EC:D5:12:BB:D8:3C:F0:E9:34:51:2B:C0:F9:52:44:C5:4D:FB:9D:E0:59:25:48:69:94:95"
+      ]
+    }
   }
 ]
